@@ -57,11 +57,56 @@
 
   let selectedPkg = PACKAGES[4]; // Mặc định gói Full + Hỏi Sâu 159k
 
+  const PURCHASED_LIST_KEY = "vttl_hh_purchased_list_v8";
   const UNLOCK_TIER_KEY = "vttl_hh_vip_tier_v8";
   const BOUND_PERSON_KEY = "vttl_hh_bound_person_v8";
-  // Xóa khóa boolean cũ để tránh mở nhầm toàn bộ cho khách gói thấp
   try { localStorage.removeItem("vttl_hh_vip_unlocked_v7"); } catch (_e) {}
 
+  function normPersonName(s) {
+    return String(s || "").trim().toLowerCase().replace(/\s+/g, " ");
+  }
+
+  function makePersonKey(p) {
+    return [normPersonName(p.name), String(p.date || "").trim(), String(p.gender || "").trim().toLowerCase()].join("|");
+  }
+
+  function getPurchasedList() {
+    try {
+      const raw = localStorage.getItem(PURCHASED_LIST_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (_e) { return []; }
+  }
+
+  function savePurchasedEntry(entry) {
+    const list = getPurchasedList();
+    const key = makePersonKey(entry);
+    const idx = list.findIndex(function (x) { return makePersonKey(x) === key; });
+    if (idx >= 0) list[idx] = entry;
+    else list.unshift(entry);
+    try { localStorage.setItem(PURCHASED_LIST_KEY, JSON.stringify(list)); } catch (_e) {}
+  }
+
+  function getCurrentFormPerson() {
+    const nEl = document.getElementById("inp-name");
+    const dEl = document.getElementById("inp-date");
+    const gEl = document.getElementById("inp-gender");
+    const hEl = document.getElementById("inp-hour");
+    return {
+      name: (nEl && nEl.value.trim()) || "",
+      date: (dEl && dEl.value) || "",
+      gender: (gEl && gEl.value) || "Nam",
+      hour: (hEl && hEl.value) || "4"
+    };
+  }
+
+  function findMatchedPurchase(person) {
+    if (!person || !person.date) return null;
+    const key = makePersonKey(person);
+    return getPurchasedList().find(function (x) { return makePersonKey(x) === key; }) || null;
+  }
+
+  // Giữ tương thích cho dữ liệu cũ
   function getBoundPerson() {
     try {
       const raw = localStorage.getItem(BOUND_PERSON_KEY);
@@ -108,12 +153,11 @@
 
   function getActiveTier() {
     if (isAdminUser(getAuthUser())) return "admin";
-    try {
-      const t = localStorage.getItem(UNLOCK_TIER_KEY) || "none";
-      return TIER_PERMISSIONS[t] ? t : "none";
-    } catch (_e) {
-      return "none";
+    const matched = findMatchedPurchase(getCurrentFormPerson());
+    if (matched && TIER_PERMISSIONS[matched.tier]) {
+      return matched.tier;
     }
+    return "none";
   }
 
   function setActiveTier(tier) {
@@ -380,20 +424,16 @@
           } catch (_err) { }
         }
         if (valid) {
-          // Gắn chặt mã VIP vào đúng 01 người / 01 lá số hiện tại trên form
-          const nEl = document.getElementById("inp-name");
-          const dEl = document.getElementById("inp-date");
-          const gEl = document.getElementById("inp-gender");
-          const hEl = document.getElementById("inp-hour");
-          if (dEl && dEl.value) {
-            setBoundPerson({
-              name: (nEl && nEl.value.trim()) || "Đương số",
-              date: dEl.value,
-              gender: (gEl && gEl.value) || "Nam",
-              hour: (hEl && hEl.value) || "4",
-              code: code
-            });
-          }
+          const currentPerson = getCurrentFormPerson();
+          savePurchasedEntry({
+            name: currentPerson.name || "Đương số",
+            date: currentPerson.date,
+            gender: currentPerson.gender,
+            hour: currentPerson.hour,
+            code: code,
+            tier: matchedTier,
+            tierLabel: matchedLabel || (TIER_PERMISSIONS[matchedTier] && TIER_PERMISSIONS[matchedTier].label) || ""
+          });
           setActiveTier(matchedTier);
           const oldGate = document.getElementById("hh-paywall-gate");
           if (oldGate) oldGate.remove();
@@ -425,65 +465,60 @@
     const hEl = document.getElementById("inp-hour");
     const formEls = [nEl, dEl, gEl, hEl].filter(Boolean);
 
-    // Admin hoặc chưa kích hoạt gói -> không khóa ô nhập (để khách thử trước khi mua)
-    if (activeTier === "admin" || activeTier === "none") {
-      formEls.forEach(function (el) {
-        el.disabled = false;
-        el.title = "";
-      });
-      return;
-    }
-
-    let bound = getBoundPerson();
-    if (!bound && dEl && dEl.value) {
-      bound = {
-        name: (nEl && nEl.value.trim()) || "Đương số",
-        date: dEl.value,
-        gender: (gEl && gEl.value) || "Nam",
-        hour: (hEl && hEl.value) || "4"
-      };
-      setBoundPerson(bound);
-    }
-
-    if (!bound) return;
-
-    // Khóa cứng đúng 01 người / 01 ngày giờ sinh đã gắn mã
-    if (nEl) nEl.value = bound.name;
-    if (dEl) dEl.value = bound.date;
-    if (gEl) gEl.value = bound.gender;
-    if (hEl) hEl.value = bound.hour;
-
+    // Luôn mở 4 ô nhập để khách tự do đổi tên: khớp người đã mua thì TỰ MỞ, khác tên thì TỰ HIỆN BẢNG MUA GÓI
     formEls.forEach(function (el) {
-      el.disabled = true;
-      el.title = "Gói VIP này chỉ áp dụng cho 01 người duy nhất đã gắn mã.";
+      el.disabled = false;
+      el.title = "";
     });
 
-    // Hiển thị thanh thông báo khóa 01 người + nút đổi sang mã mới nếu muốn xem người khác
+    if (activeTier === "admin") return;
+
+    const current = getCurrentFormPerson();
+    const matched = findMatchedPurchase(current);
     const secCalc = document.getElementById("sec-calc");
-    if (secCalc) {
-      const bar = document.createElement("div");
-      bar.id = "hh-bound-person-bar";
-      bar.className = "hh-admin-vip-bar";
+    if (!secCalc) return;
+
+    const bar = document.createElement("div");
+    bar.id = "hh-bound-person-bar";
+    bar.className = "hh-admin-vip-bar";
+    bar.style.margin = "0 0 16px 0";
+
+    if (matched) {
+      bar.style.borderColor = "rgba(82, 209, 156, 0.45)";
+      bar.style.background = "rgba(82, 209, 156, 0.12)";
+      bar.style.color = "#bdf7d9";
+      bar.innerHTML = '<span>✓ <strong>Đã mở khóa cho:</strong> ' + matched.name + ' (' + matched.date + ' • ' + matched.gender + ') — Gói <strong>' + (matched.tierLabel || matched.tier) + '</strong> • Mã: <code>' + (matched.code || "VIP") + '</code></span>' +
+        '<span style="font-size:0.78rem;opacity:0.9;">Nhập tên/ngày sinh khác sẽ hiện bảng mua gói mới.</span>';
+    } else if (getPurchasedList().length > 0) {
       bar.style.borderColor = "rgba(223, 170, 91, 0.5)";
       bar.style.background = "rgba(223, 170, 91, 0.12)";
       bar.style.color = "#f5dcb0";
-      bar.style.margin = "0 0 16px 0";
-      bar.innerHTML = [
-        '<span>🔒 <strong>Gói đã gắn cố định 01 người:</strong> ' + bound.name + ' (' + bound.date + ' • ' + bound.gender + ') — không dùng chung để tra người khác.</span>',
-        '<button type="button" class="hh-admin-vip-btn" id="hh-btn-reset-person">🔓 Mua / Nhập mã cho người khác</button>'
-      ].join("");
-      const head = secCalc.querySelector(".section-head");
-      if (head) head.insertAdjacentElement("afterend", bar);
-      else secCalc.prepend(bar);
-
-      bar.querySelector("#hh-btn-reset-person").addEventListener("click", function () {
-        if (window.confirm("Bạn muốn thoát phiên lá số hiện tại để nhập Mã VIP mới cho người khác? (Bạn vẫn có thể nhập lại mã cũ bất cứ lúc nào.)")) {
-          setActiveTier("none");
-          setBoundPerson(null);
-          window.location.reload();
-        }
-      });
+      bar.innerHTML = '<span>🔒 <strong>Thông tin này chưa có gói VIP.</strong> Vui lòng kéo xuống chọn gói mở khóa cho người này, hoặc nhập lại tên đã mua để xem lại miễn phí.</span>';
+    } else {
+      return;
     }
+
+    const head = secCalc.querySelector(".section-head");
+    if (head) head.insertAdjacentElement("afterend", bar);
+    else secCalc.prepend(bar);
+  }
+
+  function wirePersonMatchListeners() {
+    if (window.__hhMatchWired) return;
+    window.__hhMatchWired = true;
+    const ids = ["inp-name", "inp-date", "inp-gender", "inp-hour"];
+    const onChange = function () {
+      const oldGate = document.getElementById("hh-paywall-gate");
+      if (oldGate) oldGate.remove();
+      applyLockState();
+    };
+    ids.forEach(function (id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener("input", onChange);
+        el.addEventListener("change", onChange);
+      }
+    });
   }
 
   function renderAdminToolbar() {
@@ -599,8 +634,12 @@
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", applyLockState);
+    document.addEventListener("DOMContentLoaded", function () {
+      wirePersonMatchListeners();
+      applyLockState();
+    });
   } else {
+    wirePersonMatchListeners();
     applyLockState();
   }
 })();
