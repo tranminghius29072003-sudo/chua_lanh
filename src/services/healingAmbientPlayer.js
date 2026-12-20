@@ -1,5 +1,7 @@
 (function () {
   "use strict";
+  if (window.__vttlAmbientInit) return;
+  window.__vttlAmbientInit = true;
 
   const SOUNDS = [
     { id: "rain", icon: "🌧️", name: "Mưa Đêm Rả Rích", desc: "Tiếng mưa rơi êm dịu giúp buông nhẹ suy nghĩ" },

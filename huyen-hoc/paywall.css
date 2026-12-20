@@ -3,7 +3,8 @@
   position: relative;
 }
 
-.hh-locked-section .hh-lock-blur {
+.hh-locked-section .hh-lock-blur,
+.hh-locked-section.hh-lock-blur {
   filter: blur(8px) saturate(0.75);
   opacity: 0.32;
   pointer-events: none;
