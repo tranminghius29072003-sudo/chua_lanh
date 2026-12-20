@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="nocturne">
+  <title>Tử Vi Đẩu Số &amp; Hệ Thống Huyền Học Đối Chiếu Đông – Tây</title>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <header class="hero-header">
+    <div class="hero-inner">
+      <div>
+        <div class="coord-label">Đài Quan Sát Huyền Học So Sánh · Phương Đông &amp; Phương Tây</div>
+        <h1 class="title">Tử Vi Đẩu Số &amp; Hệ Thống <em>Huyền Học</em> Đối Chiếu</h1>
+        <div class="deck-brass">CÔNG CỤ LẬP CỤC CAN CHI · HỒ SƠ MẪU TRẦN MINH HIẾU · BÁCH KHOA NGŨ THUẬT – CHIÊM TINH – TAROT</div>
+        <p class="hero-lede">
+          Hệ thống tra cứu và phân tích đa tầng kết nối truyền thống Mệnh lý Phương Đông (Tử Vi Đẩu Số, Bát Tự Tứ Trụ, Ngũ Thuật, Kinh Dịch, Tam Thức) với Huyền học Phương Tây (Thần Số Học Pythagoras, Chiêm Tinh Học Nội Môn, Tarot, Hermetic – Qabalah và Cổ tự Runes) theo mô hình Tiên Thiên – Hậu Thiên – Dự báo ngắn hạn.
+        </p>
+        <nav class="nav-rail" aria-label="Điều hướng nhanh các phân hệ">
+          <a class="nav-link" href="../index.html" style="background:var(--primary);color:var(--on-primary);border-color:var(--primary);font-weight:600;">← Về Vũ Trụ Trả Lời</a> <a class="nav-link" href="#cong-cu"><i data-lucide="compass" aria-hidden="true"></i> 1. Công Cụ Tính Nhanh</a>
+          <a class="nav-link" href="#ho-so-mau"><i data-lucide="sparkles" aria-hidden="true"></i> 2. Hồ Sơ Trần Minh Hiếu</a>
+          <a class="nav-link" href="#bach-khoa"><i data-lucide="book-open" aria-hidden="true"></i> 3. Bách Khoa Đa Môn</a>
+          <a class="nav-link" href="#bang-tra-cuu"><i data-lucide="table" aria-hidden="true"></i> 4. Bảng Tra Cứu Chuẩn</a>
+        </nav>
+      </div>
+
+      <aside class="hero-observatory-card" aria-label="Thông số tham chiếu hiện hành">
+        <div class="coord-label">Tham chiếu nhật thời · Mốc đối chiếu</div>
+        <div class="observatory-row">
+          <span>Thời điểm hệ thống</span>
+          <span class="mono-val">19/12/2026 (Bính Ngọ)</span>
+        </div>
+        <div class="observatory-row">
+          <span>Hồ sơ mẫu trọng tâm</span>
+          <span class="mono-val">Trần Minh Hiếu · 29/07/2003</span>
+        </div>
+        <div class="observatory-row">
+          <span>Cục &amp; Cách cục Tử Vi</span>
+          <span class="mono-val">Thổ Ngũ Cục · Sát Phá Tham</span>
+        </div>
+        <div class="observatory-row">
+          <span>Thần Số &amp; Mặt Trời</span>
+          <span class="mono-val">Đường đời 5 · 11/2 · Sư Tử</span>
+        </div>
+        <div class="observatory-row">
+          <span>Trục đối chiếu phương pháp</span>
+          <span class="mono-val">Tiên Thiên · Hậu Thiên · Thời Vận</span>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- =========================================================
+         SECTION 1: CÔNG CỤ TÍNH NHANH CAN CHI, CỤC, THẦN SỐ HỌC
+    ========================================================== -->
+    <section id="cong-cu" class="section-block" aria-labelledby="heading-calc">
+      <div class="section-head">
+        <div>
+          <div class="coord-label">Phân hệ 01 · Máy tính Mệnh lý &amp; Thần số tức thời</div>
+          <h2 id="heading-calc" class="section-title">Công Cụ Quy Đổi Can Chi, Ngũ Hành Cục &amp; Thần Số Học</h2>
+          <p class="section-sub">
+            Nhập ngày tháng năm sinh Dương lịch (hỗ trợ quy đổi Âm lịch và Tiết Khí từ 1920 đến 2050), giờ sinh Địa Chi và giới tính để tính Can Chi Tứ Trụ, Cung Mệnh – Cung Thân, Ngũ Hành Cục, vị trí Tử Vi – Tham Lang – Thất Sát, Cung Phi Bát Trạch và bộ chỉ số Thần Số Học.
+          </p>
+        </div>
+        <div class="badge badge-brass">Thuật toán Lịch Pháp Tiết Khí UTC+7</div>
+      </div>
+
+      <div class="calc-layout">
+        <!-- Input Panel -->
+        <div class="panel">
+          <div class="coord-label" style="margin-bottom: var(--space-md);">Dữ liệu đầu vào bản mệnh</div>
+          <form id="calc-form" onsubmit="event.preventDefault(); computeProfile();">
+            <div class="form-grid">
+              <div class="field field-full">
+                <label for="inp-name">Họ và tên (tùy chọn, dùng tính Sứ mệnh &amp; Linh hồn)</label>
+                <input class="input" id="inp-name" type="text" value="Trần Minh Hiếu" oninput="computeProfile()">
+              </div>
+              <div class="field">
+                <label for="inp-dob">Ngày sinh (Dương lịch)</label>
+                <input class="input" id="inp-dob" type="date" min="1920-01-01" max="2050-12-31" value="2003-07-29" onchange="computeProfile()">
+              </div>
+              <div class="field">
+                <label for="inp-gender">Giới tính</label>
+                <select class="select" id="inp-gender" onchange="computeProfile()">
+                  <option value="Nam" selected>Nam mạng</option>
+                  <option value="Nữ">Nữ mạng</option>
+                </select>
+              </div>
+              <div class="field field-full">
+                <label for="inp-hour">Giờ sinh (Địa Chi 2 giờ)</label>
+                <select class="select" id="inp-hour" onchange="computeProfile()">
+                  <option value="0">Giờ Tý (23:00 – 00:59)</option>
+                  <option value="1">Giờ Sửu (01:00 – 02:59)</option>
+                  <option value="2">Giờ Dần (03:00 – 04:59)</option>
+                  <option value="3">Giờ Mão (05:00 – 06:59)</option>
+                  <option value="4" selected>Giờ Thìn (07:00 – 08:59)</option>
+                  <option value="5">Giờ Tỵ (09:00 – 10:59)</option>
+                  <option value="6">Giờ Ngọ (11:00 – 12:59)</option>
+                  <option value="7">Giờ Mùi (13:00 – 14:59)</option>
+                  <option value="8">Giờ Thân (15:00 – 16:59)</option>
+                  <option value="9">Giờ Dậu (17:00 – 18:59)</option>
+                  <option value="10">Giờ Tuất (19:00 – 20:59)</option>
+                  <option value="11">Giờ Hợi (21:00 – 22:59)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" class="btn btn-primary" onclick="computeProfile()">
+                <i data-lucide="calculator" aria-hidden="true"></i> Tính ngay
+              </button>
+              <button type="button" class="btn" onclick="loadSamplePreset()">
+                <i data-lucide="user-check" aria-hidden="true"></i> Nạp mẫu Trần Minh Hiếu
+              </button>
+              <button type="button" class="btn" onclick="loadTodayPreset()">
+                <i data-lucide="calendar" aria-hidden="true"></i> Mốc 19/12/2026
+              </button>
+              <button type="button" class="btn" onclick="saveCurrentProfile()">
+                <i data-lucide="bookmark-plus" aria-hidden="true"></i> Lưu vào sổ tay
+              </button>
+              <button type="button" class="btn" onclick="exportCurrentCsv()">
+                <i data-lucide="download" aria-hidden="true"></i> Xuất CSV
+              </button>
+            </div>
+            <div id="calc-status" class="status-note" role="status" aria-live="polite"></div>
+          </form>
+
+          <div style="margin-top: var(--space-lg); border-top: var(--hairline); padding-top: var(--space-md);">
+            <div class="coord-label">Hồ sơ đã lưu trong phiên làm việc</div>
+            <div id="saved-profiles-container" class="saved-list"></div>
+          </div>
+        </div>
+
+        <!-- Output Panel -->
+        <div class="panel" aria-live="polite">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md);">
+            <div class="coord-label">Kết quả giải mã tức thời</div>
+            <span id="res-amduong-badge" class="badge badge-brass">Âm Nam</span>
+          </div>
+
+          <div class="kpi-grid-4">
+            <div class="kpi-tile">
+              <span class="coord-label">Âm lịch &amp; Nạp âm</span>
+              <div id="res-lunar" class="kpi-value">01/07 Quý Mùi</div>
+              <div id="res-napam" class="kpi-sub">Dương Liễu Mộc · Cung Phi: Lục Càn</div>
+            </div>
+            <div class="kpi-tile">
+              <span class="coord-label">Ngũ Hành Cục</span>
+              <div id="res-cuc" class="kpi-value">Thổ Ngũ Cục</div>
+              <div id="res-menhthan" class="kpi-sub">Mệnh tại Thìn · Thân cư Tài Bạch (Tý)</div>
+            </div>
+            <div class="kpi-tile">
+              <span class="coord-label">Chính tinh Mệnh / Tử Vi</span>
+              <div id="res-star" class="kpi-value">Thất Sát</div>
+              <div id="res-tuvi-pos" class="kpi-sub">Tử Vi tọa Ngọ · Tứ Hóa năm Quý</div>
+            </div>
+            <div class="kpi-tile">
+              <span class="coord-label">Thần Số &amp; Mặt Trời</span>
+              <div id="res-numerology" class="kpi-value">ĐĐ 5 · NS 11/2</div>
+              <div id="res-zodiac" class="kpi-sub">Sư Tử (Lửa · Kiên Định)</div>
+            </div>
+          </div>
+
+          <div style="margin-top: var(--space-lg);">
+            <div class="coord-label" style="margin-bottom: var(--space-sm);">Tứ Trụ Bát Tự (Phân định theo Tiết Khí)</div>
+            <div id="res-pillars" class="pillars-grid"></div>
+          </div>
+
+          <div class="observation-well" style="margin-top: var(--space-lg);">
+            <div class="coord-label" style="margin-bottom: var(--space-xs);">Gợi ý luận giải đối chiếu tự động</div>
+            <p id="res-interpretation" style="margin: 0; line-height: 1.62; color: var(--on-surface);"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 2: HỒ SƠ MẪU CHI TIẾT — TRẦN MINH HIẾU
+    ========================================================== -->
+    <section id="ho-so-mau" class="section-block" aria-labelledby="heading-dossier">
+      <div class="section-head">
+        <div>
+          <div class="coord-label">Phân hệ 02 · Hồ sơ phân tích đối chiếu chéo chuyên sâu</div>
+          <h2 id="heading-dossier" class="section-title">Hồ Sơ Mẫu: Trần Minh Hiếu (29/07/2003 · Quý Mùi)</h2>
+          <p class="section-sub">
+            Tổng hợp toàn diện Tiên Thiên (Tử Vi Đẩu Số – Tứ Trụ Bát Tự – Bản đồ sao Mặt Trời Sư Tử – Thần Số Học) và chu kỳ Thời Vận 2026–2027. Nhấp vào từng cung trong Thiên Bàn 12 cung bên dưới để tra cứu chi tiết sao tọa thủ, Tứ Hóa và tương tác tam hợp.
+          </p>
+        </div>
+        <div class="badge">Âm Nam · Thổ Ngũ Cục · Đường Đời 5</div>
+      </div>
+
+      <!-- 5 Summary Pillars -->
+      <div class="kpi-grid-4">
+        <div class="kpi-tile">
+          <span class="coord-label">Cung Mệnh · Thìn</span>
+          <div class="kpi-value">Thất Sát</div>
+          <div class="kpi-sub">Thổ Ngũ Cục (Bính Thìn · Sa Trung Thổ). Chủ bản lĩnh tự lập, quyết đoán, nội lực bền bỉ trong Thiên La Địa Võng.</div>
+        </div>
+        <div class="kpi-tile">
+          <span class="coord-label">Thân Cư Tài Bạch · Tý</span>
+          <div class="kpi-value">Tham Lang Hóa Kỵ</div>
+          <div class="kpi-sub">Tham Lang tại Tý ngộ Hóa Kỵ (Can Quý). Hậu vận chú trọng quản trị tài chính, tránh đầu cơ cảm tính.</div>
+        </div>
+        <div class="kpi-tile">
+          <span class="coord-label">Phúc Đức · Ngọ</span>
+          <div class="kpi-value">Tử Vi Độc Tọa</div>
+          <div class="kpi-sub">Tử Vi miếu vượng tại Ngọ nâng đỡ căn cơ tinh thần, dòng họ có cốt cách lãnh đạo và quý nhân phù trợ.</div>
+        </div>
+        <div class="kpi-tile">
+          <span class="coord-label">Bát Tự · Song Hoa Cái</span>
+          <div class="kpi-value">Quý · Kỷ · Quý · Bính</div>
+          <div class="kpi-sub">Quý Mùi – Kỷ Mùi – Quý Mão – Bính Thìn. Song Hoa Cái tại Mùi (Năm/Tháng) chủ thiên hướng nghệ thuật, triết học, huyền học.</div>
+        </div>
+        <div class="kpi-tile">
+          <span class="coord-label">Thần Số &amp; Chiêm Tinh</span>
+          <div class="kpi-value">5 · 11/2 · Sư Tử</div>
+          <div class="kpi-sub">Đường đời 5 (tự do, cải cách) phối Ngày sinh Master 11/2 (trực giác) và Mặt Trời Sư Tử (cung địa bàn Số 5).</div>
+        </div>
+      </div>
+
+      <!-- Interactive 12-Palace Tu Vi Chart + Inspector -->
+      <div class="tuvi-workspace">
+        <div>
+          <div class="coord-label" style="margin-bottom: var(--space-sm);">Lá Số Tử Vi 12 Cung · Nhấp từng cung để kiểm tra</div>
+          <div id="hieu-tuvi-grid" class="tuvi-grid" role="region" aria-label="Bản đồ 12 cung Tử Vi Trần Minh Hiếu">
+            <!-- Populated by JS in classical 4x4 layout -->
+          </div>
+        </div>
+
+        <aside class="panel" id="palace-inspector" aria-live="polite">
+          <div class="coord-label">Trình kiểm tra cung vị Tử Vi</div>
+          <h3 id="insp-title" style="font-family: var(--font-headline); font-size: 1.55rem; font-weight: 500; margin: var(--space-xs) 0; color: var(--primary);">Mệnh · Cung Thìn</h3>
+          <div id="insp-tags" style="display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-bottom: var(--space-md);"></div>
+          <p id="insp-body" style="color: var(--on-surface); line-height: 1.62; margin: 0 0 var(--space-md);"></p>
+          <div class="observation-well">
+            <div class="coord-label" style="margin-bottom: var(--space-xs);">Tương quan Tam Hợp &amp; Đối Chiếu</div>
+            <p id="insp-relation" style="margin: 0; font-size: 0.9rem; color: var(--on-surface-variant); line-height: 1.55;"></p>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Bát Tự & Thần Số Học Visualization -->
+      <div class="split-2">
+        <div class="panel">
+          <div class="coord-label">Tứ Trụ Bát Tự · Trần Minh Hiếu</div>
+          <h3 style="font-family: var(--font-headline); font-size: 1.45rem; font-weight: 500; margin: var(--space-xs) 0 var(--space-md);">Cấu Trúc Quý Thủy Sinh Tháng Mùi &amp; Song Hoa Cái</h3>
+          <div class="pillars-grid" style="margin-bottom: var(--space-md);">
+            <div class="pillar-card">
+              <span class="coord-label">Trụ Năm</span>
+              <span class="pillar-stem">Quý (Thủy)</span>
+              <span class="pillar-branch">Mùi (Thổ)</span>
+              <span class="badge badge-brass" style="justify-content: center;">Tỷ Kiên · Hoa Cái</span>
+            </div>
+            <div class="pillar-card">
+              <span class="coord-label">Trụ Tháng</span>
+              <span class="pillar-stem">Kỷ (Thổ)</span>
+              <span class="pillar-branch">Mùi (Thổ)</span>
+              <span class="badge badge-brass" style="justify-content: center;">Thất Sát · Hoa Cái</span>
+            </div>
+            <div class="pillar-card is-day">
+              <span class="coord-label">Trụ Ngày (Nhật Chủ)</span>
+              <span class="pillar-stem">Quý (Thủy)</span>
+              <span class="pillar-branch">Mão (Mộc)</span>
+              <span class="badge" style="justify-content: center;">Thực Thần · Trường Sinh</span>
+            </div>
+            <div class="pillar-card">
+              <span class="coord-label">Trụ Giờ</span>
+              <span class="pillar-stem">Bính (Hỏa)</span>
+              <span class="pillar-branch">Thìn (Thổ)</span>
+              <span class="badge badge-mint" style="justify-content: center;">Chính Tài · Thủy Khố</span>
+            </div>
+          </div>
+          <p style="color: var(--on-surface-variant); margin: 0 0 var(--space-md); line-height: 1.6;">
+            Nhật chủ <strong>Quý Thủy</strong> sinh tháng Mùi (mùa Hạ hỏa thổ vượng), nguyên cục có tới ba Địa Chi Thổ (Mùi – Mùi – Thìn) và Kỷ Thổ Thất Sát thấu lộ. Theo phương pháp <em>Xét Rễ</em> trong <em>Bát Tự Nhập Môn</em>, Quý Thủy có căn khí tại thủy khố Thìn (tàng Quý) và được Quý trụ Năm trợ lực nhưng vẫn thuộc thế nhược trước Sát – Tài nặng. <strong>Dụng thần ưu tiên Kim (Ấn tinh hóa Sát sinh Thân) và Thủy (Tỷ Kiếp trợ lực)</strong>. Sự xuất hiện của <strong>Song Hoa Cái tại Mùi</strong> cho thấy tư duy cô cao, nhạy bén với triết lý, nghệ thuật và nghiên cứu huyền học chuyên sâu.
+          </p>
+          <div class="chart-box">
+            <canvas id="hieuElementsChart" aria-label="Biểu đồ phân bố Ngũ Hành trong Tứ Trụ của Trần Minh Hiếu"></canvas>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="coord-label">Thần Số Học &amp; Chiêm Tinh Đối Chiếu</div>
+          <h3 style="font-family: var(--font-headline); font-size: 1.45rem; font-weight: 500; margin: var(--space-xs) 0 var(--space-md);">Trục Tự Do 5 – Trực Giác 11/2 – Sư Tử Cung 5</h3>
+          <p style="color: var(--on-surface-variant); margin: 0 0 var(--space-md); line-height: 1.6;">
+            Sinh ngày <strong>29/07/2003</strong> tạo nên sự cộng hưởng hiếm gặp giữa ba hệ thống:
+          </p>
+          <ul style="margin: 0 0 var(--space-md); padding-left: 1.25rem; color: var(--on-surface); display: grid; gap: var(--space-xs);">
+            <li><strong>Thần Số Học Đường đời 5 (2+9+0+7+2+0+0+3 = 23/5):</strong> Năng lượng hướng ngoại, ưa cải cách, tự do sáng tạo, học hỏi qua trải nghiệm thực tế đa ngành.</li>
+            <li><strong>Ngày sinh Master 11/2 (29 = 2+9 = 11):</strong> Mang năng lực trực giác khai thị và khả năng kết nối tâm thức sâu, đồng thời cần sự mềm dẻo ngoại giao của số 2 để cân bằng tính bộc trực của Thất Sát.</li>
+            <li><strong>Mặt Trời Sư Tử (Leo · Nguyên tố Lửa · Thể thức Kiên Định):</strong> Tọa cung địa bàn Số 5 (sáng tạo, biểu đạt, rủi ro). Trong <em>Chiêm Tinh Học Nội Môn</em>, Sư Tử là dấu hiệu của ý thức tự chủ cá nhân, rèn luyện sự tỏa sáng mà không rơi vào tự phụ.</li>
+          </ul>
+          <div class="observation-well">
+            <div class="coord-label" style="text-align: center;">Biểu đồ ngày sinh Pythagoras (29/07/2003)</div>
+            <div id="hieu-pytha-grid" class="pytha-grid"></div>
+            <p style="margin: var(--space-sm) 0 0; font-size: 0.85rem; color: var(--on-surface-variant); text-align: center;">
+              Hiện diện: <strong>22 · 3 · 7 · 9</strong> (Trục Tinh Thần 3–7 và Trực Giác 22–9 mạnh). Các số vắng (1, 4, 5, 6, 8) được bù bằng Đường đời <strong>5</strong> và kỷ luật Thổ Ngũ Cục.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vận Hạn 2026 - 2027 -->
+      <div class="split-2">
+        <article class="transit-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+            <span class="badge badge-brass">Vận Hạn 2026 · Bính Ngọ</span>
+            <span class="coord-label">24 Tuổi Mụ · Lưu Niên Cung Phúc Đức</span>
+          </div>
+          <h3 style="font-family: var(--font-headline); font-size: 1.4rem; font-weight: 500; margin: 0;">Năm Bản Lề Tư Duy &amp; Kiểm Soát Tài Chính (Hạn Toán Tận)</h3>
+          <p style="margin: 0; color: var(--on-surface-variant); line-height: 1.6;">
+            <strong>Tử Vi Đẩu Số:</strong> Tiểu hạn và Lưu niên đi qua cung <strong>Ngọ (Phúc Đức – Tử Vi)</strong> giúp tinh thần sáng suốt, dễ tiếp cận tri thức cao hoặc quý nhân cố vấn. Tuy nhiên theo <em>Bảng Lập Thành Về Hạn</em>, Nam 24 tuổi gặp hạn <strong>Toán Tận</strong> (chủ hao tài bất ngờ, tránh góp vốn rủi ro hay di chuyển thiếu cẩn trọng), kích hoạt trực tiếp trục Tài Bạch <strong>Tham Lang Hóa Kỵ</strong>.
+          </p>
+          <p style="margin: 0; color: var(--on-surface-variant); line-height: 1.6;">
+            <strong>Bát Tự &amp; Chiêm Tinh:</strong> Lưu niên Bính Ngọ mang Hỏa vượng hợp Mùi thành Thổ/Hỏa, làm tăng áp lực Chính Tài và cạnh tranh. Về Chiêm tinh, Mộc Tinh tiến vào Sư Tử nửa cuối 2026 (Jupiter Return) mở rộng cơ hội thể hiện năng lực, nhưng Hải Vương Tinh &amp; Thổ Tinh tại Bạch Dương đòi hỏi kỷ luật thực tế thay vì lạc quan thái quá.
+          </p>
+        </article>
+
+        <article class="transit-card is-2027">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+            <span class="badge">Vận Hạn 2027 · Đinh Mùi</span>
+            <span class="coord-label">25 Tuổi Mụ · Thái Tuế Cung Điền Trạch</span>
+          </div>
+          <h3 style="font-family: var(--font-headline); font-size: 1.4rem; font-weight: 500; margin: 0;">Năm Thái Tuế – Song Hoa Cái Phục Ngâm &amp; Hạn Địa Võng</h3>
+          <p style="margin: 0; color: var(--on-surface-variant); line-height: 1.6;">
+            <strong>Tử Vi Đẩu Số:</strong> Bước sang 25 tuổi (năm Đinh Mùi), Lưu niên nhập cung <strong>Mùi (Điền Trạch)</strong> trùng Chi năm sinh (Thái Tuế), đồng thời gặp hạn <strong>Địa Võng</strong> (cẩn trọng vướng mắc tâm lý, hợp đồng giấy tờ và thị phi giao tiếp). Cần giữ sự minh bạch trong tài sản, chỗ ở và cam kết pháp lý.
+          </p>
+          <p style="margin: 0; color: var(--on-surface-variant); line-height: 1.6;">
+            <strong>Bát Tự &amp; Chiến lược Cải Vận:</strong> Đinh Mùi tạo thế <em>tam Mùi tụ</em> kích hoạt mạnh <strong>Song Hoa Cái</strong> (sáng tạo, nghiên cứu độc lập, chuyển hóa nội tâm). Thay vì đối đầu trực diện trong biến động, đây là năm lý tưởng để học sâu chuyên môn (hành Kim – Ấn tinh), xây dựng hệ thống tri thức cá nhân và giữ thanh khoản an toàn.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 3: BÁCH KHOA TOÀN THƯ HUYỀN HỌC ĐA MÔN
+    ========================================================== -->
+    <section id="bach-khoa" class="section-block" aria-labelledby="heading-ency">
+      <div class="section-head">
+        <div>
+          <div class="coord-label">Phân hệ 03 · Kho tri thức so sánh Đông – Tây</div>
+          <h2 id="heading-ency" class="section-title">Bách Khoa Toàn Thư Huyền Học Đa Môn</h2>
+          <p class="section-sub">
+            Tra cứu thuật ngữ, cơ chế vận hành và kinh điển gốc xuyên suốt Tử Vi Đẩu Số, Bát Tự, Thần Số Học, Ngũ Thuật (Sơn – Y – Mệnh – Bốc – Tướng), Kinh Dịch, Tam Thức, Mật Tông, Chiêm Tinh Học, Tarot – Clow – Lenormand, Hermetic – Qabalah – Runes và Dược thảo học.
+          </p>
+        </div>
+        <div id="ency-count-badge" class="badge badge-mint">24 mục tra cứu</div>
+      </div>
+
+      <div class="panel">
+        <div class="ency-controls">
+          <div class="field">
+            <label for="ency-search">Tìm kiếm thuật ngữ, bộ môn, sao, quẻ hoặc kinh điển</label>
+            <input class="input" id="ency-search" type="search" placeholder="Ví dụ: Thất Sát, Kỳ Môn, Hoa Cái, Four of Pentacles, Kaempferia, Runes..." oninput="filterEncyclopedia()">
+          </div>
+          <button type="button" class="btn" onclick="resetEncyclopediaFilter()">
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i> Đặt lại bộ lọc
+          </button>
+        </div>
+
+        <div id="ency-chips" class="filter-chips" role="group" aria-label="Lọc theo phân môn huyền học"></div>
+      </div>
+
+      <div id="ency-grid" class="card-grid" aria-live="polite"></div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 4: BẢNG TRA CỨU CHUẨN & MÔ HÌNH ĐỐI CHIẾU CHÉO
+    ========================================================== -->
+    <section id="bang-tra-cuu" class="section-block" aria-labelledby="heading-tables">
+      <div class="section-head">
+        <div>
+          <div class="coord-label">Phân hệ 04 · Hệ thống bảng tra cứu thực chiến</div>
+          <h2 id="heading-tables" class="section-title">Bảng Tra Cứu Chuẩn Hóa &amp; Mô Hình Đối Chiếu Chéo</h2>
+          <p class="section-sub">
+            Tổng hợp các bảng quy đổi nền tảng từ cổ thư và báo cáo nghiên cứu: Mô hình 3 tầng Đông – Tây, Hệ thống Ngũ Thuật, Bảng Tứ Hóa 10 Thiên Can, Bảng Lập Thành Hạn (10–97 tuổi) và Danh mục kinh điển cần tích hợp.
+          </p>
+        </div>
+      </div>
+
+      <!-- Cross-referencing Model Table -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tầng Cấu Trúc</th>
+              <th>Ẩn Dụ Học Thuật</th>
+              <th>Bộ Môn Phương Đông</th>
+              <th>Bộ Môn Phương Tây</th>
+              <th>Giá Trị Ứng Dụng Thực Chiến</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Tiên Thiên (Bẩm Sinh)</strong></td>
+              <td>Khung nhà cấu trúc</td>
+              <td>Tử Vi Đẩu Số (12 cung, Cục), Tứ Trụ Bát Tự (Nhật Chủ, Dụng Thần)</td>
+              <td>Bản đồ sao gốc (Natal Chart), Thần Số Học (Đường đời, Ngày sinh)</td>
+              <td>Xác định nền tảng tính cách, thế mạnh cốt lõi, điểm nghẽn bẩm sinh và quỹ đạo dài hạn.</td>
+            </tr>
+            <tr>
+              <td><strong>Hậu Thiên (Thích Nghi)</strong></td>
+              <td>Vật liệu &amp; sự mài mòn</td>
+              <td>Nhân Tướng Học, Chỉ Tay (Fate Line, khớp ngón), Khí Sắc, Phong Thủy, Y – Dược</td>
+              <td>Sinh lý thần kinh, Tâm lý học phân tích Carl Jung (Tổ hợp vô thức), Chuyển hóa thói quen</td>
+              <td>Đo lường mức độ tu dưỡng, tác động môi trường sống và điều chỉnh thân – tâm thực tế.</td>
+            </tr>
+            <tr>
+              <td><strong>Thời Vận (Ngắn Hạn)</strong></td>
+              <td>Thời tiết tác động</td>
+              <td>Đại Vận, Lưu Niên, Phi Tinh, Kinh Dịch Lục Hào, Kỳ Môn Độn Giáp, Đại Lục Nhâm</td>
+              <td>Planets in Transit, Davison Synastry, Trải bài Tarot, Bài Clow, Cổ tự Runes</td>
+              <td>Chọn thời điểm hành sự (Trạch Nhật), nhận diện cơ hội hoặc rủi ro chu kỳ ngắn để ứng biến.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Drawer 1: Bảng Hạn Nam / Nữ 10 - 97 tuổi -->
+      <details class="lookup-drawer" open>
+        <summary>
+          <span>Bảng Lập Thành Về Hạn Theo Tuổi Mụ (Nam &amp; Nữ · 10–97 Tuổi)</span>
+          <span class="coord-label">Mở / Thu gọn</span>
+        </summary>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Nhóm Tuổi Mụ (Chu kỳ 8 hạn)</th>
+                <th>Hạn Nam Mạng</th>
+                <th>Hạn Nữ Mạng</th>
+                <th>Trọng Tâm Ứng Xử &amp; Phòng Tránh</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono-val">10 · 18 · 27 · 36 · 45 · 54 · 63 · 72 · 81 · 89/90</td>
+                <td><span class="badge badge-coral">Huỳnh Tuyền</span></td>
+                <td><span class="badge badge-coral">Toán Tận</span></td>
+                <td>Nam đề phòng sức khỏe nặng, sông nước; Nữ đề phòng hao tài đột ngột, tai nạn bất ngờ.</td>
+              </tr>
+              <tr>
+                <td class="mono-val">11 · 19/20 · 28 · 37 · 46 · 55 · 64 · 73 · 82 · 91</td>
+                <td><span class="badge badge-brass">Tam Kheo</span></td>
+                <td><span class="badge">Thiên Tinh</span></td>
+                <td>Nam chú ý tay chân, khớp xương, thị lực; Nữ chú ý tiêu hóa, ngộ độc thực phẩm, giấy tờ.</td>
+              </tr>
+              <tr>
+                <td class="mono-val">12 · 21 · 29/30 · 38 · 47 · 56 · 65 · 74 · 83 · 92</td>
+                <td><span class="badge badge-brass">Ngũ Mộ</span></td>
+                <td><span class="badge badge-brass">Ngũ Mộ</span></td>
+                <td>Bất ổn tài chính, tránh mua hàng không rõ nguồn gốc, giữ vững tinh thần và tài sản.</td>
+              </tr>
+              <tr>
+                <td class="mono-val">13 · 22 · 31 · 39/40 · 48 · 57 · 66 · 75 · 84 · 93</td>
+                <td><span class="badge">Thiên Tinh</span></td>
+                <td><span class="badge badge-brass">Tam Kheo</span></td>
+                <td>Nam thận trọng ăn uống, pháp lý; Nữ lưu tâm chân tay, tránh chỗ đông người xô bồ.</td>
+              </tr>
+              <tr>
+                <td class="mono-val">14 · 23 · 32 · 41 · 49/50 · 58 · 67 · 76 · 85 · 94</td>
+                <td><span class="badge badge-coral">Toán Tận</span></td>
+                <td><span class="badge badge-coral">Huỳnh Tuyền</span></td>
+                <td>Nam kỵ đầu tư mạo hiểm, không mang nhiều tiền bạc; Nữ dưỡng sinh khí huyết, tránh đi xa bằng thủy lộ.</td>
+              </tr>
+              <tr>
+                <td class="mono-val">15 · 24 (16/24) · 33 · 42 · 51 · 59/60 · 68 · 77 · 86 · 95</td>
+                <td><span class="badge">Thiên La</span></td>
+                <td><span class="badge badge-coral">Diêm Vương</span></td>
+                <td>Ghi chú: 24 tuổi mụ Nam ứng hàng Toán Tận (nhóm 14–23–32) hoặc Thiên La theo phép tính tuổi thực; luôn tiết chế bất an nội tâm và giữ sức khỏe.</td>
+              </tr>
+              <tr>
+                <td class="mono-val">16 · 25 · 34 · 43 · 52 · 61 · 69/70 · 78 · 87 · 96</td>
+                <td><span class="badge">Địa Võng</span></td>
+                <td><span class="badge">Địa Võng</span></td>
+                <td>Chủ lưới vây tâm lý, thị phi lời ăn tiếng nói, tránh đi đêm khuya và minh bạch văn bản.</td>
+              </tr>
+              <tr>
+                <td class="mono-val">17 · 26 · 35 · 44 · 53 · 62 · 71 · 79/80 · 88 · 97</td>
+                <td><span class="badge badge-coral">Diêm Vương</span></td>
+                <td><span class="badge">Thiên La</span></td>
+                <td>Nam chú ý bệnh tim mạch/huyết áp và người thân; Nữ giữ bình ổn tinh thần, tránh suy nghĩ tiêu cực.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <!-- Drawer 2: Bảng Tứ Hóa & Ngũ Thử Độn -->
+      <details class="lookup-drawer">
+        <summary>
+          <span>Bảng An Tứ Hóa 10 Thiên Can &amp; Khẩu Quyết Ngũ Thử Độn – Ngũ Hổ Độn</span>
+          <span class="coord-label">Mở / Thu gọn</span>
+        </summary>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Thiên Can</th>
+                <th>Âm Dương</th>
+                <th>Hóa Lộc</th>
+                <th>Hóa Quyền</th>
+                <th>Hóa Khoa</th>
+                <th>Hóa Kỵ</th>
+                <th>Ngũ Thử Độn (Giờ Tý)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Giáp</strong></td><td>Dương Mộc</td><td>Liêm Trinh</td><td>Phá Quân</td><td>Vũ Khúc</td><td>Thái Dương</td><td class="mono-val">Giáp Tý</td></tr>
+              <tr><td><strong>Ất</strong></td><td>Âm Mộc</td><td>Thiên Cơ</td><td>Thiên Lương</td><td>Tử Vi</td><td>Thái Âm</td><td class="mono-val">Bính Tý</td></tr>
+              <tr><td><strong>Bính</strong></td><td>Dương Hỏa</td><td>Thiên Đồng</td><td>Thiên Cơ</td><td>Văn Xương</td><td>Liêm Trinh</td><td class="mono-val">Mậu Tý</td></tr>
+              <tr><td><strong>Đinh</strong></td><td>Âm Hỏa</td><td>Thái Âm</td><td>Thiên Đồng</td><td>Thiên Cơ</td><td>Cự Môn</td><td class="mono-val">Canh Tý</td></tr>
+              <tr><td><strong>Mậu</strong></td><td>Dương Thổ</td><td>Tham Lang</td><td>Thái Âm</td><td>Hữu Bật</td><td>Thiên Cơ</td><td class="mono-val">Nhâm Tý</td></tr>
+              <tr><td><strong>Kỷ</strong></td><td>Âm Thổ</td><td>Vũ Khúc</td><td>Tham Lang</td><td>Thiên Lương</td><td>Văn Khúc</td><td class="mono-val">Giáp Tý</td></tr>
+              <tr><td><strong>Canh</strong></td><td>Dương Kim</td><td>Thái Dương</td><td>Vũ Khúc</td><td>Thái Âm</td><td>Thiên Đồng</td><td class="mono-val">Bính Tý</td></tr>
+              <tr><td><strong>Tân</strong></td><td>Âm Kim</td><td>Cự Môn</td><td>Thái Dương</td><td>Văn Khúc</td><td>Văn Xương</td><td class="mono-val">Mậu Tý</td></tr>
+              <tr><td><strong>Nhâm</strong></td><td>Dương Thủy</td><td>Thiên Lương</td><td>Tử Vi</td><td>Tả Phụ</td><td>Vũ Khúc</td><td class="mono-val">Canh Tý</td></tr>
+              <tr><td><strong>Quý</strong></td><td>Âm Thủy</td><td>Phá Quân</td><td>Cự Môn</td><td>Thái Âm</td><td>Tham Lang</td><td class="mono-val">Nhâm Tý</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <!-- Drawer 3: Danh mục kinh điển & giáo trình chuẩn mực Đông - Tây -->
+      <details class="lookup-drawer">
+        <summary>
+          <span>Danh Mục Kinh Điển Gốc &amp; Giáo Trình Huyền Học Đông – Tây Cần Tích Hợp</span>
+          <span class="coord-label">Mở / Thu gọn</span>
+        </summary>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Nhánh</th>
+                <th>Phân Môn</th>
+                <th>Tác Phẩm / Kinh Điển</th>
+                <th>Tác Giả / Truyền Thống</th>
+                <th>Vai Trò Tri Thức Trong Hệ Thống</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Đông</strong></td><td>Tam Thức</td><td>Kỳ Môn Độn Giáp · Thái Ất Thần Số · Đại Lục Nhâm</td><td>Cổ thư chú giải</td><td>Lập bàn Âm/Dương độn thủ công, tính 12 vận vĩ mô, an Thiên Địa bàn và phát Tam Truyền trạch nhật.</td></tr>
+              <tr><td><strong>Đông</strong></td><td>Sơn Thuật</td><td>Đạo Đức Kinh · Hoàng Đình Kinh · Chu Dịch Tham Đồng Khế</td><td>Lão Tử · Ngụy Bá Dương</td><td>Bộ ba kinh điển gốc về triết lý Đạo giáo, quán tưởng thần linh và nguyên lý Luyện Tinh–Khí–Thần Nội Đan.</td></tr>
+              <tr><td><strong>Đông</strong></td><td>Mật Tông</td><td>Giáo trình Tam Mật Tương Ứng &amp; Mạn-đà-la</td><td>Đông Mật / Tạng Truyền</td><td>Hệ thống hóa cơ chế Thủ ấn (Thân), Thần chú (Khẩu), Quán tưởng (Ý) và lý luận Hoa Nghiêm.</td></tr>
+              <tr><td><strong>Tây</strong></td><td>Hermeticism</td><td>Corpus Hermeticum &amp; The Kybalion</td><td>Hermes Trismegistus · Three Initiates</td><td>Kinh điển Hy Lạp–Ai Cập về Gnosis, vũ trụ luận và 7 nguyên lý Hermetic ứng dụng tâm lý.</td></tr>
+              <tr><td><strong>Tây</strong></td><td>Qabalah</td><td>The Mystical Qabalah &amp; The Qabalistic Tarot</td><td>Dion Fortune · Robert Wang</td><td>Chuẩn mực về Cây Đời Sống (10 Sephirot) và bản đồ tương ứng tỉ mỉ với 78 lá bài Tarot.</td></tr>
+              <tr><td><strong>Tây</strong></td><td>Ma Thuật &amp; Runes</td><td>Liber Null &amp; Psychonaut · Futhark</td><td>Peter J. Carroll · Edred Thorsson</td><td>Kỹ thuật Sigil/Gnosis của Chaos Magic và hệ thống 24 cổ tự Bắc Âu Elder Futhark.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="coord-label">Ghi chú nguồn tư liệu &amp; phương pháp luận</div>
+    <p style="margin: 0;">
+      Nội dung tổng hợp từ hệ thống văn bản đối chiếu trong kho nghiên cứu: Tử Vi Đẩu Số, Bát Tự Nhập Môn, Mệnh Lý Chỉ Yếu (Đoàn Kiến Nghiệp), Kì Môn Độn Giáp Bí Kiếp Toàn Thư, Kinh Dịch Ngô Tất Tố &amp; Nguyên Lý Toán Nhị Phân, Phong Thủy Cải Vận, Zang Fu TCM, Cheiro's Language of the Hand &amp; International Journal of Jyotish Research, Thần Số Học Cơ Bản &amp; Kiến Tạo Hạnh Phúc, Chiêm Tinh Học Cơ Bản, Chiêm Tinh Học Nội Môn, Planets in Transit, Davison Synastry, Tarot Nhập Môn (Kim Huggens), Ý Nghĩa 78 Lá Bài, Grand Jeu Lenormand, Hướng Dẫn Bói Bài Clow, Carl Jung Thực Sự Nói Gì, Kaempferia Galanga Phytochemistry, Cunningham's Magical Herbs, và Báo cáo Khuyết Thiếu &amp; Đối Chiếu Chéo Huyền Học Đông – Tây.
+    </p>
+  </footer>
+
+    <script src="./app.js"></script>
+ </body>
+</html>

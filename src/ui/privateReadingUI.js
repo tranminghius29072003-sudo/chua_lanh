@@ -37,7 +37,7 @@
       "  <div class='pr-header'>",
       "    <h2 class='pr-header-title'>✦ Góc Luận Giải Riêng Tư &amp; Chữa Lành</h2>",
       "    <div style='display:flex;align-items:center;gap:8px;'>",
-      "      <a href='./huyen-hoc.html' class='pr-btn pr-btn-secondary' style='padding:7px 12px;font-size:0.8rem;text-decoration:none;'>🧭 Đài Huyền Học</a>",
+      "      <a href='./huyen-hoc/index.html' class='pr-btn pr-btn-secondary' style='padding:7px 12px;font-size:0.8rem;text-decoration:none;'>🧭 Đài Huyền Học</a>",
       "      <button type='button' class='pr-close-btn' aria-label='Đóng'>✕</button>",
       "    </div>",
       "  </div>",
