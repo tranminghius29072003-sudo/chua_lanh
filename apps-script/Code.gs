@@ -15,6 +15,68 @@
 const SPREADSHEET_ID = "1mnR3f7SKlMNfajxZI3jDROsdTwkb6bAOnOt8yL5-YB0";
 const ADMIN_EMAIL = "tranminghius29072003@gmail.com";
 const ADMIN_SECRET_KEY = "CHUALANH2026"; // Đổi mã khóa admin nếu muốn khi đăng ký lần đầu
+const NEW_WEB_APP_URL = "https://tranminghius29072003-sudo.github.io/chua_lanh/";
+const ROOT_FOLDER_NAME = "Vũ Trụ Trả Lời V7 - Lưu Trữ & Nhật Ký";
+const ARCHIVE_FOLDER_NAME = "Nhật Ký & Bản Lưu Người Dùng";
+
+function getOrCreateFolder(name, parentFolder) {
+  const iter = parentFolder ? parentFolder.getFoldersByName(name) : DriveApp.getFoldersByName(name);
+  if (iter.hasNext()) return iter.next();
+  return parentFolder ? parentFolder.createFolder(name) : DriveApp.createFolder(name);
+}
+
+/**
+ * CHẠY HÀM NÀY 1 LẦN TRONG APPS SCRIPT (Chọn hàm setupWorkspaceResources -> Run):
+ * Tự động tạo thư mục gốc + thư mục bản lưu trên Google Drive mới (tranminghius29072003@gmail.com)
+ * và cập nhật toàn bộ bảng liên kết mới trong tab "TongQuan" của Google Sheet!
+ */
+function setupWorkspaceResources() {
+  const rootFolder = getOrCreateFolder(ROOT_FOLDER_NAME, null);
+  const archiveFolder = getOrCreateFolder(ARCHIVE_FOLDER_NAME, rootFolder);
+  const ss = getSS();
+
+  // Lưu ID thư mục vào Script Properties để tái sử dụng nhanh
+  const props = PropertiesService.getScriptProperties();
+  props.setProperty("ROOT_FOLDER_ID", rootFolder.getId());
+  props.setProperty("ARCHIVE_FOLDER_ID", archiveFolder.getId());
+
+  const links = {
+    rootFolderUrl: rootFolder.getUrl(),
+    archiveFolderUrl: archiveFolder.getUrl(),
+    webAppUrl: NEW_WEB_APP_URL,
+    huyenHocUrl: NEW_WEB_APP_URL + "huyen-hoc/",
+    blogUrl: NEW_WEB_APP_URL + "blog/",
+    forumUrl: NEW_WEB_APP_URL + "forum/",
+    sheetUrl: ss.getUrl()
+  };
+
+  const sh = ensureSheet("TongQuan", ["Loại Tài Nguyên", "Phân Hệ", "Liên Kết Truy Cập Trực Tiếp", "Mô Tả & Ghi Chú Phân Quyền"]);
+  sh.clearContents();
+  sh.appendRow(["Tài Nguyên Không Gian Làm Việc (V7 — tranminghius29072003@gmail.com)", "", "", ""]);
+  sh.appendRow(["Loại Tài Nguyên", "Nền Tảng", "Liên Kết Truy Cập Trực Tiếp", "Mô Tả & Ghi Chú Phân Quyền"]);
+  sh.appendRow(["Thư mục gốc Google Drive", "Google Drive Folder", links.rootFolderUrl, ROOT_FOLDER_NAME]);
+  sh.appendRow(["Thư mục bản lưu nhật ký người dùng", "Drive Subfolder", links.archiveFolderUrl, ARCHIVE_FOLDER_NAME + " (Snapshot HTML/PDF/Trải bài)"]);
+  sh.appendRow(["Ứng dụng Web App V7 (Chữa Lành)", "GitHub Pages", links.webAppUrl, "Không gian chữa lành, Tarot, Thiền, Luận giải riêng tư"]);
+  sh.appendRow(["Đài Huyền Học VIP (5 gói CK)", "GitHub Pages", links.huyenHocUrl, "Tử Vi 12 cung, Bát Tự, Thần Số, Bách Khoa (Khóa CK HDBank)"]);
+  sh.appendRow(["Blog Hằng Ngày (NotebookLM)", "GitHub Pages", links.blogUrl, "Blog tự tạo từ Prompt & JSON NotebookLM"]);
+  sh.appendRow(["Forum Cộng Đồng", "GitHub Pages", links.forumUrl, "Trao đổi Chữa Lành & Huyền Học"]);
+  sh.appendRow(["Bảng cơ sở dữ liệu hiện tại", "Google Spreadsheet", links.sheetUrl, "CSDL kết nối Apps Script (Users, Readings, PrivateReadings, VipPayments, BlogPosts, ForumThreads...)"]);
+
+  Logger.log("SETUP DONE: " + JSON.stringify(links));
+  return links;
+}
+
+function getWorkspaceLinks_() {
+  const props = PropertiesService.getScriptProperties();
+  const rootId = props.getProperty("ROOT_FOLDER_ID");
+  const archId = props.getProperty("ARCHIVE_FOLDER_ID");
+  return {
+    rootFolderUrl: rootId ? ("https://drive.google.com/drive/folders/" + rootId) : "",
+    archiveFolderUrl: archId ? ("https://drive.google.com/drive/folders/" + archId) : "",
+    webAppUrl: NEW_WEB_APP_URL,
+    sheetUrl: getSS().getUrl()
+  };
+}
 
 function getSS() {
   return SpreadsheetApp.openById(SPREADSHEET_ID);
@@ -277,6 +339,7 @@ function doPost(e) {
           totalDriveArchives: 0,
           recentUsers: [],
           recentReadings: [],
+          workspaceLinks: getWorkspaceLinks_(),
           isOfflinePreview: false
         }
       });
