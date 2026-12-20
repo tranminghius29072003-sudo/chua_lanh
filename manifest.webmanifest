@@ -1,0 +1,25 @@
+{
+  "name": "Vũ Trụ Trả Lời & Tarot",
+  "short_name": "Vũ Trụ Trả Lời",
+  "description": "Không gian riêng tư để dừng lại, lắng nghe bản thân và nhìn vấn đề qua 22 biểu tượng Tarot Ẩn Chính. Hoạt động 100% cục bộ, không dùng AI.",
+  "lang": "vi",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0c1020",
+  "theme_color": "#0c1020",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%230c1020'/%3E%3Ccircle cx='96' cy='96' r='68' fill='none' stroke='%23dec082' stroke-width='4'/%3E%3Ctext x='96' y='114' text-anchor='middle' font-size='64' fill='%23dec082'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%230c1020'/%3E%3Ccircle cx='256' cy='256' r='186' fill='none' stroke='%23dec082' stroke-width='10'/%3E%3Ctext x='256' y='304' text-anchor='middle' font-size='172' fill='%23dec082'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="night">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0c1020">
+  <meta name="description" content="Vũ Trụ Trả Lời & Tarot V5 — Không gian tự phản tư qua 22 lá Tarot Ẩn Chính, bàn quạt 3D, cào nhũ bạc, trải bài đôi và phòng thiền tĩnh tâm.">
+  <title>VŨ TRỤ TRẢ LỜI &amp; TAROT — Tarot • Reflection • Sanctuary</title>
+  <link rel="manifest" href="./manifest.webmanifest?v=5.1">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c1020'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='32' fill='%23dec082'%3E%E2%9C%A6%E2%80%8E%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./src/styles/main.css?v=6.0">
+  <link rel="stylesheet" href="./src/styles/privateReading.css?v=6.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="app-root"></div>
+
+  <script src="./src/cloudConfig.js?v=5.1"></script>
+  <script src="./src/contracts.js?v=5.1"></script>
+  <script src="./src/data/tarotCards.js?v=5.1"></script>
+  <script src="./src/data/universeMessages.js?v=5.1"></script>
+  <script src="./src/data/ultimateContent.js?v=5.1"></script>
+  <script src="./src/engine/normalizer.js?v=5.1"></script>
+  <script src="./src/engine/safetyEngine.js?v=5.1"></script>
+  <script src="./src/engine/intentClassifier.js?v=5.1"></script>
+  <script src="./src/engine/randomEngine.js?v=5.1"></script>
+  <script src="./src/engine/reflectionComposer.js?v=5.1"></script>
+  <script src="./src/engine/recommendationEngine.js?v=5.1"></script>
+  <script src="./src/engine/validator.js?v=5.1"></script>
+  <script src="./src/services/soundEngine.js?v=5.1"></script>
+  <script src="./src/services/cosmicCanvasEngine.js?v=5.1"></script>
+  <script src="./src/services/storageService.js?v=5.1"></script>
+  <script src="./src/services/cloudWorkspaceService.js?v=5.1"></script>
+  <script src="./src/services/pdfAndShareService.js?v=6.0"></script>
+  <script src="./src/services/privateReadingService.js?v=6.0"></script>
+  <script src="./src/ui/app.js?v=6.0"></script>
+  <script src="./src/ui/privateReadingUI.js?v=6.0"></script>
+  <script>
+    (function () {
+      "use strict";
+      var rootEl = document.getElementById("app-root");
+
+      if ("caches" in window) {
+        window.caches.delete("vu-tru-tra-loi-static-v1").catch(function () {});
+      }
+
+      function renderBootRecovery(reasonText, missingFiles) {
+        if (!rootEl) return;
+        while (rootEl.firstChild) {
+          rootEl.removeChild(rootEl.firstChild);
+        }
+        var card = document.createElement("div");
+        card.setAttribute("style", "max-width:560px;margin:10vh auto;padding:28px 24px;border-radius:20px;background:rgba(20,26,48,0.92);border:1px solid rgba(222,192,130,0.35);color:#f4f6fc;font-family:system-ui,sans-serif;text-align:center;box-shadow:0 18px 48px rgba(0,0,0,0.45);");
+
+        var icon = document.createElement("div");
+        icon.setAttribute("style", "font-size:2rem;margin-bottom:8px;");
+        icon.textContent = "✦";
+        card.appendChild(icon);
+
+        var h2 = document.createElement("h2");
+        h2.setAttribute("style", "margin:0 0 10px;font-size:1.3rem;color:#f3d28f;");
+        h2.textContent = "Đang làm mới phiên bản Vũ Trụ Trả Lời";
+        card.appendChild(h2);
+
+        var desc = document.createElement("p");
+        desc.setAttribute("style", "margin:0 0 14px;line-height:1.6;color:#cbd5e8;font-size:0.95rem;");
+        desc.textContent = reasonText;
+        card.appendChild(desc);
+
+        if (missingFiles && missingFiles.length) {
+          var sub = document.createElement("p");
+          sub.setAttribute("style", "margin:10px 0 6px;font-weight:600;color:#f3d28f;");
+          sub.textContent = "Các tệp chưa tải được (kiểm tra thư mục trên GitHub):";
+          card.appendChild(sub);
+
+          var ul = document.createElement("ul");
+          ul.setAttribute("style", "text-align:left;margin:6px auto 16px;max-width:460px;line-height:1.7;color:#e7ecf8;");
+          for (var j = 0; j < missingFiles.length; j += 1) {
+            var li = document.createElement("li");
+            var codeEl = document.createElement("code");
+            codeEl.textContent = missingFiles[j];
+            li.appendChild(codeEl);
+            ul.appendChild(li);
+          }
+          card.appendChild(ul);
+        }
+
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.setAttribute("style", "cursor:pointer;padding:12px 22px;border-radius:999px;border:none;font-weight:600;font-size:0.95rem;background:linear-gradient(135deg,#f3d28f,#d4a959);color:#151828;");
+        btn.textContent = "🔄 Xóa bộ nhớ đệm cũ & Tải lại ngay";
+        btn.onclick = function () {
+          var tasks = [];
+          if ("serviceWorker" in navigator) {
+            tasks.push(
+              navigator.serviceWorker.getRegistrations().then(function (regs) {
+                return Promise.all(regs.map(function (r) { return r.unregister(); }));
+              })
+            );
+          }
+          if ("caches" in window) {
+            tasks.push(
+              window.caches.keys().then(function (keys) {
+                return Promise.all(keys.map(function (k) { return window.caches.delete(k); }));
+              })
+            );
+          }
+          Promise.all(tasks).finally(function () {
+            window.location.reload();
+          });
+        };
+        card.appendChild(btn);
+        rootEl.appendChild(card);
+      }
+
+      var requiredMap = [
+        ["contracts", "src/contracts.js"],
+        ["tarotCards", "src/data/tarotCards.js"],
+        ["universeMessages", "src/data/universeMessages.js"],
+        ["ultimateContent", "src/data/ultimateContent.js"],
+        ["normalizer", "src/engine/normalizer.js"],
+        ["safetyEngine", "src/engine/safetyEngine.js"],
+        ["intentClassifier", "src/engine/intentClassifier.js"],
+        ["randomEngine", "src/engine/randomEngine.js"],
+        ["reflectionComposer", "src/engine/reflectionComposer.js"],
+        ["recommendationEngine", "src/engine/recommendationEngine.js"],
+        ["validator", "src/engine/validator.js"],
+        ["soundEngine", "src/services/soundEngine.js"],
+        ["cosmicCanvasEngine", "src/services/cosmicCanvasEngine.js"],
+        ["storageService", "src/services/storageService.js"],
+        ["cloudWorkspaceService", "src/services/cloudWorkspaceService.js"],
+        ["pdfAndShareService", "src/services/pdfAndShareService.js"],
+        ["app", "src/ui/app.js"]
+      ];
+
+      var vttl = window.VTTL || {};
+      var missing = [];
+      for (var i = 0; i < requiredMap.length; i += 1) {
+        if (!vttl[requiredMap[i][0]]) {
+          missing.push(requiredMap[i][1]);
+        }
+      }
+
+      if (missing.length > 0) {
+        renderBootRecovery(
+          "Trình duyệt đang giữ bản lưu cũ hoặc thiếu một số tệp trong thư mục src/ khi tải lên GitHub.",
+          missing
+        );
+        return;
+      }
+
+      try {
+        window.__vttlInstance = window.VTTL.app.initApp(rootEl);
+      } catch (bootErr) {
+        renderBootRecovery(
+          "Phát hiện xung đột bộ nhớ đệm từ phiên bản trước (" + String((bootErr && bootErr.message) || bootErr) + "). Hãy bấm nút bên dưới để làm mới hoàn toàn.",
+          []
+        );
+        return;
+      }
+
+      if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+        navigator.serviceWorker.register("./sw.js?v=5.1").then(function (reg) {
+          if (reg && typeof reg.update === "function") {
+            reg.update().catch(function () {});
+          }
+        }).catch(function () {});
+      }
+    })();
+  </script>
+  <script async src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+</body>
+</html>
