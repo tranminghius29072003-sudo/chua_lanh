@@ -1,29 +1,10 @@
 "use strict";
 
-const CACHE_NAME = "vu-tru-tra-loi-static-v5-1";
+const CACHE_NAME = "vu-tru-tra-loi-static-v9-3";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
-  "./manifest.webmanifest",
-  "./src/styles/main.css?v=5.1",
-  "./src/cloudConfig.js?v=5.1",
-  "./src/contracts.js?v=5.1",
-  "./src/data/tarotCards.js?v=5.1",
-  "./src/data/universeMessages.js?v=5.1",
-  "./src/data/ultimateContent.js?v=5.1",
-  "./src/engine/normalizer.js?v=5.1",
-  "./src/engine/safetyEngine.js?v=5.1",
-  "./src/engine/intentClassifier.js?v=5.1",
-  "./src/engine/randomEngine.js?v=5.1",
-  "./src/engine/reflectionComposer.js?v=5.1",
-  "./src/engine/recommendationEngine.js?v=5.1",
-  "./src/engine/validator.js?v=5.1",
-  "./src/services/soundEngine.js?v=5.1",
-  "./src/services/cosmicCanvasEngine.js?v=5.1",
-  "./src/services/storageService.js?v=5.1",
-  "./src/services/cloudWorkspaceService.js?v=5.1",
-  "./src/services/pdfAndShareService.js?v=5.1",
-  "./src/ui/app.js?v=5.1"
+  "./manifest.webmanifest"
 ];
 
 self.addEventListener("install", function (event) {

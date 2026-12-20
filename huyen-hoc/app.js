@@ -650,6 +650,7 @@
       if (genderEl) genderEl.value = `Nam`;
       if (hourEl) hourEl.value = `4`;
       runCalculation();
+      if (nameEl) nameEl.dispatchEvent(new Event(`change`));
     }
 
     function loadTodayPreset() {
@@ -666,6 +667,7 @@
       if (dateEl) dateEl.value = `${y}-${m}-${d}`;
       if (hourEl) hourEl.value = String(hIdx);
       runCalculation();
+      if (nameEl) nameEl.dispatchEvent(new Event(`change`));
     }
 
     function saveCurrentProfile() {
@@ -706,6 +708,7 @@
       if (genderEl) genderEl.value = item.gender;
       if (hourEl) hourEl.value = String(item.hourIdx);
       runCalculation();
+      if (nameEl) nameEl.dispatchEvent(new Event(`change`));
     }
 
     function deleteSavedProfile(idx) {
@@ -1482,6 +1485,7 @@
 
       renderSavedProfiles();
       runCalculation();
+      if (nameEl) nameEl.dispatchEvent(new Event(`change`));
       renderTuViBoard();
       initWuXingChart();
       renderEncyCategories();

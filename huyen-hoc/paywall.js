@@ -542,7 +542,20 @@
     if (window.__hhMatchWired) return;
     window.__hhMatchWired = true;
     const ids = ["inp-name", "inp-date", "inp-gender", "inp-hour"];
+    let lastTierState = getActiveTier();
     const onChange = function () {
+      const nextTier = getActiveTier();
+      const confirmTextEl = document.getElementById("hh-confirm-person-text");
+      if (nextTier === lastTierState && confirmTextEl) {
+        // Cập nhật mượt dòng xác nhận người xem tại chỗ — không gây nháy mã QR
+        const curP = getCurrentFormPerson();
+        const hourSelectEl = document.getElementById("inp-hour");
+        const curHourText = (hourSelectEl && hourSelectEl.options[hourSelectEl.selectedIndex]) ? hourSelectEl.options[hourSelectEl.selectedIndex].text : "";
+        confirmTextEl.textContent = (curP.name || "Chưa nhập tên") + " • " + (curP.date || "—") + " • " + curP.gender + (curHourText ? (" • Giờ " + curHourText) : "");
+        applySinglePersonLock(nextTier);
+        return;
+      }
+      lastTierState = nextTier;
       const oldGate = document.getElementById("hh-paywall-gate");
       if (oldGate) oldGate.remove();
       applyLockState();

@@ -47,6 +47,7 @@
   <script src="./src/ui/sharedAuth.js?v=9.0"></script>
   <script src="./src/ui/privateReadingUI.js?v=9.0"></script>
   <script src="./src/services/healingAmbientPlayer.js?v=9.2"></script>
+  <script src="./src/services/healingAmbientPlayer.js?v=9.2"></script>
   <script>
     (function () {
       "use strict";
@@ -172,7 +173,7 @@
       }
 
       if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
-        navigator.serviceWorker.register("./sw.js?v=6.1").then(function (reg) {
+        navigator.serviceWorker.register("./sw.js?v=9.3").then(function (reg) {
           if (reg && typeof reg.update === "function") {
             reg.update().catch(function () {});
           }

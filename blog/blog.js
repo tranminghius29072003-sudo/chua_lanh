@@ -10,7 +10,7 @@
       category: "Chữa lành",
       energyTag: "Tĩnh Tâm • Buông Nhẹ",
       readTime: "3 phút đọc",
-      title: "HỌC CÁCH NGỪNG TỰ KHẮT KHE VỚI CHÍNH MÌNH KHI NĂM CŨ DẦN KHÉP LẠI",
+      title: "Học Cách Ngừng Tự Khắt Khe Với Chính Mình Khi Năm Cũ Dần Khép Lại",
       excerpt: "Cuối năm thường khiến chúng ta nhìn lại những điều chưa trọn vẹn. Nhưng bạn đã đi xa hơn rất nhiều so với những gì tâm trí mệt mỏi đang kể.",
       sections: [
         {
@@ -30,7 +30,7 @@
       category: "Tử Vi",
       energyTag: "Bản Lĩnh • Chuyển Hóa",
       readTime: "4 phút đọc",
-      title: "SÁT PHÁ THAM KHÔNG ĐÁNG SỢ: NGHỆ THUẬT CHUYỂN HÓA BÃO GIÔNG THÀNH BẢN LĨNH",
+      title: "Sát Phá Tham Không Đáng Sợ: Nghệ Thuật Chuyển Hóa Bão Giông Thành Bản Lĩnh",
       excerpt: "Trong Tử Vi Đẩu Số, bộ ba Thất Sát – Phá Quân – Tham Lang thường gắn với biến động. Nhưng chính biến động lại là lò luyện nên những người tiên phong.",
       sections: [
         {
@@ -50,7 +50,7 @@
       category: "Tarot",
       energyTag: "Nhận Thức • Ranh Giới",
       readTime: "3 phút đọc",
-      title: "BÀI HỌC TỪ LÁ THE HERMIT: IM LẶNG KHÔNG PHẢI LÀ CÔ ĐỘC",
+      title: "Bài Học Từ Lá The Hermit: Im Lặng Không Phải Là Cô Độc",
       excerpt: "Có những giai đoạn vũ trụ kéo chúng ta lùi lại khỏi đám đông không phải để bỏ rơi, mà để ngọn đèn bên trong đủ sáng soi rõ con đường kế tiếp.",
       sections: [
         {
