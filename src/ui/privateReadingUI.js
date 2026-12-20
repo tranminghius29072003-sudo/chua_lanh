@@ -113,9 +113,18 @@
         modalBody.innerHTML = [
           "<div class='pr-notice'>",
           "  <strong>🔒 Không gian hoàn toàn riêng tư:</strong> Yêu cầu luận giải và câu trả lời chỉ hiển thị duy nhất trong tài khoản của bạn.<br>",
-          "  Hãy bấm nút <strong>Tài khoản / Đăng nhập</strong> trên thanh tiêu đề của trang web để đăng nhập (hoặc tạo tài khoản mới trong 10 giây) rồi quay lại đây nhé!",
+          "  Bạn có thể chọn <strong>🌱 Gửi Hữu Duyên (Miễn phí)</strong> hoặc <strong>✨ Luận Giải Riêng Ưu Tiên (80.000đ / người)</strong> sau khi đăng nhập.",
+          "  <div style='margin-top:12px;'><button type='button' class='pr-btn pr-btn-primary' id='pr-goto-login-btn'>🔑 Đóng &amp; Mở Mục Đăng Nhập Ngay</button></div>",
           "</div>"
         ].join("");
+        const loginBtn = modalBody.querySelector("#pr-goto-login-btn");
+        if (loginBtn) {
+          loginBtn.addEventListener("click", function () {
+            closeModal();
+            const authBtn = document.querySelector("[data-action='open-auth'], .vttl-auth-btn");
+            if (authBtn) authBtn.click();
+          });
+        }
         return;
       }
 
@@ -132,6 +141,16 @@
         "  🔒 Đang đăng nhập với tài khoản: <strong>" + (user.displayName || user.identifierKey) + "</strong>. Mọi thông tin ngày giờ sinh và bài luận giải của bạn đều được bảo mật riêng tư.",
         "</div>",
         "<form id='pr-create-form'>",
+        "  <div class='pr-field'>",
+        "    <label>Hình thức luận giải (áp dụng cho 01 người) *</label>",
+        "    <select class='pr-select' name='requestType' id='pr-req-type'>",
+        "      <option value='huu_duyen_free'>🌱 Gửi Hữu Duyên — Miễn phí (chờ duyệt theo duyên)</option>",
+        "      <option value='vip_priority_80k'>✨ Luận Giải Riêng Ưu Tiên — 80.000đ / 1 người (hoặc đã mua gói 159k)</option>",
+        "    </select>",
+        "  </div>",
+        "  <div id='pr-vip-pay-box' style='display:none;padding:12px 14px;border-radius:12px;background:rgba(223,170,91,0.1);border:1px solid rgba(223,170,91,0.35);margin-bottom:14px;font-size:0.84rem;color:#f5dcb0;line-height:1.55;'>",
+        "    <strong>✨ Luận Giải Riêng Ưu Tiên (80.000đ / 1 người):</strong> Chuyển khoản <strong>HDBank • STK: 040704070016381 • TRAN MINH HIEU</strong> (Nội dung: <code>LGR80 " + (user.displayName || "TEN").replace(/\s+/g, "").toUpperCase().slice(0, 8) + "</code>), hoặc ghi Mã VIP gói 159k vào ô Bối cảnh bên dưới.",
+        "  </div>",
         "  <div class='pr-grid'>",
         "    <div class='pr-field'>",
         "      <label>Họ tên / Biệt danh *</label>",
@@ -185,9 +204,18 @@
 
       const form = modalBody.querySelector("#pr-create-form");
       const statusEl = modalBody.querySelector("#pr-create-status");
+      const reqTypeEl = modalBody.querySelector("#pr-req-type");
+      const vipBox = modalBody.querySelector("#pr-vip-pay-box");
+      if (reqTypeEl && vipBox) {
+        reqTypeEl.addEventListener("change", function () {
+          vipBox.style.display = reqTypeEl.value === "vip_priority_80k" ? "block" : "none";
+        });
+      }
       form.addEventListener("submit", async function (e) {
         e.preventDefault();
         const fd = new FormData(form);
+        const rType = fd.get("requestType") || "huu_duyen_free";
+        const rTag = rType === "vip_priority_80k" ? "[ƯU TIÊN 80K/159K] " : "[HỮU DUYÊN FREE] ";
         const res = await svc.createRequest(user, {
           fullName: fd.get("fullName"),
           ageOrDob: fd.get("ageOrDob"),
@@ -195,10 +223,11 @@
           birthPlace: fd.get("birthPlace"),
           birthTime: fd.get("birthTime"),
           discipline: fd.get("discipline"),
+          requestType: rType,
           q1: fd.get("q1"),
           q2: fd.get("q2"),
           q3: fd.get("q3"),
-          contextNote: fd.get("contextNote")
+          contextNote: rTag + String(fd.get("contextNote") || "").trim()
         });
         statusEl.innerHTML = "<div class='pr-toast'>" + res.messageVi + "</div>";
         if (res.ok) {

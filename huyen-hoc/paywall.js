@@ -18,40 +18,40 @@
       name: "Cơ Bản (1 người)",
       price: 59000,
       priceLabel: "59.000đ",
-      desc: "Mở 4 bài luận giải chi tiết (Lịch pháp, Nạp âm, Tứ Hóa, Thần số & Hoàng đạo) • 1 người."
+      desc: "Mở 4 bài luận giải chi tiết cho lá số bạn vừa nhập (Tứ Trụ, Nạp Âm, Tứ Hóa, Thần Số)."
     },
     {
       id: "private_only",
       code: "HH80",
-      name: "Luận Giải Riêng (1 người)",
+      name: "Luận Giải Riêng 1-1 (Ưu tiên)",
       price: 80000,
       priceLabel: "80.000đ",
-      desc: "Mở 4 bài luận giải + 1 bài hỏi sâu riêng tư qua Hộp thư • 1 người."
+      desc: "Gửi 3 câu hỏi riêng → Admin luận giải chuyên sâu 1-1 gửi Hộp thư (Hữu duyên free chờ theo duyên)."
     },
     {
       id: "combo_2",
       code: "HH99",
-      name: "Combo Chuyên Sâu (1 người)",
+      name: "Combo Tự Tra Cứu (1 người)",
       price: 99000,
       priceLabel: "99.000đ",
-      desc: "Mở 4 bài luận giải + Bàn Tử Vi 12 cung & Biểu đồ Ngũ Hành • 1 người."
+      desc: "Mở 4 bài luận lá số + Hồ sơ Phân Tích Mẫu 12 Cung & Biểu đồ Ngũ Hành để đối chiếu."
     },
     {
       id: "full_sys",
       code: "HH139",
-      name: "Full Hệ Thống (1 người)",
+      name: "Full Kho Huyền Học (1 người)",
       price: 139000,
       priceLabel: "139.000đ",
-      desc: "Trọn bộ: 4 bài luận + Bàn 12 cung + Bách khoa 24 mục + 4 bảng tra cứu • 1 người."
+      desc: "Mở 100% trên web: 4 bài luận + Mẫu 12 cung + Bách khoa 24 mục + 4 Bảng tra cứu cổ thư."
     },
     {
       id: "full_deep",
       code: "HH159",
-      name: "Full + Hỏi Sâu (1 người)",
+      name: "Full Web + Luận Riêng 1-1",
       price: 159000,
       priceLabel: "159.000đ",
-      hot: "ĐƯỢC CHỌN NHIỀU",
-      desc: "Full toàn bộ hệ thống + 1 bài luận giải hỏi sâu riêng tư • 1 người."
+      hot: "TIẾT KIỆM 60K",
+      desc: "Trọn gói Full Kho Huyền Học (139k) + 01 bài Luận Giải Riêng 1-1 Ưu Tiên (80k)."
     }
   ];
 
@@ -143,11 +143,11 @@
 
   const TIER_PERMISSIONS = {
     none: { label: "Chưa mở khóa", unlocked: [] },
-    basic_1: { label: "Cơ Bản (1 môn - 59k)", unlocked: ["calc-essays"] },
-    private_only: { label: "Luận Giải Riêng (80k)", unlocked: ["calc-essays"] },
-    combo_2: { label: "Combo 2 Môn (99k)", unlocked: ["calc-essays", "sec-sample"] },
-    full_sys: { label: "Full Hệ Thống (139k)", unlocked: ["calc-essays", "sec-sample", "sec-ency", "sec-tables"] },
-    full_deep: { label: "Full + Hỏi Sâu Riêng (159k)", unlocked: ["calc-essays", "sec-sample", "sec-ency", "sec-tables"] },
+    basic_1: { label: "Cơ Bản (59k)", unlocked: ["calc-essays"] },
+    private_only: { label: "Luận Giải Riêng 1-1 (80k)", unlocked: [] },
+    combo_2: { label: "Combo Tự Tra Cứu (99k)", unlocked: ["calc-essays", "sec-sample"] },
+    full_sys: { label: "Full Kho Huyền Học (139k)", unlocked: ["calc-essays", "sec-sample", "sec-ency", "sec-tables"] },
+    full_deep: { label: "Full + Luận Riêng 1-1 (159k)", unlocked: ["calc-essays", "sec-sample", "sec-ency", "sec-tables"] },
     admin: { label: "Admin • Toàn quyền", unlocked: ["calc-essays", "sec-sample", "sec-ency", "sec-tables"] }
   };
 
@@ -469,11 +469,17 @@
           applyLockState();
           window.dispatchEvent(new Event("resize"));
           const info = TIER_PERMISSIONS[matchedTier] || TIER_PERMISSIONS.full_sys;
-          if (info.unlocked.length < 4) {
+          if (matchedTier === "private_only") {
             const nextMsg = document.getElementById("hh-pay-msg");
             if (nextMsg) {
               nextMsg.className = "hh-pay-msg";
-              nextMsg.textContent = "✓ Đã mở khóa ngay " + (matchedLabel || info.label) + "! Hãy cuộn lên trên xem 4 bài luận giải chi tiết vừa mở nhé (các mục nâng cao hơn vẫn được khóa đúng gói).";
+              nextMsg.innerHTML = '✓ Đã xác nhận gói <strong>Luận Giải Riêng 1-1 (80k)</strong>! Hãy sang trang <a href="../index.html" style="color:#f5dcb0;text-decoration:underline;">🌿 Chữa Lành → bấm 🌙 Luận Giải Riêng Tư</a> để gửi 3 câu hỏi ưu tiên của bạn nhé.';
+            }
+          } else if (info.unlocked.length < 4) {
+            const nextMsg = document.getElementById("hh-pay-msg");
+            if (nextMsg) {
+              nextMsg.className = "hh-pay-msg";
+              nextMsg.textContent = "✓ Đã mở khóa ngay " + (matchedLabel || info.label) + "! Hãy cuộn lên trên xem phần vừa mở (các mục cấp cao hơn vẫn được khóa đúng gói).";
             }
           }
         } else {

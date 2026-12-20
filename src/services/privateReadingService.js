@@ -334,6 +334,7 @@
       birthPlace: String(form.birthPlace || "").trim(),
       birthTime: String(form.birthTime || "Không nhớ rõ giờ sinh").trim(),
       discipline: String(form.discipline || "tu_vi").trim(),
+      requestType: String(form.requestType || "huu_duyen_free").trim(),
       questions: [
         String(form.q1 || "").trim(),
         String(form.q2 || "").trim(),
