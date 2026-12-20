@@ -8,10 +8,54 @@
     bankName: "HDBank",
     bankBin: "970437", // Mã BIN NAPAS chính thức của HDBank (VietQR)
     accountNumber: "040704070016381",
-    accountHolder: "TRAN MINH HIEU",
-    priceLabel: "99.000đ / trọn gói mở khóa + luận giải chi tiết",
-    priceAmount: 99000
+    accountHolder: "TRAN MINH HIEU"
   };
+
+  const PACKAGES = [
+    {
+      id: "basic_1",
+      code: "HH59",
+      name: "Cơ Bản (1 môn)",
+      price: 59000,
+      priceLabel: "59.000đ",
+      desc: "Chọn 1: Tử Vi / Thần Số Học / Cung Hoàng Đạo."
+    },
+    {
+      id: "private_only",
+      code: "HH80",
+      name: "Luận Giải Riêng",
+      price: 80000,
+      priceLabel: "80.000đ",
+      desc: "Chỉ xem bài luận giải chi tiết riêng tư theo câu hỏi."
+    },
+    {
+      id: "combo_2",
+      code: "HH99",
+      name: "Combo 2 Môn",
+      price: 99000,
+      priceLabel: "99.000đ",
+      desc: "Kết hợp 2 trong 3: Tử Vi, Thần Số, Hoàng Đạo."
+    },
+    {
+      id: "full_sys",
+      code: "HH139",
+      name: "Full Hệ Thống",
+      price: 139000,
+      priceLabel: "139.000đ",
+      desc: "Mở khóa trọn bộ 12 cung, Bách khoa & 4 bảng tra cứu."
+    },
+    {
+      id: "full_deep",
+      code: "HH159",
+      name: "Full + Hỏi Sâu Riêng",
+      price: 159000,
+      priceLabel: "159.000đ",
+      hot: "ĐƯỢC CHỌN NHIỀU",
+      desc: "Full toàn bộ + 1 bài luận giải hỏi sâu riêng tư."
+    }
+  ];
+
+  let selectedPkg = PACKAGES[4]; // Mặc định gói Full + Hỏi Sâu 159k
 
   const UNLOCK_STORAGE_KEY = "vttl_hh_vip_unlocked_v7";
   const DEFAULT_VIP_CODES = ["VIPHUYENHOC2026", "MINHHIEUVIP"]; // Mã dự phòng khi chưa cấu hình trên Sheet
@@ -55,7 +99,7 @@
   function buildTransferMemo() {
     const user = getAuthUser();
     const tag = user && user.userId ? user.userId.slice(-6).toUpperCase() : Math.random().toString(36).slice(2, 7).toUpperCase();
-    return "HUYENHOC " + tag;
+    return (selectedPkg.code || "HUYENHOC") + " " + tag;
   }
 
   function getVietQrUrl(memo) {
@@ -64,7 +108,7 @@
     }
     return "https://img.vietqr.io/image/" + encodeURIComponent(BANK_CONFIG.bankBin) + "-" +
       encodeURIComponent(BANK_CONFIG.accountNumber) + "-compact2.png?amount=" +
-      encodeURIComponent(BANK_CONFIG.priceAmount) + "&addInfo=" +
+      encodeURIComponent(selectedPkg.price) + "&addInfo=" +
       encodeURIComponent(memo) + "&accountName=" +
       encodeURIComponent(BANK_CONFIG.accountHolder);
   }
@@ -142,32 +186,36 @@
       const gate = document.createElement("div");
       gate.id = "hh-paywall-gate";
       gate.className = "hh-lock-overlay-card";
-      const memo = buildTransferMemo();
+      let memo = buildTransferMemo();
       const qrUrl = getVietQrUrl(memo);
       const user = getAuthUser();
+      const pkgsHtml = PACKAGES.map(function (pkg) {
+        return '<button type="button" class="hh-pkg-card' + (pkg.id === selectedPkg.id ? " active" : "") + '" data-pkg-id="' + pkg.id + '">' +
+          (pkg.hot ? '<span class="hh-pkg-hot">' + pkg.hot + '</span>' : '') +
+          '<span class="hh-pkg-name">' + pkg.name + '</span>' +
+          '<span class="hh-pkg-price">' + pkg.priceLabel + '</span>' +
+          '<span class="hh-pkg-desc">' + pkg.desc + '</span>' +
+          '</button>';
+      }).join("");
 
       gate.innerHTML = [
-        '<div class="hh-lock-badge">🔒 Khu vực Huyền Học Chuyên Sâu • Cần Mở Khóa</div>',
-        '<h2 class="hh-lock-title">Chuyển Khoản Để Xem Full &amp; Nhận Luận Giải Chi Tiết</h2>',
-        '<p class="hh-lock-desc">Bạn vẫn có thể xem trước công cụ quy đổi cơ bản phía trên. Để mở khóa <strong>toàn bộ Bàn Tử Vi 12 cung, Biểu đồ Ngũ Hành, Bách Khoa 24 mục, 4 Bảng tra cứu chuẩn</strong> và nhận <strong>bài luận giải chi tiết riêng tư</strong>, vui lòng chuyển khoản và gửi xác nhận.</p>',
-        '<div class="hh-lock-perks">',
-        '  <div>✦ Mở khóa trọn bộ 12 cung &amp; Ngũ Hành</div>',
-        '  <div>✦ Bách khoa 24 mục / 10 chuyên mục</div>',
-        '  <div>✦ 4 Bảng tra cứu cổ thư chuẩn hóa</div>',
-        '  <div>✦ 1 Bài luận giải chi tiết gửi riêng tư</div>',
-        '</div>',
+        '<div class="hh-lock-badge">🔒 Khu vực Huyền Học Chuyên Sâu • Chọn Gói Mở Khóa</div>',
+        '<h2 class="hh-lock-title">Chọn Gói Xem &amp; Nhận Luận Giải Chi Tiết</h2>',
+        '<p class="hh-lock-desc">Chọn gói phù hợp với bạn bên dưới — mã <strong>QR VietQR HDBank</strong>, số tiền và nội dung chuyển khoản sẽ tự động cập nhật ngay lập tức.</p>',
+        '<div class="hh-pkg-grid" id="hh-pkg-grid">' + pkgsHtml + '</div>',
         '<div class="hh-bank-box">',
         '  <div class="hh-bank-rows">',
+        '    <div class="hh-bank-row"><span class="hh-bank-label">Gói đã chọn</span><span class="hh-bank-val" id="hh-sel-pkg-name">' + selectedPkg.name + '</span></div>',
         '    <div class="hh-bank-row"><span class="hh-bank-label">Ngân hàng</span><span class="hh-bank-val">' + BANK_CONFIG.bankName + '</span></div>',
         '    <div class="hh-bank-row"><span class="hh-bank-label">Số tài khoản</span><span class="hh-bank-val">' + BANK_CONFIG.accountNumber + ' <button type="button" class="hh-copy-mini" id="hh-copy-stk">Copy</button></span></div>',
         '    <div class="hh-bank-row"><span class="hh-bank-label">Chủ tài khoản</span><span class="hh-bank-val">' + BANK_CONFIG.accountHolder + '</span></div>',
-        '    <div class="hh-bank-row"><span class="hh-bank-label">Chi phí</span><span class="hh-bank-val">' + BANK_CONFIG.priceLabel + '</span></div>',
-        '    <div class="hh-bank-row"><span class="hh-bank-label">Nội dung CK</span><span class="hh-bank-val">' + memo + ' <button type="button" class="hh-copy-mini" id="hh-copy-memo">Copy</button></span></div>',
+        '    <div class="hh-bank-row"><span class="hh-bank-label">Số tiền CK</span><span class="hh-bank-val" id="hh-sel-pkg-price">' + selectedPkg.priceLabel + '</span></div>',
+        '    <div class="hh-bank-row"><span class="hh-bank-label">Nội dung CK</span><span class="hh-bank-val"><span id="hh-sel-memo">' + memo + '</span> <button type="button" class="hh-copy-mini" id="hh-copy-memo">Copy</button></span></div>',
         '  </div>',
         '  <div class="hh-qr-wrap">',
         qrUrl
-          ? ('<img src="' + qrUrl + '" alt="Mã QR chuyển khoản VietQR"><span style="font-size:0.7rem;color:#384d73;font-weight:600;">Quét bằng app ngân hàng</span>')
-          : '<div class="hh-qr-placeholder">Chủ web cập nhật<br><code>bankBin</code> &amp; <code>accountNumber</code><br>trong <code>huyen-hoc/paywall.js</code><br>để tự hiện QR VietQR</div>',
+          ? ('<img id="hh-qr-img" src="' + qrUrl + '" alt="Mã QR chuyển khoản VietQR"><span style="font-size:0.7rem;color:#384d73;font-weight:600;">Quét QR HDBank</span>')
+          : '<div class="hh-qr-placeholder">Cập nhật STK để hiện QR</div>',
         '  </div>',
         '</div>',
         '<div class="hh-pay-tabs">',
@@ -190,6 +238,23 @@
       ].join("");
 
       secSample.parentNode.insertBefore(gate, secSample);
+
+      gate.querySelectorAll(".hh-pkg-card").forEach(function (card) {
+        card.addEventListener("click", function () {
+          const id = card.getAttribute("data-pkg-id");
+          const found = PACKAGES.find(function (p) { return p.id === id; });
+          if (!found) return;
+          selectedPkg = found;
+          memo = buildTransferMemo();
+          gate.querySelectorAll(".hh-pkg-card").forEach(function (c) { c.classList.remove("active"); });
+          card.classList.add("active");
+          gate.querySelector("#hh-sel-pkg-name").textContent = selectedPkg.name;
+          gate.querySelector("#hh-sel-pkg-price").textContent = selectedPkg.priceLabel;
+          gate.querySelector("#hh-sel-memo").textContent = memo;
+          const qrImg = gate.querySelector("#hh-qr-img");
+          if (qrImg) qrImg.src = getVietQrUrl(memo);
+        });
+      });
 
       gate.querySelector("#hh-copy-stk").addEventListener("click", function (e) {
         copyText(BANK_CONFIG.accountNumber, e.target);
@@ -235,8 +300,8 @@
                   name: name,
                   contact: contact,
                   memo: memo,
-                  amount: BANK_CONFIG.priceAmount,
-                  note: note,
+                  amount: selectedPkg.price,
+                  note: "[Gói: " + selectedPkg.name + " - " + selectedPkg.priceLabel + "] " + note,
                   createdAtIso: new Date().toISOString()
                 }
               })
