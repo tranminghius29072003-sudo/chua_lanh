@@ -201,6 +201,31 @@ function doPost(e) {
       return jsonResponse({ ok: false, messageVi: "Không tìm thấy yêu cầu tương ứng." });
     }
 
+    if (action === "adminOverview") {
+      const user = verifyAuth(payload.identifier, payload.pinHash);
+      if (!user || user.role !== "admin") {
+        return jsonResponse({ ok: false, messageVi: "Chỉ Quản trị viên mới có quyền xem thống kê." });
+      }
+      const ss = getSS();
+      const countRows = function (name) {
+        const sh = ss.getSheetByName(name);
+        return sh ? Math.max(0, sh.getLastRow() - 1) : 0;
+      };
+      return jsonResponse({
+        ok: true,
+        adminOverview: {
+          totalUsers: countRows("Users"),
+          totalReadings: countRows("Readings") + countRows("PrivateReadings"),
+          totalMoodLogs: countRows("MoodLogs"),
+          totalStars: countRows("GratitudeJar"),
+          totalDriveArchives: 0,
+          recentUsers: [],
+          recentReadings: [],
+          isOfflinePreview: false
+        }
+      });
+    }
+
     if (action === "syncBundle") {
       const u = payload.user || {};
       const user = verifyAuth(u.identifier, u.pinHash);
