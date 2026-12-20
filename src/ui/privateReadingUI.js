@@ -139,7 +139,7 @@
         "    </div>",
         "    <div class='pr-field'>",
         "      <label>Tuổi hoặc Ngày/Tháng/Năm sinh *</label>",
-        "      <input class='pr-input' name='ageOrDob' required placeholder='VD: 29/07/2003 (Dương lịch)'>",
+        "      <input class='pr-input' name='ageOrDob' required placeholder='VD: 15/06/2000 (Dương lịch)'>",
         "    </div>",
         "    <div class='pr-field'>",
         "      <label>Giới tính</label>",

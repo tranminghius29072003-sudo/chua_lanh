@@ -53,11 +53,11 @@
         <div class="form-grid">
           <div class="field">
             <label for="inp-name">Họ và tên đương số</label>
-            <input id="inp-name" class="input" type="text" value="Trần Minh Hiếu" placeholder="Nhập họ tên đầy đủ">
+            <input id="inp-name" class="input" type="text" value="Khách trải nghiệm" placeholder="Nhập họ tên đầy đủ">
           </div>
           <div class="field">
             <label for="inp-date">Ngày sinh Dương lịch</label>
-            <input id="inp-date" class="input" type="date" value="2003-07-29">
+            <input id="inp-date" class="input" type="date" value="2000-06-15">
           </div>
           <div class="field">
             <label for="inp-gender">Giới tính</label>
@@ -87,7 +87,7 @@
 
         <div class="btn-row" style="margin-top: var(--space-md);">
           <button type="button" class="btn btn-primary" onclick="runCalculation()">Lập lá số &amp; Luận giải</button>
-          <button type="button" class="btn btn-sky" onclick="loadSamplePreset()">Nạp Hồ sơ mẫu (29/07/2003 · Thìn)</button>
+          <button type="button" class="btn btn-sky" onclick="loadSamplePreset()">Nạp Hồ sơ mẫu (••/••/•••• · Thìn)</button>
           <button type="button" class="btn" onclick="loadTodayPreset()">Nạp Ngày hôm nay</button>
           <button type="button" class="btn" onclick="saveCurrentProfile()">Lưu hồ sơ</button>
           <button type="button" class="btn" onclick="exportCurrentCSV()">Xuất file CSV (UTF-8 BOM)</button>
@@ -119,15 +119,15 @@
     <section id="sec-sample" class="section-block" aria-labelledby="h-sample">
       <div class="section-header">
         <span class="coord-label">Phân khu 02 · Nghiên cứu Điển hình (Case Study Chuyên Sâu)</span>
-        <h2 id="h-sample" class="section-title">Hồ sơ Mẫu Chuyên Sâu: Trần Minh Hiếu (29/07/2003 · Quý Mùi · Giờ Thìn)</h2>
+        <h2 id="h-sample" class="section-title">Hồ sơ Mẫu Chuyên Sâu (Ẩn Danh) (••/••/•••• · Quý Mùi · Giờ Thìn)</h2>
         <p class="section-sub">
-          Phân tích toàn diện lá số Dương lịch 29/07/2003 (nhằm mồng 01/07 Âm lịch năm Quý Mùi, giờ Bính Thìn, Âm Nam, Mệnh Dương Liễu Mộc, Thổ Ngũ Cục). Khai thác tương tác từng cung trên Bàn Tử Vi 12 cung, biểu đồ cân bằng Ngũ Hành Tứ Trụ, lưới ngày sinh Pythagoras 3×3 và dự báo lưu niên 2026–2027.
+          Phân tích toàn diện lá số Dương lịch ••/••/•••• (nhằm mồng 01/07 Âm lịch năm Quý Mùi, giờ Bính Thìn, Âm Nam, Mệnh Dương Liễu Mộc, Thổ Ngũ Cục). Khai thác tương tác từng cung trên Bàn Tử Vi 12 cung, biểu đồ cân bằng Ngũ Hành Tứ Trụ, lưới ngày sinh Pythagoras 3×3 và dự báo lưu niên 2026–2027.
         </p>
       </div>
 
       <div class="tuvi-workspace">
         <div>
-          <div id="tuvi-board" class="tuvi-board" role="grid" aria-label="Bàn Tử Vi 12 cung tương tác của Trần Minh Hiếu"></div>
+          <div id="tuvi-board" class="tuvi-board" role="grid" aria-label="Bàn Tử Vi 12 cung tương tác của Hồ Sơ Mẫu"></div>
           <p style="margin:var(--space-sm) 0 0; font-size:0.84rem; color:var(--on-surface-variant); font-family:var(--font-label);">
             Hướng dẫn: Nhấn vào bất kỳ cung nào để xem bài giải mã chuyên sâu và tự động đánh dấu cung Tam Hợp – Xung Chiếu (viền xanh thiên thanh).
           </p>
@@ -144,7 +144,7 @@
             Thế Quý Thủy sinh tháng Mùi &amp; Cấu trúc Song Hoa Cái
           </h3>
           <div class="chart-box">
-            <canvas id="wuxingChart" aria-label="Biểu đồ phân bố Ngũ Hành Bát Tự của Trần Minh Hiếu"></canvas>
+            <canvas id="wuxingChart" aria-label="Biểu đồ phân bố Ngũ Hành Bát Tự của Hồ Sơ Mẫu"></canvas>
           </div>
           <div class="observation-well" style="margin-top:var(--space-md); font-size:0.86rem; color:var(--on-surface-variant);">
             Tứ trụ: <strong style="color:var(--on-surface);">Quý Mùi</strong> (Năm) · <strong style="color:var(--on-surface);">Canh Thân / Kỷ Mùi</strong> (Tiết Đại Thử trước Lập Thu) · <strong style="color:var(--on-surface);">Quý Mão</strong> (Ngày) · <strong style="color:var(--on-surface);">Bính Thìn</strong> (Giờ).
@@ -168,12 +168,12 @@
       <!-- Pythagoras 3x3 + 2026-2027 Forecast -->
       <div class="split-2">
         <div class="panel">
-          <span class="coord-label">Thần Số Học Pythagoras · Biểu đồ Ngày sinh 29/07/2003</span>
+          <span class="coord-label">Thần Số Học Pythagoras · Biểu đồ Ngày sinh ••/••/••••</span>
           <h3 style="font-family:var(--font-headline); font-weight:500; font-size:var(--subhead-size); margin:var(--space-xs) 0 var(--space-md); color:var(--primary);">
             Lưới 3×3: Trục Tự Do 5 – Trực Giác 11/2 – Sư Tử Cung 5
           </h3>
           <div class="py-layout">
-            <div class="pythagoras-grid" aria-label="Biểu đồ ngày sinh Pythagoras 3x3 của 29/07/2003">
+            <div class="pythagoras-grid" aria-label="Biểu đồ ngày sinh Pythagoras 3x3 của ••/••/••••">
               <div class="py-cell has-val"><span class="py-pos">Ô 3 · Trí nhớ</span><span class="py-val">3</span><span class="py-sub">1 lần (năm 2003)</span></div>
               <div class="py-cell empty-val"><span class="py-pos">Ô 6 · Sáng tạo</span><span class="py-val">—</span><span class="py-sub">Trống (cần rèn)</span></div>
               <div class="py-cell has-val"><span class="py-pos">Ô 9 · Lý tưởng</span><span class="py-val">9</span><span class="py-sub">1 lần (ngày 29)</span></div>

@@ -25,7 +25,7 @@
       createdAtIso: "2026-12-19T14:30:00Z",
       likes: 8,
       replies: [
-        { author: "Trần Minh Hiếu (Admin)", text: "Đúng rồi bạn ơi, biết hạn là để chủ động quản trị rủi ro và giữ tâm thế tỉnh táo chứ không phải để lo sợ nha ✨", createdAtIso: "2026-12-19T16:00:00Z" }
+        { author: "Admin", text: "Đúng rồi bạn ơi, biết hạn là để chủ động quản trị rủi ro và giữ tâm thế tỉnh táo chứ không phải để lo sợ nha ✨", createdAtIso: "2026-12-19T16:00:00Z" }
       ]
     }
   ];

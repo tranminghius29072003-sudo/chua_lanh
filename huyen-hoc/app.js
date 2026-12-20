@@ -560,8 +560,8 @@
     let appState = {
       savedProfiles: [],
       lastInput: {
-        name: `Trần Minh Hiếu`,
-        date: `2003-07-29`,
+        name: `Khách trải nghiệm`,
+        date: `2000-06-15`,
         gender: `Nam`,
         hour: 4
       }
@@ -645,8 +645,8 @@
       const dateEl = document.getElementById(`inp-date`);
       const genderEl = document.getElementById(`inp-gender`);
       const hourEl = document.getElementById(`inp-hour`);
-      if (nameEl) nameEl.value = `Trần Minh Hiếu`;
-      if (dateEl) dateEl.value = `2003-07-29`;
+      if (nameEl) nameEl.value = `Hồ sơ mẫu`;
+      if (dateEl) dateEl.value = `2000-06-15`;
       if (genderEl) genderEl.value = `Nam`;
       if (hourEl) hourEl.value = `4`;
       runCalculation();
@@ -793,7 +793,7 @@
     }
 
     /* =========================================================================
-       5. PHÂN KHU 2: BÀN TỬ VI 12 CUNG TƯƠNG TÁC (TRẦN MINH HIẾU 29/07/2003)
+       5. PHÂN KHU 2: BÀN TỬ VI 12 CUNG TƯƠNG TÁC (HỒ SƠ MẪU ẨN DANH)
        01/07 Quý Mùi · Giờ Thìn · Âm Nam · Bính Thìn (Thổ Ngũ Cục) · Tử Vi tại Ngọ
        ========================================================================= */
 
@@ -870,7 +870,7 @@
         tuanTriet: `Không`,
         tamHop: [4, 8], xung: 6,
         essay: [
-          `<strong>Đây là cung Cư Thân (Thân cư Tài Bạch)</strong> — trục trọng tâm từ tuổi 35 trở đi của Trần Minh Hiếu. <strong>Tham Lang</strong> vượng địa tại Tý (cách <em>Phiếm Thủy Đào Hoa</em>) lại gặp <strong>Tham Lang Hóa Kỵ</strong> theo Can Quý đồng cung <strong>Lộc Tồn</strong> và Bác Sĩ. Đây là cấu trúc tài chính cực kỳ sâu sắc: Tham Lang chủ về tham vọng, đa tài, giao tế và huyền học; khi Hóa Kỵ đi cùng Lộc Tồn lại chuyển hóa thành sự tập trung cao độ, giữ chặt thành quả và kiếm tiền từ chuyên môn ngách hoặc tư vấn chiều sâu.`,
+          `<strong>Đây là cung Cư Thân (Thân cư Tài Bạch)</strong> — trục trọng tâm từ tuổi 35 trở đi của Hồ Sơ Mẫu. <strong>Tham Lang</strong> vượng địa tại Tý (cách <em>Phiếm Thủy Đào Hoa</em>) lại gặp <strong>Tham Lang Hóa Kỵ</strong> theo Can Quý đồng cung <strong>Lộc Tồn</strong> và Bác Sĩ. Đây là cấu trúc tài chính cực kỳ sâu sắc: Tham Lang chủ về tham vọng, đa tài, giao tế và huyền học; khi Hóa Kỵ đi cùng Lộc Tồn lại chuyển hóa thành sự tập trung cao độ, giữ chặt thành quả và kiếm tiền từ chuyên môn ngách hoặc tư vấn chiều sâu.`,
           `Tuy vậy, Hóa Kỵ tại cung Tài nhắc nhở đương số suốt đời phải minh bạch sổ sách, tránh đầu cơ ngắn hạn theo cảm xúc, lấy chữ tín và tri thức thực chất làm gốc để giữ vững Lộc Tồn.`
         ]
       },
@@ -937,7 +937,7 @@
         tamHop: [2, 10], xung: 0,
         essay: [
           `Cung Phúc Đức tại Ngọ sở hữu Đế tinh <strong>Tử Vi miếu địa</strong> (cách cục tôn quý bậc nhất trong Tử Vi Đẩu Số) hội Tam hợp Vũ Tướng (Dần) – Thiên Phủ (Tuất) tạo thành thế <strong>Tử Phủ Vũ Tướng</strong> rực rỡ chiếu về Phúc và Thân! Điều này chứng tỏ nền tảng phúc phần dòng họ, tâm linh và sức nâng đỡ vô hình của đương số cực kỳ vững vàng.`,
-          `Đây chính là <strong>Đại vận 25–34 tuổi</strong> sắp tới (khởi đầu ngay từ năm 2027 Đinh Mùi). Dù có Tang Môn khiến nội tâm đôi lúc hay lo xa, nhưng chính uy lực Tử Vi cư Ngọ sẽ giúp Trần Minh Hiếu quy tụ được nhân lực và từng bước định hình vị thế trưởng thành.`
+          `Đây chính là <strong>Đại vận 25–34 tuổi</strong> sắp tới (khởi đầu ngay từ năm 2027 Đinh Mùi). Dù có Tang Môn khiến nội tâm đôi lúc hay lo xa, nhưng chính uy lực Tử Vi cư Ngọ sẽ giúp Hồ Sơ Mẫu quy tụ được nhân lực và từng bước định hình vị thế trưởng thành.`
         ]
       },
       5: {
@@ -988,9 +988,9 @@
       html += `
         <div class="tuvi-center">
           <span class="coord-label">Thiên Bàn · Hồ Sơ Nghiên Cứu</span>
-          <h3>Trần Minh Hiếu</h3>
+          <h3>Hồ Sơ Mẫu (Ẩn Danh)</h3>
           <div class="tuvi-center-meta">
-            <div>Dương lịch: <strong>29/07/2003</strong> · Giờ <strong>Bính Thìn</strong></div>
+            <div>Dương lịch: <strong>••/••/••••</strong> · Giờ <strong>Bính Thìn</strong></div>
             <div>Âm lịch: <strong>01/07/Quý Mùi</strong> · <strong>Âm Nam</strong></div>
             <div>Bản Mệnh: <strong>Dương Liễu Mộc</strong> · Cục: <strong>Thổ Ngũ Cục</strong></div>
             <div>Chủ Mệnh: <strong>Liêm Trinh</strong> · Chủ Thân: <strong>Văn Xương</strong></div>
@@ -1216,7 +1216,7 @@
         badge: `Tứ Trụ Tử Bình`,
         body: `Điểm tối quan trọng phân biệt Bát Tự (Tứ Trụ) với Tử Vi là Trụ Tháng trong Bát Tự không lấy theo ngày mồng 1 Âm lịch mà lấy chính xác theo 12 Tiết đầu của 24 Tiết khí (Lập Xuân khởi tháng Dần, Kinh Trập khởi Mão, Thanh Minh khởi Thìn…). Chỉ cần sinh lệch thời khắc giao Tiết vài phút, toàn bộ đề cương tháng và Đại Vận 10 năm sẽ đổi khác.`,
         mechanism: `Từ Thiên Can Năm tính Can Tháng Dần bằng công thức (X × 2) + 1 (Giáp=4… Quý=3 theo bảng quy ước số cuối năm Dương lịch, hoặc phép Ngũ Hổ Độn); từ Thiên Can Ngày tính Can Giờ Tý bằng (X × 2) − 1 (Ngũ Thử Độn). Đại Vận an thuận nghịch dựa vào Âm/Dương của Can Năm kết hợp Giới tính.`,
-        example: `Người sinh 29/07/2003 (trước Lập Thu 08/08) tuy Âm lịch đã bước sang mồng 1 tháng 7, nhưng Tiết khí Bát Tự vẫn nằm trong tháng Kỷ Mùi (Đại Thử), giữ nguyên khí Thổ táo của cuối Hạ.`,
+        example: `Người sinh ••/••/•••• (trước Lập Thu 08/08) tuy Âm lịch đã bước sang mồng 1 tháng 7, nhưng Tiết khí Bát Tự vẫn nằm trong tháng Kỷ Mùi (Đại Thử), giữ nguyên khí Thổ táo của cuối Hạ.`,
         source: `Bát Tự Nhập Môn (Đào Duy Thiện Tâm) & Dự Đoán Theo Tứ Trụ (Thiệu Vỹ Hoa)`
       },
       {
