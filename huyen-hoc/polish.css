@@ -1,0 +1,176 @@
+/* V8.0 Visual Polish, Balanced Grids & Smooth Vivid Animations for Đài Huyền Học */
+
+/* 1. Clear Section Separation & Ambient Glow */
+.section-block,
+main section {
+  position: relative;
+  margin-top: 28px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(223, 170, 91, 0.16);
+  animation: hhPolishEnter 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.section-block:first-of-type {
+  border-top: none;
+  margin-top: 0;
+}
+
+@keyframes hhPolishEnter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 2. Balanced 3x2 KPI Summary Grid (fixes 5 + 1 orphan!) */
+.metrics-grid,
+.kpi-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 14px !important;
+}
+
+@media (max-width: 960px) {
+  .metrics-grid,
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 560px) {
+  .metrics-grid,
+  .kpi-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* 3. Balanced 2x2 Interpretation Cards Grid (fixes 3 + 1 orphan!) */
+.essay-grid,
+.insight-grid,
+.interp-grid,
+.analysis-grid,
+.calc-narrative-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 18px !important;
+}
+
+@media (max-width: 780px) {
+  .essay-grid,
+  .insight-grid,
+  .interp-grid,
+  .analysis-grid,
+  .calc-narrative-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* 4. Vivid Card Micro-interactions & Readability */
+.metric-card,
+.essay-card,
+.kpi-tile,
+.kpi-card,
+.insight-card,
+.interp-card,
+.panel,
+.palace-cell,
+.ency-card {
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.22s ease,
+    box-shadow 0.22s ease,
+    background-color 0.22s ease !important;
+}
+
+.metric-card:hover,
+.essay-card:hover,
+.kpi-tile:hover,
+.kpi-card:hover,
+.insight-card:hover,
+.interp-card:hover,
+.ency-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(223, 170, 91, 0.5) !important;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.36), 0 0 0 1px rgba(223, 170, 91, 0.14);
+}
+
+.palace-cell:hover {
+  transform: translateY(-2px);
+}
+
+.palace-cell.active,
+.palace-cell.is-active {
+  box-shadow: 0 0 0 1.5px #dfaa5b, 0 8px 24px rgba(223, 170, 91, 0.22) !important;
+}
+
+/* Better prose readability inside interpretation cards */
+.insight-card p,
+.interp-card p,
+.panel p {
+  line-height: 1.72;
+}
+
+/* 5. Pythagoras 3x3 + Commentary breathing room */
+.py-layout,
+.pytha-layout,
+.pythagoras-wrap {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 20px !important;
+  align-items: start;
+}
+
+.py-layout .pythagoras-grid {
+  max-width: 420px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* 6. Smooth golden CTA pulse for primary buttons */
+.btn-primary,
+.hh-btn-gold {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::after,
+.hh-btn-gold::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.28) 50%, transparent 80%);
+  transform: translateX(-120%);
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.btn-primary:hover::after,
+.hh-btn-gold:hover::after {
+  transform: translateX(120%);
+}
+
+/* 7. Chart container extra bottom space so X-axis labels never clip */
+.chart-wrap,
+.chart-box {
+  padding-bottom: 12px !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-block,
+  main section,
+  .kpi-tile,
+  .kpi-card,
+  .insight-card,
+  .interp-card,
+  .panel,
+  .palace-cell,
+  .ency-card,
+  .btn-primary::after,
+  .hh-btn-gold::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

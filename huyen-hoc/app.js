@@ -1056,7 +1056,13 @@
       new Chart(ctx, {
         type: `bar`,
         data: {
-          labels: [`Thổ (Mùi, Thìn, Kỷ)`, `Thủy (2 Quý)`, `Mộc (Mão)`, `Hỏa (Bính, Đinh ẩn)`, `Kim (Canh, Tân ẩn)`],
+          labels: [
+            [`Thổ`, `(Mùi·Thìn·Kỷ)`],
+            [`Thủy`, `(2 Quý)`],
+            [`Mộc`, `(Mão)`],
+            [`Hỏa`, `(Bính·Đinh ẩn)`],
+            [`Kim`, `(Canh·Tân ẩn)`]
+          ],
           datasets: [{
             label: `Tỷ trọng Khí Ngũ Hành trong Tứ Trụ (%)`,
             data: [38, 22, 16, 14, 10],
