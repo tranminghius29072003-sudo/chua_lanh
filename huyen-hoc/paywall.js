@@ -433,7 +433,18 @@
               const res = await r.json();
               if (res && res.ok) {
                 abtn.remove();
-                msgBox.innerHTML = '✓ Đã cấp mã: <strong style="color:#f5dcb0;">' + res.code + '</strong>' + (res.mailed ? ' — Đã tự động gửi email cho khách!' : ' — Hãy gửi mã này qua Zalo cho khách.');
+                const confirmText = [
+                  "Chào " + (p.name || "bạn") + " ✨",
+                  "Mình xác nhận đã nhận được thanh toán của bạn (" + (p.amount || "") + "đ — Nội dung: " + (p.memo || "") + ").",
+                  "🔑 Mã mở khóa VIP riêng của bạn là: " + res.code,
+                  "👉 Truy cập: https://tranminghius29072003-sudo.github.io/chua_lanh/huyen-hoc/ → chọn tab '2. Đã có Mã mở khóa' → nhập mã để xem toàn bộ nhé!",
+                  "Cảm ơn bạn đã tin tưởng và chúc bạn luôn bình an 🌿"
+                ].join("\n");
+                msgBox.innerHTML = '✓ Đã cấp mã riêng từ Sheet: <strong style="color:#f5dcb0;">' + res.code + '</strong>' +
+                  (res.mailed ? ' (Đã tự gửi email cho khách!)' : '') +
+                  ' <button type="button" class="hh-copy-mini" id="hh-copy-tpl-' + pid + '" style="margin-left:6px;">📋 Copy tin nhắn xác nhận</button>';
+                const cBtn = msgBox.querySelector('#hh-copy-tpl-' + pid);
+                if (cBtn) cBtn.addEventListener("click", function () { copyText(confirmText, cBtn); });
               } else {
                 abtn.disabled = false;
                 abtn.textContent = "🔑 Thử lại";

@@ -175,14 +175,23 @@
         '<div class="vttl-auth-tabs">',
         '  <button type="button" class="vttl-auth-tab' + (mode === "login" ? " active" : "") + '" data-m="login">Đăng nhập</button>',
         '  <button type="button" class="vttl-auth-tab' + (mode === "register" ? " active" : "") + '" data-m="register">Đăng ký mới</button>',
+        '  <button type="button" class="vttl-auth-tab' + (mode === "forgot" ? " active" : "") + '" data-m="forgot">Quên PIN?</button>',
         '</div>',
-        '<form id="va-form">',
-        mode === "register" ? '<input class="vttl-auth-inp" id="va-name" placeholder="Tên hiển thị (VD: Minh Anh)">' : '',
-        '  <input class="vttl-auth-inp" id="va-id" required placeholder="Email hoặc Số điện thoại *">',
-        '  <input class="vttl-auth-inp" id="va-pin" type="password" required placeholder="Mã PIN bảo mật (4–16 ký tự) *">',
-        mode === "register" ? '<input class="vttl-auth-inp" id="va-admin" type="password" placeholder="Mã khóa Admin (chỉ dành cho chủ web)">' : '',
-        '  <button type="submit" class="vttl-auth-submit">' + (mode === "login" ? "Đăng Nhập & Đồng Bộ" : "Tạo Tài Khoản & Lưu Thông Tin") + '</button>',
-        '</form>',
+        mode === "forgot" ? (
+          '<form id="va-forgot-form">' +
+          '  <p style="font-size:0.84rem;color:#cbd5e8;margin:0 0 10px;">Nhập Email đã đăng ký để hệ thống tạo mã PIN mới và gửi thẳng về hộp thư của bạn.</p>' +
+          '  <input class="vttl-auth-inp" id="va-forgot-id" type="email" required placeholder="Email đã đăng ký *">' +
+          '  <button type="submit" class="vttl-auth-submit">🔑 Gửi Mã PIN Mới Về Email</button>' +
+          '</form>'
+        ) : (
+          '<form id="va-form">' +
+          (mode === "register" ? '<input class="vttl-auth-inp" id="va-name" placeholder="Tên hiển thị (VD: Minh Anh)">' : '') +
+          '  <input class="vttl-auth-inp" id="va-id" required placeholder="Email hoặc Số điện thoại *">' +
+          '  <input class="vttl-auth-inp" id="va-pin" type="password" required placeholder="Mã PIN bảo mật (4–16 ký tự) *">' +
+          (mode === "register" ? '<input class="vttl-auth-inp" id="va-admin" type="password" placeholder="Mã khóa Admin (chỉ dành cho chủ web)">' : '') +
+          '  <button type="submit" class="vttl-auth-submit">' + (mode === "login" ? "Đăng Nhập & Đồng Bộ" : "Tạo Tài Khoản & Lưu Thông Tin") + '</button>' +
+          '</form>'
+        ),
         '<div class="vttl-auth-msg" id="va-msg"></div>'
       ].join("");
 
@@ -192,6 +201,37 @@
           renderModal();
         });
       });
+
+      const forgotForm = bodyEl.querySelector("#va-forgot-form");
+      if (forgotForm) {
+        forgotForm.addEventListener("submit", async function (e) {
+          e.preventDefault();
+          const email = normId(bodyEl.querySelector("#va-forgot-id").value);
+          const msgEl = bodyEl.querySelector("#va-msg");
+          const url = getEndpoint();
+          if (!url) {
+            msgEl.className = "vttl-auth-msg err";
+            msgEl.textContent = "Chưa kết nối máy chủ email.";
+            return;
+          }
+          msgEl.className = "vttl-auth-msg";
+          msgEl.textContent = "Đang tạo mã PIN mới & gửi email...";
+          try {
+            const r = await fetch(url, {
+              method: "POST",
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: JSON.stringify({ action: "resetPin", identifier: email })
+            });
+            const d = await r.json();
+            msgEl.className = d && d.ok ? "vttl-auth-msg" : "vttl-auth-msg err";
+            msgEl.textContent = (d && d.messageVi) || "Đã gửi yêu cầu khôi phục mã PIN.";
+          } catch (_e) {
+            msgEl.className = "vttl-auth-msg err";
+            msgEl.textContent = "Mạng đang chập chờn, thử lại sau nhé.";
+          }
+        });
+        return;
+      }
 
       bodyEl.querySelector("#va-form").addEventListener("submit", async function (e) {
         e.preventDefault();

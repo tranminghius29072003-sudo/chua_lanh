@@ -149,6 +149,57 @@ function getWorkspaceLinks_() {
 }
 
 /**
+ * CHẠY HÀM NÀY NẾU BẠN QUÊN MÃ PIN ADMIN:
+ * Tự động đặt lại mã PIN Admin thành "290720" (bạn có thể đổi ngay sau khi đăng nhập)
+ * và gửi email xác nhận về tranminghius29072003@gmail.com.
+ */
+function resetAdminPin() {
+  const newPin = "290720"; // <-- Có thể đổi số khác trước khi bấm Run
+  const cleanId = ADMIN_EMAIL.trim().toLowerCase();
+  const digest = Utilities.computeDigest(
+    Utilities.DigestAlgorithm.SHA_256,
+    "vttl-v3::" + cleanId + "::" + newPin,
+    Utilities.Charset.UTF_8
+  );
+  const newHash = digest.map(function (b) {
+    return ("0" + ((b + 256) % 256).toString(16)).slice(-2);
+  }).join("");
+
+  const found = findUserRow(cleanId);
+  if (found.rowIndex > 0) {
+    found.sheet.getRange(found.rowIndex, 3).setValue(newHash);
+    found.sheet.getRange(found.rowIndex, 4).setValue("admin");
+  } else {
+    const nowIso = new Date().toISOString();
+    found.sheet.appendRow(["u-admin", cleanId, newHash, "admin", "admin", "Admin", "night", "gentle", "{}", nowIso, nowIso]);
+  }
+  try {
+    MailApp.sendEmail({
+      to: cleanId,
+      subject: "🔑 Đã đặt lại mã PIN Admin — Vũ Trụ Trả Lời",
+      body: "Mã PIN Admin mới của bạn là: " + newPin + "\n\nHãy đăng nhập tại: " + NEW_WEB_APP_URL
+    });
+  } catch (_e) {}
+  Logger.log("ADMIN PIN RESET OK: " + newPin);
+  return { ok: true, email: cleanId };
+}
+
+/**
+ * Hàm tính SHA-256 hex phía server (dùng cho Quên mã PIN)
+ */
+function sha256PinHash_(identifier, rawPin) {
+  const cleanId = String(identifier || "").trim().toLowerCase();
+  const digest = Utilities.computeDigest(
+    Utilities.DigestAlgorithm.SHA_256,
+    "vttl-v3::" + cleanId + "::" + String(rawPin || "").trim(),
+    Utilities.Charset.UTF_8
+  );
+  return digest.map(function (b) {
+    return ("0" + ((b + 256) % 256).toString(16)).slice(-2);
+  }).join("");
+}
+
+/**
  * CHẠY HÀM NÀY KHI MUỐN RESET TẤT CẢ TÀI KHOẢN, CHỈ GIỮ LẠI ADMIN (tranminghius29072003@gmail.com):
  * - KHÔNG xóa bất kỳ tab nào trong Google Sheet.
  * - Chỉ xóa các dòng tài khoản thường trong tab "Users".
@@ -293,9 +344,41 @@ function doPost(e) {
     if (action === "login") {
       const user = verifyAuth(payload.identifier, payload.pinHash);
       if (!user) {
-        return jsonResponse({ ok: false, messageVi: "Tài khoản hoặc Mã PIN chưa chính xác." });
+        return jsonResponse({ ok: false, messageVi: "Tài khoản hoặc Mã PIN chưa chính xác. Bạn có thể bấm 'Quên mã PIN?' để nhận mã mới qua Email." });
       }
       return jsonResponse({ ok: true, role: user.role, user: user, bundle: {} });
+    }
+
+    if (action === "resetPin") {
+      const cleanId = String(payload.identifier || "").trim().toLowerCase();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanId)) {
+        return jsonResponse({ ok: false, messageVi: "Chức năng gửi lại mã PIN qua email chỉ áp dụng cho tài khoản đăng ký bằng Email hợp lệ." });
+      }
+      const found = findUserRow(cleanId);
+      if (!found.row) {
+        return jsonResponse({ ok: false, messageVi: "Không tìm thấy tài khoản nào với Email này." });
+      }
+      const tempPin = String(Math.floor(100000 + Math.random() * 900000));
+      const newHash = sha256PinHash_(cleanId, tempPin);
+      found.sheet.getRange(found.rowIndex, 3).setValue(newHash);
+      try {
+        MailApp.sendEmail({
+          to: cleanId,
+          subject: "🔑 Mã PIN mới cho tài khoản Vũ Trụ Trả Lời của bạn",
+          body: [
+            "Chào " + (found.row[5] || "bạn") + ",",
+            "",
+            "Bạn vừa yêu cầu lấy lại mã PIN đăng nhập tại Vũ Trụ Trả Lời & Chữa Lành.",
+            "👉 Mã PIN tạm thời mới của bạn là: " + tempPin,
+            "",
+            "Đăng nhập lại tại: " + NEW_WEB_APP_URL,
+            "(Vì lý do bảo mật, hệ thống không lưu mật khẩu gốc dạng chữ thường trên bảng tính.)"
+          ].join("\n")
+        });
+      } catch (_e) {
+        return jsonResponse({ ok: false, messageVi: "Chưa gửi được email lúc này. Vui lòng thử lại sau." });
+      }
+      return jsonResponse({ ok: true, messageVi: "✨ Đã tạo mã PIN mới và gửi thẳng về Email " + cleanId + "! Bạn hãy kiểm tra hộp thư (kể cả mục Spam/Quảng cáo) nhé." });
     }
 
     if (action === "createPrivateReading") {
