@@ -7,7 +7,7 @@
   const BANK_CONFIG = {
     bankName: "Ngân hàng (Cập nhật trong paywall.js)",
     bankBin: "", // VD: "970422" (MBBank), "970436" (Vietcombank), "970407" (Techcombank)
-    accountNumber: "CHUA_CAP_NHAT_STK",
+    accountNumber: "040704070016381",
     accountHolder: "TRAN MINH HIEU",
     priceLabel: "99.000đ / trọn gói mở khóa + luận giải chi tiết",
     priceAmount: 99000
@@ -49,7 +49,7 @@
     try {
       if (val) localStorage.setItem(UNLOCK_STORAGE_KEY, "1");
       else localStorage.removeItem(UNLOCK_STORAGE_KEY);
-    } catch (_e) {}
+    } catch (_e) { }
   }
 
   function buildTransferMemo() {
@@ -246,7 +246,7 @@
               msgEl.textContent = "✨ Đã gửi xác nhận thành công! Admin đã nhận thông báo qua Gmail & Google Sheet và sẽ gửi Mã Mở Khóa kèm bài luận giải cho bạn sớm nhất.";
               return;
             }
-          } catch (_err) {}
+          } catch (_err) { }
         }
         msgEl.textContent = "Đã ghi nhận thông tin tạm trên thiết bị. Vui lòng chụp màn hình biên lai và liên hệ Admin để nhận Mã Mở Khóa ngay nhé!";
       });
@@ -271,7 +271,7 @@
             });
             const data = await resp.json();
             if (data && data.ok && data.valid) valid = true;
-          } catch (_err) {}
+          } catch (_err) { }
         }
         if (valid) {
           setUnlockedLocal(true);
