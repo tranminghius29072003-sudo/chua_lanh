@@ -51,9 +51,12 @@ function setupWorkspaceResources() {
   };
 
   const sh = ensureSheet("TongQuan", ["Loại Tài Nguyên", "Phân Hệ", "Liên Kết Truy Cập Trực Tiếp", "Mô Tả & Ghi Chú Phân Quyền"]);
-  // Xóa sạch cả nội dung, định dạng cũ, đường viền và ô gộp (merged cells) để không bị lệch bố cục
-  sh.getDataRange().breakApart();
-  sh.clear();
+  // Xóa sạch cả nội dung, định dạng cũ, đường viền và toàn bộ ô gộp (merged cells) an toàn
+  const allSheetRange = sh.getRange(1, 1, sh.getMaxRows(), sh.getMaxColumns());
+  allSheetRange.getMergedRanges().forEach(function (mr) {
+    mr.breakApart();
+  });
+  allSheetRange.clear();
   sh.clearConditionalFormatRules();
 
   // Bật font & kích thước gọn gàng
