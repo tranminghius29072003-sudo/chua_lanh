@@ -225,6 +225,24 @@ function resetNonAdminAccounts() {
   return { ok: true, keptAdmin: keptAdmin, deleted: deleted };
 }
 
+/**
+ * CHẠY HÀM NÀY KHI MUỐN XÓA TOÀN BỘ DỮ LIỆU TEST (giữ nguyên Admin & tất cả các tab):
+ * - Xóa dữ liệu test (từ dòng 2 trở đi) ở: VipPayments, VipCodes, PrivateReadings.
+ * - Gọi resetNonAdminAccounts() để chỉ giữ lại tài khoản Admin trong Users.
+ */
+function resetAllTestData() {
+  const ss = getSS();
+  ["VipPayments", "VipCodes", "PrivateReadings"].forEach(function (name) {
+    const sh = ss.getSheetByName(name);
+    if (sh && sh.getLastRow() > 1) {
+      sh.deleteRows(2, sh.getLastRow() - 1);
+    }
+  });
+  const res = resetNonAdminAccounts();
+  Logger.log("ALL TEST DATA RESET DONE!");
+  return res;
+}
+
 function getSS() {
   return SpreadsheetApp.openById(SPREADSHEET_ID);
 }
