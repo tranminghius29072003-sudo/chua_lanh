@@ -74,17 +74,20 @@
 
 .hh-pkg-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
-  gap: 8px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
   margin-bottom: 16px;
 }
 
 .hh-pkg-card {
+  grid-column: span 2;
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  justify-content: flex-start;
   gap: 4px;
-  padding: 11px 12px;
+  padding: 13px 14px;
   border-radius: 12px;
   border: 1px solid rgba(255, 255, 255, 0.14);
   background: rgba(255, 255, 255, 0.03);
@@ -92,6 +95,38 @@
   text-align: left;
   cursor: pointer;
   transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.hh-pkg-card:nth-child(4) {
+  grid-column: span 3;
+}
+
+.hh-pkg-card:nth-child(5) {
+  grid-column: span 3;
+}
+
+.hh-pkg-hot {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 0.64rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(82, 209, 156, 0.18);
+  border: 1px solid rgba(82, 209, 156, 0.35);
+  color: #8ee5b8;
+}
+
+@media (max-width: 720px) {
+  .hh-pkg-grid {
+    grid-template-columns: 1fr;
+  }
+  .hh-pkg-card,
+  .hh-pkg-card:nth-child(4),
+  .hh-pkg-card:nth-child(5) {
+    grid-column: span 1;
+  }
 }
 
 .hh-pkg-card:hover {
@@ -123,17 +158,6 @@
   font-size: 0.74rem;
   color: #9ba8bf;
   line-height: 1.35;
-}
-
-.hh-pkg-hot {
-  display: inline-block;
-  font-size: 0.65rem;
-  font-weight: 700;
-  padding: 2px 6px;
-  border-radius: 999px;
-  background: rgba(82, 209, 156, 0.18);
-  color: #8ee5b8;
-  margin-bottom: 2px;
 }
 
 .hh-lock-perks {
