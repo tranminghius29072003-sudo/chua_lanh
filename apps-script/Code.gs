@@ -495,6 +495,50 @@ function doPost(e) {
       return jsonResponse({ ok: true, payments: payments });
     }
 
+    if (action === "adminApproveVipPayment") {
+      const user = verifyAuth(payload.identifier, payload.pinHash);
+      if (!user || user.role !== "admin") return jsonResponse({ ok: false, messageVi: "Không có quyền." });
+      const paymentId = String(payload.paymentId || "");
+      const shP = ensureSheet("VipPayments", ["id", "name", "contact", "memo", "amount", "note", "status", "createdAtIso"]);
+      const pVals = shP.getDataRange().getValues();
+      let rowIdx = -1, pRow = null;
+      for (let i = 1; i < pVals.length; i++) {
+        if (String(pVals[i][0]) === paymentId) { rowIdx = i + 1; pRow = pVals[i]; break; }
+      }
+      if (!pRow) return jsonResponse({ ok: false, messageVi: "Không tìm thấy đơn chuyển khoản này." });
+
+      const randPart = Math.random().toString(36).slice(2, 6).toUpperCase();
+      const code = "VIP-" + randPart + "-" + String(pRow[3] || "HH").replace(/\s+/g, "").slice(-4).toUpperCase();
+      const shC = ensureSheet("VipCodes", ["code", "active", "note"]);
+      shC.appendRow([code, "true", "Khách: " + pRow[1] + " | " + pRow[2] + " | " + pRow[5]]);
+      shP.getRange(rowIdx, 7).setValue("approved (" + code + ")");
+
+      let mailed = false;
+      const contact = String(pRow[2] || "").trim();
+      if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)) {
+        try {
+          MailApp.sendEmail({
+            to: contact,
+            subject: "✦ Mã Mở Khóa Đài Huyền Học VIP — Vũ Trụ Trả Lời",
+            body: [
+              "Chào " + (pRow[1] || "bạn") + ",",
+              "",
+              "Cảm ơn bạn đã ủng hộ! Yêu cầu mở khóa của bạn đã được xác nhận.",
+              "👉 Mã mở khóa VIP của bạn là: " + code,
+              "",
+              "Cách dùng:",
+              "1. Mở trang: " + NEW_WEB_APP_URL + "huyen-hoc/",
+              "2. Chọn tab '2. Đã có Mã mở khóa' -> dán mã " + code + " -> bấm Mở khóa!",
+              "",
+              "Chúc bạn có những chiêm nghiệm thật sâu sắc và bình an 🌿"
+            ].join("\n")
+          });
+          mailed = true;
+        } catch (_e) {}
+      }
+      return jsonResponse({ ok: true, code: code, mailed: mailed });
+    }
+
     if (action === "listBlogPosts") {
       const sh = ensureSheet("BlogPosts", ["id", "date", "category", "title", "jsonData"]);
       const vals = sh.getDataRange().getValues();

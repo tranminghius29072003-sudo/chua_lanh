@@ -402,12 +402,50 @@
           return;
         }
         listEl.innerHTML = data.payments.map(function (p) {
+          const isApproved = String(p.status || "").indexOf("approved") === 0;
           return '<div style="padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.12);margin-bottom:10px;background:rgba(255,255,255,0.03);">' +
-            '<strong>' + (p.name || "—") + '</strong> · <span style="color:#7cc4e8;">' + (p.contact || "—") + '</span><br>' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">' +
+            '  <strong>' + (p.name || "—") + '</strong>' +
+            '  <span style="font-size:0.76rem;color:' + (isApproved ? '#8ee5b8' : '#f7cf7c') + ';font-weight:700;">' + (isApproved ? '✓ ' + p.status : '⏳ Chờ duyệt') + '</span>' +
+            '</div>' +
+            '<span style="color:#7cc4e8;font-size:0.86rem;">' + (p.contact || "—") + '</span><br>' +
             '<span style="font-size:0.84rem;color:#9ba8bf;">Nội dung CK: <strong style="color:#f5dcb0;">' + (p.memo || "—") + '</strong> · ' + (p.amount || "") + 'đ</span><br>' +
             '<span style="font-size:0.84rem;color:#cbd5e8;">Ghi chú: ' + (p.note || "—") + '</span>' +
+            (!isApproved
+              ? '<div style="margin-top:8px;"><button type="button" class="hh-admin-vip-btn hh-approve-btn" data-id="' + p.id + '">🔑 Duyệt CK, Tạo Mã Riêng &amp; Gửi Mail Khách</button></div>'
+              : '') +
+            '<div class="hh-approve-msg" data-id="' + p.id + '" style="margin-top:6px;font-size:0.82rem;color:#8ee5b8;"></div>' +
             '</div>';
-        }).join("") + "<p style='font-size:0.84rem;color:#8ee5b8;margin-top:8px;'>Mã mở khóa mặc định gửi cho khách sau khi đối chiếu sao kê: <strong>VIPHUYENHOC2026</strong></p>";
+        }).join("") + "<p style='font-size:0.82rem;color:#9ba8bf;margin-top:8px;'>Mẹo: Mã dự phòng dùng chung hiện có là <strong style='color:#f5dcb0;'>VIPHUYENHOC2026</strong>, hoặc bấm nút <strong>🔑 Duyệt CK</strong> ở trên để tự tạo mã riêng &amp; gửi email tự động cho khách.</p>";
+
+        listEl.querySelectorAll(".hh-approve-btn").forEach(function (abtn) {
+          abtn.addEventListener("click", async function () {
+            const pid = abtn.getAttribute("data-id");
+            const msgBox = listEl.querySelector('.hh-approve-msg[data-id="' + pid + '"]');
+            abtn.disabled = true;
+            abtn.textContent = "Đang tạo mã & gửi mail...";
+            try {
+              const r = await fetch(url, {
+                method: "POST",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify({ action: "adminApproveVipPayment", identifier: user.identifierKey, pinHash: user.pinHash, paymentId: pid })
+              });
+              const res = await r.json();
+              if (res && res.ok) {
+                abtn.remove();
+                msgBox.innerHTML = '✓ Đã cấp mã: <strong style="color:#f5dcb0;">' + res.code + '</strong>' + (res.mailed ? ' — Đã tự động gửi email cho khách!' : ' — Hãy gửi mã này qua Zalo cho khách.');
+              } else {
+                abtn.disabled = false;
+                abtn.textContent = "🔑 Thử lại";
+                msgBox.style.color = "#f27474";
+                msgBox.textContent = (res && res.messageVi) || "Chưa duyệt được (hãy cập nhật Code.gs mới nhất).";
+              }
+            } catch (_e) {
+              abtn.disabled = false;
+              abtn.textContent = "🔑 Thử lại";
+            }
+          });
+        });
       } catch (_err) {
         listEl.innerHTML = "<p style='color:#f27474;'>Không tải được danh sách lúc này.</p>";
       }
