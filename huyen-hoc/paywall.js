@@ -277,10 +277,21 @@
           '</button>';
       }).join("");
 
+      const curP = getCurrentFormPerson();
+      const hourSelectEl = document.getElementById("inp-hour");
+      const curHourText = (hourSelectEl && hourSelectEl.options[hourSelectEl.selectedIndex]) ? hourSelectEl.options[hourSelectEl.selectedIndex].text : "";
+      const curPersonSummary = (curP.name || "Chưa nhập tên") + " • " + (curP.date || "—") + " • " + curP.gender + (curHourText ? (" • Giờ " + curHourText) : "");
+
       gate.innerHTML = [
         '<div class="hh-lock-badge">🔒 Khu vực Huyền Học Chuyên Sâu • Chọn Gói Mở Khóa</div>',
         '<h2 class="hh-lock-title">Chọn Gói Xem &amp; Nhận Luận Giải Chi Tiết</h2>',
         '<p class="hh-lock-desc">Chọn gói phù hợp bên dưới — mã <strong>QR VietQR HDBank</strong>, số tiền và nội dung chuyển khoản sẽ tự động cập nhật ngay lập tức.<br><span style="color:#f5dcb0;font-weight:600;">✦ Lưu ý hữu duyên: Mỗi gói áp dụng cho <u>01 người / 01 lá số duy nhất</u>. Nếu muốn xem thêm cho người khác (người thứ 2, 3...), vui lòng mở thêm gói tương ứng nhé.</span></p>',
+        '<div style="padding:11px 14px;border-radius:12px;background:rgba(82,209,156,0.1);border:1px solid rgba(82,209,156,0.35);margin-bottom:14px;font-size:0.86rem;color:#c9f7df;">',
+        '  <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;">',
+        '    <input type="checkbox" id="hh-confirm-person-cb" checked style="margin-top:3px;accent-color:#52d19c;">',
+        '    <span>Xác nhận xem cho đúng <strong>01 người đã nhập &amp; lưu lá số</strong> ở mục <em>Công cụ Quy đổi Lịch Âm Dương &amp; Lập Lá Số Nhanh</em>:<br><strong style="color:#f5dcb0;" id="hh-confirm-person-text">' + curPersonSummary + '</strong></span>',
+        '  </label>',
+        '</div>',
         '<div class="hh-pkg-grid" id="hh-pkg-grid">' + pkgsHtml + '</div>',
         '<div class="hh-bank-box">',
         '  <div class="hh-bank-rows">',
@@ -365,6 +376,14 @@
           msgEl.textContent = "Vui lòng nhập Họ tên và Email/Zalo để Admin đối chiếu và gửi mã mở khóa cho bạn nhé.";
           return;
         }
+        const cb = gate.querySelector("#hh-confirm-person-cb");
+        if (cb && !cb.checked) {
+          msgEl.className = "hh-pay-msg err";
+          msgEl.textContent = "Vui lòng tick xác nhận đúng 01 người đã nhập & lưu lá số ở phía trên trước khi gửi xác nhận nhé.";
+          return;
+        }
+        const curInfo = getCurrentFormPerson();
+        const combinedNote = "[Người xem: " + (curInfo.name || "—") + " | " + (curInfo.date || "—") + " | " + curInfo.gender + "] " + note;
         msgEl.className = "hh-pay-msg";
         msgEl.textContent = "Đang gửi thông báo xác nhận chuyển khoản tới Admin...";
         const url = getEndpoint();
@@ -380,7 +399,7 @@
                   contact: contact,
                   memo: memo,
                   amount: selectedPkg.price,
-                  note: "[Gói: " + selectedPkg.name + " - " + selectedPkg.priceLabel + "] " + note,
+                  note: "[Gói: " + selectedPkg.name + " - " + selectedPkg.priceLabel + "] " + combinedNote,
                   createdAtIso: new Date().toISOString()
                 }
               })

@@ -669,7 +669,8 @@
     }
 
     function saveCurrentProfile() {
-      if (!lastComputed) runCalculation();
+      // Luôn tính lại từ giá trị đang nhập trên form trước khi lưu (tránh lưu nhầm hồ sơ cũ)
+      runCalculation();
       if (!lastComputed) return;
       const entry = {
         name: lastComputed.name,
