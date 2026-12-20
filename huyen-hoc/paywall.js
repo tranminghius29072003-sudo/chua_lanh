@@ -15,43 +15,43 @@
     {
       id: "basic_1",
       code: "HH59",
-      name: "Cơ Bản (1 môn)",
+      name: "Cơ Bản (1 môn / 1 người)",
       price: 59000,
       priceLabel: "59.000đ",
-      desc: "Chọn 1: Tử Vi / Thần Số Học / Cung Hoàng Đạo."
+      desc: "Chọn 1 môn (Tử Vi / Thần Số / Hoàng Đạo) • Áp dụng 1 người."
     },
     {
       id: "private_only",
       code: "HH80",
-      name: "Luận Giải Riêng",
+      name: "Luận Giải Riêng (1 người)",
       price: 80000,
       priceLabel: "80.000đ",
-      desc: "Chỉ xem bài luận giải chi tiết riêng tư theo câu hỏi."
+      desc: "Bài luận giải chi tiết riêng tư theo câu hỏi • Áp dụng 1 người."
     },
     {
       id: "combo_2",
       code: "HH99",
-      name: "Combo 2 Môn",
+      name: "Combo 2 Môn (1 người)",
       price: 99000,
       priceLabel: "99.000đ",
-      desc: "Kết hợp 2 trong 3: Tử Vi, Thần Số, Hoàng Đạo."
+      desc: "Kết hợp 2 trong 3 môn • Áp dụng 1 người."
     },
     {
       id: "full_sys",
       code: "HH139",
-      name: "Full Hệ Thống",
+      name: "Full Hệ Thống (1 người)",
       price: 139000,
       priceLabel: "139.000đ",
-      desc: "Mở khóa trọn bộ 12 cung, Bách khoa & 4 bảng tra cứu."
+      desc: "Mở trọn bộ 12 cung, Bách khoa & 4 bảng tra cứu • 1 người."
     },
     {
       id: "full_deep",
       code: "HH159",
-      name: "Full + Hỏi Sâu Riêng",
+      name: "Full + Hỏi Sâu (1 người)",
       price: 159000,
       priceLabel: "159.000đ",
       hot: "ĐƯỢC CHỌN NHIỀU",
-      desc: "Full toàn bộ + 1 bài luận giải hỏi sâu riêng tư."
+      desc: "Full toàn bộ + 1 bài luận giải hỏi sâu riêng tư • 1 người."
     }
   ];
 
@@ -220,7 +220,7 @@
       gate.innerHTML = [
         '<div class="hh-lock-badge">🔒 Khu vực Huyền Học Chuyên Sâu • Chọn Gói Mở Khóa</div>',
         '<h2 class="hh-lock-title">Chọn Gói Xem &amp; Nhận Luận Giải Chi Tiết</h2>',
-        '<p class="hh-lock-desc">Chọn gói phù hợp với bạn bên dưới — mã <strong>QR VietQR HDBank</strong>, số tiền và nội dung chuyển khoản sẽ tự động cập nhật ngay lập tức.</p>',
+        '<p class="hh-lock-desc">Chọn gói phù hợp bên dưới — mã <strong>QR VietQR HDBank</strong>, số tiền và nội dung chuyển khoản sẽ tự động cập nhật ngay lập tức.<br><span style="color:#f5dcb0;font-weight:600;">✦ Lưu ý hữu duyên: Mỗi gói áp dụng cho <u>01 người / 01 lá số duy nhất</u>. Nếu muốn xem thêm cho người khác (người thứ 2, 3...), vui lòng mở thêm gói tương ứng nhé.</span></p>',
         '<div class="hh-pkg-grid" id="hh-pkg-grid">' + pkgsHtml + '</div>',
         '<div class="hh-bank-box">',
         '  <div class="hh-bank-rows">',
@@ -246,7 +246,7 @@
         '    <input class="hh-input" id="hh-pay-name" placeholder="Họ tên của bạn *" value="' + ((user && user.displayName) || "").replace(/"/g, "&quot;") + '">',
         '    <input class="hh-input" id="hh-pay-contact" placeholder="Email hoặc Zalo/SĐT *" value="' + ((user && user.identifierKey) || "").replace(/"/g, "&quot;") + '">',
         '  </div>',
-        '  <div style="margin-bottom:10px;"><input class="hh-input" id="hh-pay-note" placeholder="Ngày giờ sinh + Câu hỏi muốn luận giải chi tiết (tuỳ chọn)"></div>',
+        '  <div style="margin-bottom:10px;"><input class="hh-input" id="hh-pay-note" placeholder="Họ tên + Ngày giờ sinh của 01 người cần xem &amp; câu hỏi (mỗi gói áp dụng 1 người) *"></div>',
         '  <button type="button" class="hh-btn-gold" id="hh-submit-ck">✓ Tôi Đã Chuyển Khoản — Gửi Xác Nhận Cho Admin</button>',
         '</div>',
         '<div id="hh-pane-code" style="display:none;">',
@@ -470,7 +470,7 @@
                 const confirmText = [
                   "Chào " + (p.name || "bạn") + " ✨",
                   "Mình xác nhận đã nhận được thanh toán của bạn (" + (p.amount || "") + "đ — Nội dung: " + (p.memo || "") + ").",
-                  "🔑 Mã mở khóa VIP riêng của bạn là: " + res.code,
+                  "🔑 Mã mở khóa VIP riêng của bạn là: " + res.code + " (áp dụng cho 01 người / 01 lá số)",
                   "👉 Truy cập: https://tranminghius29072003-sudo.github.io/chua_lanh/huyen-hoc/ → chọn tab '2. Đã có Mã mở khóa' → nhập mã để xem toàn bộ nhé!",
                   "Cảm ơn bạn đã tin tưởng và chúc bạn luôn bình an 🌿"
                 ].join("\n");
