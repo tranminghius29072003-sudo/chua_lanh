@@ -577,7 +577,7 @@
 
     async function persistAppState() {
       try {
-        localStorage.setItem(`vttl_huyenhoc_banc_state`, JSON.stringify(appState));
+        localStorage.setItem(`vttl_huyenhoc_state_v8`, JSON.stringify(appState));
       } catch (e) {
         /* ignore quota */
       }
@@ -1436,7 +1436,9 @@
        ========================================================================= */
     async function initPortal() {
       try {
-        const localRaw = localStorage.getItem(`vttl_huyenhoc_banc_state`);
+        // Xóa cache cũ có thể còn lưu tên/ngày sinh mẫu trước khi ẩn danh
+        localStorage.removeItem(`vttl_huyenhoc_banc_state`);
+        const localRaw = localStorage.getItem(`vttl_huyenhoc_state_v8`);
         if (localRaw) {
           const parsed = JSON.parse(localRaw);
           if (parsed && typeof parsed === `object`) {
