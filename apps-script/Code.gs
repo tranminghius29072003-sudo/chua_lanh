@@ -551,19 +551,37 @@ function doPost(e) {
 
     if (action === "verifyVipCode") {
       const code = String(payload.code || "").trim().toUpperCase();
-      const builtIn = ["VIPHUYENHOC2026", "MINHHIEUVIP"];
-      let valid = builtIn.indexOf(code) >= 0;
-      if (!valid) {
-        const sh = ensureSheet("VipCodes", ["code", "active", "note"]);
-        const vals = sh.getDataRange().getValues();
-        for (let i = 1; i < vals.length; i++) {
-          if (String(vals[i][0] || "").trim().toUpperCase() === code && String(vals[i][1] || "").toLowerCase() !== "false") {
-            valid = true;
-            break;
+      let valid = false;
+      let tier = "none";
+      let tierLabel = "";
+      const sh = ensureSheet("VipCodes", ["code", "active", "note"]);
+      const vals = sh.getDataRange().getValues();
+      for (let i = 1; i < vals.length; i++) {
+        if (String(vals[i][0] || "").trim().toUpperCase() === code && String(vals[i][1] || "").toLowerCase() !== "false") {
+          valid = true;
+          const s = (String(vals[i][0] || "") + " " + String(vals[i][2] || "")).toUpperCase();
+          if (s.indexOf("HH159") >= 0 || s.indexOf("159.000") >= 0 || s.indexOf("159000") >= 0 || s.indexOf("HỎI SÂU") >= 0) {
+            tier = "full_deep"; tierLabel = "Full + Hỏi Sâu Riêng (159k)";
+          } else if (s.indexOf("HH139") >= 0 || s.indexOf("139.000") >= 0 || s.indexOf("139000") >= 0 || s.indexOf("FULL HỆ THỐNG") >= 0) {
+            tier = "full_sys"; tierLabel = "Full Hệ Thống (139k)";
+          } else if (s.indexOf("HH99") >= 0 || s.indexOf("99.000") >= 0 || s.indexOf("99000") >= 0 || s.indexOf("COMBO 2") >= 0) {
+            tier = "combo_2"; tierLabel = "Combo 2 Môn (99k)";
+          } else if (s.indexOf("HH80") >= 0 || s.indexOf("80.000") >= 0 || s.indexOf("80000") >= 0 || s.indexOf("LUẬN GIẢI RIÊNG") >= 0) {
+            tier = "private_only"; tierLabel = "Luận Giải Riêng (80k)";
+          } else if (s.indexOf("HH59") >= 0 || s.indexOf("59.000") >= 0 || s.indexOf("59000") >= 0 || s.indexOf("CƠ BẢN") >= 0) {
+            tier = "basic_1"; tierLabel = "Cơ Bản 1 Môn (59k)";
+          } else {
+            tier = "full_sys"; tierLabel = "Full Hệ Thống";
           }
+          break;
         }
       }
-      return jsonResponse({ ok: true, valid: valid });
+      if (!valid && (code === "VIPHUYENHOC2026" || code === "MINHHIEUVIP")) {
+        valid = true;
+        tier = "full_sys";
+        tierLabel = "Full Hệ Thống";
+      }
+      return jsonResponse({ ok: true, valid: valid, tier: tier, tierLabel: tierLabel });
     }
 
     if (action === "adminListVipPayments") {

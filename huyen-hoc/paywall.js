@@ -57,8 +57,9 @@
 
   let selectedPkg = PACKAGES[4]; // Mặc định gói Full + Hỏi Sâu 159k
 
-  const UNLOCK_STORAGE_KEY = "vttl_hh_vip_unlocked_v7";
-  const DEFAULT_VIP_CODES = ["VIPHUYENHOC2026", "MINHHIEUVIP"]; // Mã dự phòng khi chưa cấu hình trên Sheet
+  const UNLOCK_TIER_KEY = "vttl_hh_vip_tier_v8";
+  // Xóa khóa boolean cũ để tránh mở nhầm toàn bộ cho khách gói thấp
+  try { localStorage.removeItem("vttl_hh_vip_unlocked_v7"); } catch (_e) {}
 
   function getEndpoint() {
     const url = (typeof window !== "undefined" && window.VTTL_CLOUD_ENDPOINT) || "";
@@ -80,20 +81,35 @@
     return Boolean(u && u.role === "admin");
   }
 
-  function isUnlocked() {
-    if (isAdminUser(getAuthUser())) return true;
+  const TIER_PERMISSIONS = {
+    none: { label: "Chưa mở khóa", unlocked: [] },
+    basic_1: { label: "Cơ Bản (1 môn - 59k)", unlocked: [] },
+    private_only: { label: "Luận Giải Riêng (80k)", unlocked: [] },
+    combo_2: { label: "Combo 2 Môn (99k)", unlocked: ["sec-sample"] },
+    full_sys: { label: "Full Hệ Thống (139k)", unlocked: ["sec-sample", "sec-ency", "sec-tables"] },
+    full_deep: { label: "Full + Hỏi Sâu Riêng (159k)", unlocked: ["sec-sample", "sec-ency", "sec-tables"] },
+    admin: { label: "Admin • Toàn quyền", unlocked: ["sec-sample", "sec-ency", "sec-tables"] }
+  };
+
+  function getActiveTier() {
+    if (isAdminUser(getAuthUser())) return "admin";
     try {
-      return localStorage.getItem(UNLOCK_STORAGE_KEY) === "1";
+      const t = localStorage.getItem(UNLOCK_TIER_KEY) || "none";
+      return TIER_PERMISSIONS[t] ? t : "none";
     } catch (_e) {
-      return false;
+      return "none";
     }
   }
 
-  function setUnlockedLocal(val) {
+  function setActiveTier(tier) {
     try {
-      if (val) localStorage.setItem(UNLOCK_STORAGE_KEY, "1");
-      else localStorage.removeItem(UNLOCK_STORAGE_KEY);
-    } catch (_e) { }
+      if (!tier || tier === "none") localStorage.removeItem(UNLOCK_TIER_KEY);
+      else localStorage.setItem(UNLOCK_TIER_KEY, tier);
+    } catch (_e) {}
+  }
+
+  function isUnlocked() {
+    return getActiveTier() !== "none";
   }
 
   function buildTransferMemo() {
@@ -134,14 +150,16 @@
   }
 
   function applyLockState() {
-    const unlocked = isUnlocked();
+    const activeTier = getActiveTier();
+    const tierInfo = TIER_PERMISSIONS[activeTier] || TIER_PERMISSIONS.none;
+    const isFull = tierInfo.unlocked.length === 3;
     const navTag = document.getElementById("hh-nav-status");
     if (navTag) {
-      if (isAdminUser(getAuthUser())) {
+      if (activeTier === "admin") {
         navTag.textContent = "👑 Admin • Toàn quyền";
         navTag.classList.add("is-unlocked");
-      } else if (unlocked) {
-        navTag.textContent = "✦ Đã mở khóa VIP";
+      } else if (activeTier !== "none") {
+        navTag.textContent = "✦ " + tierInfo.label;
         navTag.classList.add("is-unlocked");
       } else {
         navTag.textContent = "🔒 Mở khóa bằng CK";
@@ -153,9 +171,9 @@
     targets.forEach(function (id) {
       const sec = document.getElementById(id);
       if (!sec) return;
-      if (unlocked) {
+      if (tierInfo.unlocked.indexOf(id) >= 0) {
         sec.classList.remove("hh-locked-section");
-        const wrapped = sec.querySelector(".hh-lock-blur");
+        const wrapped = sec.querySelector(":scope > .hh-lock-blur");
         if (wrapped) {
           wrapped.classList.remove("hh-lock-blur");
         }
@@ -174,14 +192,15 @@
     });
 
     const existingGate = document.getElementById("hh-paywall-gate");
-    if (unlocked) {
+    if (isFull) {
       if (existingGate) existingGate.remove();
       renderAdminToolbar();
       return;
     }
 
     if (!existingGate) {
-      const secSample = document.getElementById("sec-sample");
+      const anchorSecId = tierInfo.unlocked.indexOf("sec-sample") >= 0 ? "sec-ency" : "sec-sample";
+      const secSample = document.getElementById(anchorSecId);
       if (!secSample) return;
       const gate = document.createElement("div");
       gate.id = "hh-paywall-gate";
@@ -325,9 +344,11 @@
         }
         msgEl.className = "hh-pay-msg";
         msgEl.textContent = "Đang kiểm tra mã...";
-        let valid = DEFAULT_VIP_CODES.indexOf(code) >= 0;
+        let valid = false;
+        let matchedTier = "none";
+        let matchedLabel = "";
         const url = getEndpoint();
-        if (!valid && url) {
+        if (url) {
           try {
             const resp = await fetch(url, {
               method: "POST",
@@ -335,17 +356,30 @@
               body: JSON.stringify({ action: "verifyVipCode", code: code })
             });
             const data = await resp.json();
-            if (data && data.ok && data.valid) valid = true;
+            if (data && data.ok && data.valid) {
+              valid = true;
+              matchedTier = data.tier || "full_sys";
+              matchedLabel = data.tierLabel || "";
+            }
           } catch (_err) { }
         }
         if (valid) {
-          setUnlockedLocal(true);
+          setActiveTier(matchedTier);
+          const oldGate = document.getElementById("hh-paywall-gate");
+          if (oldGate) oldGate.remove();
           applyLockState();
-          // Re-render chart size safely after unblurring
           window.dispatchEvent(new Event("resize"));
+          const info = TIER_PERMISSIONS[matchedTier] || TIER_PERMISSIONS.full_sys;
+          if (info.unlocked.length < 3) {
+            const nextMsg = document.getElementById("hh-pay-msg");
+            if (nextMsg) {
+              nextMsg.className = "hh-pay-msg";
+              nextMsg.textContent = "✓ Đã kích hoạt " + (matchedLabel || info.label) + "! Các mục nâng cao hơn (Bàn 12 cung / Bách Khoa / 4 Bảng tra cứu) vẫn được giữ khóa theo đúng gói bạn mua.";
+            }
+          }
         } else {
           msgEl.className = "hh-pay-msg err";
-          msgEl.textContent = "Mã mở khóa chưa chính xác. Bạn vui lòng kiểm tra lại hoặc liên hệ Admin sau khi CK nhé.";
+          msgEl.textContent = "Mã mở khóa chưa chính xác hoặc đã bị tắt. Bạn vui lòng kiểm tra lại nhé.";
         }
       });
     }
