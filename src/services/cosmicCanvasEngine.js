@@ -257,8 +257,8 @@
         portalFramesLeft -= 1;
       }
 
-      // 3. Shooting Star
-      if (!shootingStar && frameTick % 260 === 80) {
+      // 3. Shooting Star (bright, vivid, frequent when enabled)
+      if (!shootingStar && frameTick % 110 === 20) {
         spawnShootingStar();
       }
       if (shootingStar) {
@@ -266,28 +266,37 @@
         shootingStar.y += shootingStar.vy;
         shootingStar.life += 1;
         const progress = shootingStar.life / shootingStar.maxLife;
-        const opacity = progress < 0.3 ? progress / 0.3 : Math.max(0, 1 - (progress - 0.3) / 0.7);
+        const opacity = progress < 0.25 ? progress / 0.25 : Math.max(0, 1 - (progress - 0.25) / 0.75);
 
         ctx.save();
-        ctx.globalAlpha = opacity;
+        ctx.globalAlpha = Math.min(1, opacity * 1.15);
+        ctx.shadowColor = pal.shooting;
+        ctx.shadowBlur = 12;
         const grad = ctx.createLinearGradient(
           shootingStar.x,
           shootingStar.y,
-          shootingStar.x - shootingStar.vx * 8,
-          shootingStar.y - shootingStar.vy * 8
+          shootingStar.x - shootingStar.vx * 12,
+          shootingStar.y - shootingStar.vy * 12
         );
-        grad.addColorStop(0, pal.shooting);
+        grad.addColorStop(0, "#ffffff");
+        grad.addColorStop(0.25, pal.shooting);
         grad.addColorStop(1, "rgba(255,255,255,0)");
         ctx.strokeStyle = grad;
-        ctx.lineWidth = 2;
+        ctx.lineWidth = 2.8;
         ctx.lineCap = "round";
         ctx.beginPath();
         ctx.moveTo(shootingStar.x, shootingStar.y);
         ctx.lineTo(
-          shootingStar.x - (shootingStar.vx / 8) * shootingStar.len,
-          shootingStar.y - (shootingStar.vy / 8) * shootingStar.len
+          shootingStar.x - (shootingStar.vx / 6.5) * shootingStar.len,
+          shootingStar.y - (shootingStar.vy / 6.5) * shootingStar.len
         );
         ctx.stroke();
+
+        // Bright meteor head spark
+        ctx.fillStyle = "#fffdf5";
+        ctx.beginPath();
+        ctx.arc(shootingStar.x, shootingStar.y, 2.6, 0, Math.PI * 2);
+        ctx.fill();
         ctx.restore();
 
         if (shootingStar.life >= shootingStar.maxLife || shootingStar.x > width + 100 || shootingStar.y > height + 100) {
@@ -374,9 +383,11 @@
       }
     }
 
+    let userForcedMotion = false;
+
     function startLoop() {
       stopLoop();
-      if (!enabled || isReducedMotionPreferred() || typeof requestAnimationFrame !== "function") return;
+      if (!enabled || (!userForcedMotion && isReducedMotionPreferred()) || typeof requestAnimationFrame !== "function") return;
       rafId = requestAnimationFrame(stepFrame);
     }
 
@@ -430,6 +441,9 @@
         stopLoop();
         if (ctx && canvasEl) ctx.clearRect(0, 0, width, height);
       } else {
+        userForcedMotion = true;
+        shootingStar = null;
+        spawnShootingStar();
         startLoop();
       }
       return enabled;

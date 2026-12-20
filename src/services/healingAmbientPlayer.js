@@ -415,6 +415,11 @@
       renderPanel();
     });
 
+    window.VTTL_OPEN_AMBIENT = function () {
+      panel.classList.add("open");
+      renderPanel();
+    };
+
     renderPanel();
   }
 

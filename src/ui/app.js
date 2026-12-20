@@ -830,10 +830,14 @@
               className: "nav-pill-btn",
               "aria-label": "Tùy chỉnh không gian âm thanh thư giãn",
               onClick: function () {
+                if (typeof window.VTTL_OPEN_AMBIENT === "function") {
+                  window.VTTL_OPEN_AMBIENT();
+                  return;
+                }
                 state.modal = "soundMixer";
                 render();
               }
-            }, "🎧 Âm cảnh"),
+            }, "🎧 Âm cảnh (5 âm)"),
 
             dom("button", {
               type: "button",
