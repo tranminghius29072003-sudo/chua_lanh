@@ -143,12 +143,12 @@
 
   const TIER_PERMISSIONS = {
     none: { label: "Chưa mở khóa", unlocked: [] },
-    basic_1: { label: "Cơ Bản (1 môn - 59k)", unlocked: [] },
-    private_only: { label: "Luận Giải Riêng (80k)", unlocked: [] },
-    combo_2: { label: "Combo 2 Môn (99k)", unlocked: ["sec-sample"] },
-    full_sys: { label: "Full Hệ Thống (139k)", unlocked: ["sec-sample", "sec-ency", "sec-tables"] },
-    full_deep: { label: "Full + Hỏi Sâu Riêng (159k)", unlocked: ["sec-sample", "sec-ency", "sec-tables"] },
-    admin: { label: "Admin • Toàn quyền", unlocked: ["sec-sample", "sec-ency", "sec-tables"] }
+    basic_1: { label: "Cơ Bản (1 môn - 59k)", unlocked: ["calc-essays"] },
+    private_only: { label: "Luận Giải Riêng (80k)", unlocked: ["calc-essays"] },
+    combo_2: { label: "Combo 2 Môn (99k)", unlocked: ["calc-essays", "sec-sample"] },
+    full_sys: { label: "Full Hệ Thống (139k)", unlocked: ["calc-essays", "sec-sample", "sec-ency", "sec-tables"] },
+    full_deep: { label: "Full + Hỏi Sâu Riêng (159k)", unlocked: ["calc-essays", "sec-sample", "sec-ency", "sec-tables"] },
+    admin: { label: "Admin • Toàn quyền", unlocked: ["calc-essays", "sec-sample", "sec-ency", "sec-tables"] }
   };
 
   function getActiveTier() {
@@ -211,7 +211,7 @@
   function applyLockState() {
     const activeTier = getActiveTier();
     const tierInfo = TIER_PERMISSIONS[activeTier] || TIER_PERMISSIONS.none;
-    const isFull = tierInfo.unlocked.length === 3;
+    const isFull = tierInfo.unlocked.length === 4;
     const navTag = document.getElementById("hh-nav-status");
     if (navTag) {
       if (activeTier === "admin") {
@@ -226,26 +226,34 @@
       }
     }
 
-    const targets = ["sec-sample", "sec-ency", "sec-tables"];
+    const targets = ["calc-essays", "sec-sample", "sec-ency", "sec-tables"];
     targets.forEach(function (id) {
       const sec = document.getElementById(id);
       if (!sec) return;
       if (tierInfo.unlocked.indexOf(id) >= 0) {
         sec.classList.remove("hh-locked-section");
+        sec.classList.remove("hh-lock-blur");
         const wrapped = sec.querySelector(":scope > .hh-lock-blur");
         if (wrapped) {
-          wrapped.classList.remove("hh-lock-blur");
+          while (wrapped.firstChild) {
+            sec.insertBefore(wrapped.firstChild, wrapped);
+          }
+          wrapped.remove();
         }
       } else {
-        sec.classList.add("hh-locked-section");
-        let wrapper = sec.querySelector(":scope > .hh-lock-blur");
-        if (!wrapper) {
-          wrapper = document.createElement("div");
-          wrapper.className = "hh-lock-blur";
-          while (sec.firstChild) {
-            wrapper.appendChild(sec.firstChild);
+        if (id === "calc-essays") {
+          sec.classList.add("hh-locked-section", "hh-lock-blur");
+        } else {
+          sec.classList.add("hh-locked-section");
+          let wrapper = sec.querySelector(":scope > .hh-lock-blur");
+          if (!wrapper) {
+            wrapper = document.createElement("div");
+            wrapper.className = "hh-lock-blur";
+            while (sec.firstChild) {
+              wrapper.appendChild(sec.firstChild);
+            }
+            sec.appendChild(wrapper);
           }
-          sec.appendChild(wrapper);
         }
       }
     });
@@ -259,7 +267,9 @@
     }
 
     if (!existingGate) {
-      const anchorSecId = tierInfo.unlocked.indexOf("sec-sample") >= 0 ? "sec-ency" : "sec-sample";
+      let anchorSecId = "sec-sample";
+      if (tierInfo.unlocked.indexOf("calc-essays") < 0) anchorSecId = "calc-essays";
+      else if (tierInfo.unlocked.indexOf("sec-sample") >= 0) anchorSecId = "sec-ency";
       const secSample = document.getElementById(anchorSecId);
       if (!secSample) return;
       const gate = document.createElement("div");
@@ -459,11 +469,11 @@
           applyLockState();
           window.dispatchEvent(new Event("resize"));
           const info = TIER_PERMISSIONS[matchedTier] || TIER_PERMISSIONS.full_sys;
-          if (info.unlocked.length < 3) {
+          if (info.unlocked.length < 4) {
             const nextMsg = document.getElementById("hh-pay-msg");
             if (nextMsg) {
               nextMsg.className = "hh-pay-msg";
-              nextMsg.textContent = "✓ Đã kích hoạt " + (matchedLabel || info.label) + "! Các mục nâng cao hơn (Bàn 12 cung / Bách Khoa / 4 Bảng tra cứu) vẫn được giữ khóa theo đúng gói bạn mua.";
+              nextMsg.textContent = "✓ Đã mở khóa ngay " + (matchedLabel || info.label) + "! Hãy cuộn lên trên xem 4 bài luận giải chi tiết vừa mở nhé (các mục nâng cao hơn vẫn được khóa đúng gói).";
             }
           }
         } else {
