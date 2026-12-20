@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0a101d">
+  <title>Blog Chữa Lành &amp; Huyền Học Hằng Ngày — Vũ Trụ Trả Lời</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../src/styles/sharedNav.css?v=7.0">
+  <link rel="stylesheet" href="./blog.css?v=7.0">
+</head>
+<body>
+  <nav class="vttl-pillar-bar" aria-label="Điều hướng hệ thống">
+    <a class="vttl-pillar-link" href="../index.html">🌿 Chữa Lành</a>
+    <a class="vttl-pillar-link" href="../huyen-hoc/index.html">🔒 Huyền Học VIP</a>
+    <a class="vttl-pillar-link active" href="./index.html">📰 Blog Hằng Ngày</a>
+    <a class="vttl-pillar-link" href="../forum/index.html">💬 Forum</a>
+    <span class="vttl-free-tag">✦ Đọc Miễn Phí Mỗi Ngày</span>
+  </nav>
+
+  <header class="bl-hero">
+    <div class="bl-hero-inner">
+      <div class="bl-kicker">✦ NHẬT KÝ NĂNG LƯỢNG &amp; TRI THỨC CHỮA LÀNH</div>
+      <h1 class="bl-title">Blog Hằng Ngày: <em>Chữa Lành</em> &amp; Huyền Học</h1>
+      <p class="bl-sub">Mỗi ngày một bài viết sâu sắc được biên soạn và trình bày tự động từ kho tri thức NotebookLM — giúp bạn chậm lại, thấu hiểu chính mình và đón nhận góc nhìn minh triết Đông – Tây.</p>
+      <div class="bl-hero-actions">
+        <button type="button" class="bl-btn bl-btn-gold" id="bl-open-admin-btn">✨ Admin: Tạo Prompt &amp; Đăng Bài Mới</button>
+        <a class="bl-btn bl-btn-ghost" href="../forum/index.html">💬 Thảo luận trên Forum</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="bl-container">
+    <section class="bl-toolbar" aria-label="Tìm kiếm và lọc bài viết">
+      <input class="bl-input" id="bl-search" type="search" placeholder="Tìm bài viết theo tiêu đề, chủ đề, từ khóa...">
+      <div class="bl-chips" id="bl-chips"></div>
+    </section>
+
+    <section class="bl-grid" id="bl-grid" aria-live="polite"></section>
+  </main>
+
+  <!-- Reader Modal -->
+  <div class="bl-overlay" id="bl-reader-overlay" role="dialog" aria-modal="true" aria-label="Đọc bài viết">
+    <article class="bl-modal bl-reader-modal">
+      <div class="bl-modal-head">
+        <span class="bl-kicker" id="bl-reader-meta"></span>
+        <button type="button" class="bl-icon-btn" id="bl-reader-close" aria-label="Đóng">✕</button>
+      </div>
+      <div class="bl-modal-body" id="bl-reader-body"></div>
+    </article>
+  </div>
+
+  <!-- Admin NotebookLM Blog Generator Modal -->
+  <div class="bl-overlay" id="bl-admin-overlay" role="dialog" aria-modal="true" aria-label="Đăng blog từ NotebookLM">
+    <div class="bl-modal">
+      <div class="bl-modal-head">
+        <h2 style="margin:0;font-family:'EB Garamond',serif;color:#f5dcb0;font-size:1.5rem;">👑 Trình Tạo Blog Tự Động Bằng NotebookLM</h2>
+        <button type="button" class="bl-icon-btn" id="bl-admin-close" aria-label="Đóng">✕</button>
+      </div>
+      <div class="bl-modal-body">
+        <div class="bl-notice">
+          <strong>Quy trình 3 bước siêu nhanh:</strong> (1) Chọn ngày &amp; chủ đề -> bấm <strong>Copy Prompt</strong> -> (2) Dán vào NotebookLM -> (3) Copy JSON kết quả dán vào ô bên dưới &amp; bấm <strong>Đăng Blog Ngay</strong>!
+        </div>
+        <div class="bl-form-grid">
+          <div class="bl-field">
+            <label for="bl-gen-date">Ngày đăng</label>
+            <input class="bl-input" id="bl-gen-date" type="date">
+          </div>
+          <div class="bl-field">
+            <label for="bl-gen-cat">Chuyên mục</label>
+            <select class="bl-select" id="bl-gen-cat">
+              <option value="Chữa lành">🌿 Chữa lành &amp; Tâm lý</option>
+              <option value="Tử Vi">📜 Tử Vi Đẩu Số</option>
+              <option value="Bát Tự">⚖️ Bát Tự Tứ Trụ</option>
+              <option value="Tarot">🃏 Tarot &amp; Tự phản tư</option>
+              <option value="Thần Số Học">🔢 Thần Số Học</option>
+              <option value="Kinh Dịch">☯️ Kinh Dịch &amp; Đạo sống</option>
+              <option value="Chiêm Tinh">🪐 Chiêm Tinh Học</option>
+            </select>
+          </div>
+        </div>
+        <div class="bl-field">
+          <label for="bl-gen-topic">Chủ đề / Từ khóa hôm nay (VD: "Cách vượt qua cảm giác chênh vênh tuổi 20+ dưới góc nhìn Thất Sát")</label>
+          <input class="bl-input" id="bl-gen-topic" placeholder="Nhập chủ đề bạn muốn NotebookLM viết...">
+        </div>
+        <div class="bl-btn-row">
+          <button type="button" class="bl-btn bl-btn-ghost" id="bl-copy-prompt-btn">📋 Copy Prompt Mẫu Cho NotebookLM</button>
+          <button type="button" class="bl-btn bl-btn-ghost" id="bl-preview-json-btn">👁️ Xem Trước Bài Blog</button>
+          <button type="button" class="bl-btn bl-btn-gold" id="bl-publish-btn">🚀 Đăng Blog Lên Web</button>
+        </div>
+        <div class="bl-field" style="margin-top:14px;">
+          <label for="bl-json-input">Dán JSON kết quả từ NotebookLM vào đây</label>
+          <textarea class="bl-textarea" id="bl-json-input" rows="8" placeholder='{"date":"2026-12-20","category":"Chữa lành","title":"...","excerpt":"...","sections":[...],"affirmation":"..."}'></textarea>
+        </div>
+        <div id="bl-admin-feedback"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../src/cloudConfig.js?v=7.0"></script>
+  <script src="./blog.js?v=7.0"></script>
+</body>
+</html>

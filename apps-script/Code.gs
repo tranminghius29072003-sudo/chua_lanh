@@ -282,6 +282,112 @@ function doPost(e) {
       });
     }
 
+    if (action === "submitVipPayment") {
+      const p = payload.payment || {};
+      const sh = ensureSheet("VipPayments", ["id", "name", "contact", "memo", "amount", "note", "status", "createdAtIso"]);
+      const id = "vip-" + Date.now().toString(36);
+      sh.appendRow([id, p.name || "", p.contact || "", p.memo || "", p.amount || 0, p.note || "", "pending", p.createdAtIso || new Date().toISOString()]);
+      try {
+        MailApp.sendEmail({
+          to: ADMIN_EMAIL,
+          subject: "💰 [Chờ Duyệt CK VIP] " + (p.name || "Khách hàng") + " - " + (p.memo || ""),
+          body: [
+            "Có khách hàng vừa gửi xác nhận chuyển khoản mở khóa mục Huyền Học VIP:",
+            "",
+            "- Họ tên: " + (p.name || "—"),
+            "- Liên hệ (Email/Zalo): " + (p.contact || "—"),
+            "- Nội dung CK: " + (p.memo || "—"),
+            "- Số tiền: " + (p.amount || 0) + "đ",
+            "- Ghi chú / Câu hỏi luận giải: " + (p.note || "—"),
+            "",
+            "Sau khi kiểm tra sao kê, hãy gửi Mã Mở Khóa: VIPHUYENHOC2026 (hoặc mã riêng trong tab VipCodes) cho khách hàng nhé!"
+          ].join("\n")
+        });
+      } catch (_e) {}
+      return jsonResponse({ ok: true, id: id });
+    }
+
+    if (action === "verifyVipCode") {
+      const code = String(payload.code || "").trim().toUpperCase();
+      const builtIn = ["VIPHUYENHOC2026", "MINHHIEUVIP"];
+      let valid = builtIn.indexOf(code) >= 0;
+      if (!valid) {
+        const sh = ensureSheet("VipCodes", ["code", "active", "note"]);
+        const vals = sh.getDataRange().getValues();
+        for (let i = 1; i < vals.length; i++) {
+          if (String(vals[i][0] || "").trim().toUpperCase() === code && String(vals[i][1] || "").toLowerCase() !== "false") {
+            valid = true;
+            break;
+          }
+        }
+      }
+      return jsonResponse({ ok: true, valid: valid });
+    }
+
+    if (action === "adminListVipPayments") {
+      const user = verifyAuth(payload.identifier, payload.pinHash);
+      if (!user || user.role !== "admin") return jsonResponse({ ok: false, messageVi: "Không có quyền." });
+      const sh = ensureSheet("VipPayments", ["id", "name", "contact", "memo", "amount", "note", "status", "createdAtIso"]);
+      const vals = sh.getDataRange().getValues();
+      const payments = [];
+      for (let i = vals.length - 1; i >= 1; i--) {
+        payments.push({ id: vals[i][0], name: vals[i][1], contact: vals[i][2], memo: vals[i][3], amount: vals[i][4], note: vals[i][5], status: vals[i][6], createdAtIso: vals[i][7] });
+      }
+      return jsonResponse({ ok: true, payments: payments });
+    }
+
+    if (action === "listBlogPosts") {
+      const sh = ensureSheet("BlogPosts", ["id", "date", "category", "title", "jsonData"]);
+      const vals = sh.getDataRange().getValues();
+      const posts = [];
+      for (let i = vals.length - 1; i >= 1; i--) {
+        try { posts.push(JSON.parse(vals[i][4])); } catch (_e) {}
+      }
+      return jsonResponse({ ok: true, posts: posts });
+    }
+
+    if (action === "createBlogPost") {
+      const user = verifyAuth(payload.identifier, payload.pinHash);
+      if (!user || user.role !== "admin") return jsonResponse({ ok: false, messageVi: "Chỉ Admin mới được đăng blog." });
+      const post = payload.post || {};
+      const sh = ensureSheet("BlogPosts", ["id", "date", "category", "title", "jsonData"]);
+      sh.appendRow([post.id || ("blog-" + Date.now()), post.date || "", post.category || "", post.title || "", JSON.stringify(post)]);
+      return jsonResponse({ ok: true });
+    }
+
+    if (action === "listForumThreads") {
+      const shT = ensureSheet("ForumThreads", ["id", "category", "author", "title", "content", "createdAtIso", "likes"]);
+      const shR = ensureSheet("ForumReplies", ["threadId", "author", "text", "createdAtIso"]);
+      const tVals = shT.getDataRange().getValues();
+      const rVals = shR.getDataRange().getValues();
+      const repMap = {};
+      for (let j = 1; j < rVals.length; j++) {
+        const tid = String(rVals[j][0] || "");
+        if (!repMap[tid]) repMap[tid] = [];
+        repMap[tid].push({ author: rVals[j][1], text: rVals[j][2], createdAtIso: rVals[j][3] });
+      }
+      const threads = [];
+      for (let i = tVals.length - 1; i >= 1; i--) {
+        const id = String(tVals[i][0]);
+        threads.push({ id: id, category: tVals[i][1], author: tVals[i][2], title: tVals[i][3], content: tVals[i][4], createdAtIso: tVals[i][5], likes: Number(tVals[i][6]) || 0, replies: repMap[id] || [] });
+      }
+      return jsonResponse({ ok: true, threads: threads });
+    }
+
+    if (action === "createForumThread") {
+      const t = payload.thread || {};
+      const shT = ensureSheet("ForumThreads", ["id", "category", "author", "title", "content", "createdAtIso", "likes"]);
+      shT.appendRow([t.id || ("th-" + Date.now()), t.category || "Chữa lành", t.author || "Ẩn danh", t.title || "", t.content || "", t.createdAtIso || new Date().toISOString(), 1]);
+      return jsonResponse({ ok: true });
+    }
+
+    if (action === "addForumReply") {
+      const r = payload.reply || {};
+      const shR = ensureSheet("ForumReplies", ["threadId", "author", "text", "createdAtIso"]);
+      shR.appendRow([payload.threadId || "", r.author || "Ẩn danh", r.text || "", r.createdAtIso || new Date().toISOString()]);
+      return jsonResponse({ ok: true });
+    }
+
     if (action === "syncBundle") {
       const u = payload.user || {};
       const user = verifyAuth(u.identifier, u.pinHash);

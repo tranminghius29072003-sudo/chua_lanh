@@ -1,68 +1,70 @@
-// =========================================================================
-    // 1. ASTRONOMICAL VIETNAMESE LUNAR CALENDAR (Ho Ngoc Duc, UTC+7) & CAN CHI
-    // =========================================================================
+/* =========================================================================
+       1. DỮ LIỆU NỀN TẢNG THIÊN VĂN – CAN CHI – NẠP ÂM – TỬ VI – TỨ HÓA
+       ========================================================================= */
     const CAN = [`Giáp`, `Ất`, `Bính`, `Đinh`, `Mậu`, `Kỷ`, `Canh`, `Tân`, `Nhâm`, `Quý`];
     const CHI = [`Tý`, `Sửu`, `Dần`, `Mão`, `Thìn`, `Tỵ`, `Ngọ`, `Mùi`, `Thân`, `Dậu`, `Tuất`, `Hợi`];
     const CAN_HANH = [`Mộc`, `Mộc`, `Hỏa`, `Hỏa`, `Thổ`, `Thổ`, `Kim`, `Kim`, `Thủy`, `Thủy`];
     const CHI_HANH = [`Thủy`, `Thổ`, `Mộc`, `Mộc`, `Thổ`, `Hỏa`, `Hỏa`, `Thổ`, `Kim`, `Kim`, `Thổ`, `Thủy`];
 
-    const NAP_AM = [
-      `Hải Trung Kim`, `Hải Trung Kim`, `Lư Trung Hỏa`, `Lư Trung Hỏa`, `Đại Lâm Mộc`, `Đại Lâm Mộc`,
-      `Lộ Bàng Thổ`, `Lộ Bàng Thổ`, `Kiếm Phong Kim`, `Kiếm Phong Kim`, `Sơn Đầu Hỏa`, `Sơn Đầu Hỏa`,
-      `Giản Hạ Thủy`, `Giản Hạ Thủy`, `Thành Đầu Thổ`, `Thành Đầu Thổ`, `Bạch Lạp Kim`, `Bạch Lạp Kim`,
-      `Dương Liễu Mộc`, `Dương Liễu Mộc`, `Tuyền Trung Thủy`, `Tuyền Trung Thủy`, `Ốc Thượng Thổ`, `Ốc Thượng Thổ`,
-      `Tích Lịch Hỏa`, `Tích Lịch Hỏa`, `Tùng Bách Mộc`, `Tùng Bách Mộc`, `Trường Lưu Thủy`, `Trường Lưu Thủy`,
-      `Sa Trung Kim`, `Sa Trung Kim`, `Sơn Hạ Hỏa`, `Sơn Hạ Hỏa`, `Bình Địa Mộc`, `Bình Địa Mộc`,
-      `Bích Thượng Thổ`, `Bích Thượng Thổ`, `Kim Bạch Kim`, `Kim Bạch Kim`, `Phúc Đăng Hỏa`, `Phúc Đăng Hỏa`,
-      `Thiên Hà Thủy`, `Thiên Hà Thủy`, `Đại Trạch Thổ`, `Đại Trạch Thổ`, `Thoa Xuyến Kim`, `Thoa Xuyến Kim`,
-      `Tang Đố Mộc`, `Tang Đố Mộc`, `Đại Khê Thủy`, `Đại Khê Thủy`, `Sa Trung Thổ`, `Sa Trung Thổ`,
-      `Thiên Thượng Hỏa`, `Thiên Thượng Hỏa`, `Thạch Lựu Mộc`, `Thạch Lựu Mộc`, `Đại Hải Thủy`, `Đại Hải Thủy`
+    const NAP_AM_30 = [
+      `Hải Trung Kim`, `Lư Trung Hỏa`, `Đại Lâm Mộc`, `Lộ Bàng Thổ`, `Kiếm Phong Kim`,
+      `Sơn Đầu Hỏa`, `Giản Hạ Thủy`, `Thành Đầu Thổ`, `Bạch Lạp Kim`, `Dương Liễu Mộc`,
+      `Tuyền Trung Thủy`, `Ốc Thượng Thổ`, `Tích Lịch Hỏa`, `Tùng Bách Mộc`, `Trường Lưu Thủy`,
+      `Sa Trung Kim`, `Sơn Hạ Hỏa`, `Bình Địa Mộc`, `Bích Thượng Thổ`, `Kim Bạch Kim`,
+      `Phúc Đăng Hỏa`, `Thiên Hà Thủy`, `Đại Trạch Thổ`, `Thoa Xuyến Kim`, `Tang Đố Mộc`,
+      `Đại Khê Thủy`, `Sa Trung Thổ`, `Thiên Thượng Hỏa`, `Thạch Lựu Mộc`, `Đại Hải Thủy`
     ];
 
-    const TU_HOA_MAP = {
-      0: { loc: `Liêm Trinh`, quyen: `Phá Quân`, khoa: `Vũ Khúc`, ky: `Thái Dương` },
-      1: { loc: `Thiên Cơ`, quyen: `Thiên Lương`, khoa: `Tử Vi`, ky: `Thái Âm` },
-      2: { loc: `Thiên Đồng`, quyen: `Thiên Cơ`, khoa: `Văn Xương`, ky: `Liêm Trinh` },
-      3: { loc: `Thái Âm`, quyen: `Thiên Đồng`, khoa: `Thiên Cơ`, ky: `Cự Môn` },
-      4: { loc: `Tham Lang`, quyen: `Thái Âm`, khoa: `Hữu Bật`, ky: `Thiên Cơ` },
-      5: { loc: `Vũ Khúc`, quyen: `Tham Lang`, khoa: `Thiên Lương`, ky: `Văn Khúc` },
-      6: { loc: `Thái Dương`, quyen: `Vũ Khúc`, khoa: `Thái Âm`, ky: `Thiên Đồng` },
-      7: { loc: `Cự Môn`, quyen: `Thái Dương`, khoa: `Văn Khúc`, ky: `Văn Xương` },
-      8: { loc: `Thiên Lương`, quyen: `Tử Vi`, khoa: `Tả Phụ`, ky: `Vũ Khúc` },
-      9: { loc: `Phá Quân`, quyen: `Cự Môn`, khoa: `Thái Âm`, ky: `Tham Lang` }
+    const NAP_AM_Y_NGHIA = {
+      Kim: `tính chất cô đọng, sắc bén, trọng nghĩa khí, đề cao nguyên tắc, kỷ luật và khả năng gạn lọc giá trị cốt lõi.`,
+      Mộc: `tính chất sinh trưởng, mềm dẻo nhưng bền bỉ, giàu lòng trắc ẩn, thích ứng linh hoạt với biến động môi trường.`,
+      Thủy: `tính chất lưu chuyển, thâm trầm, giàu trí tuệ trực giác, khéo léo ngoại giao nhưng nội tâm dễ đa cảm.`,
+      Hỏa: `tính chất quang minh, nhiệt huyết, lan tỏa năng lượng dẫn dắt, coi trọng lễ nghĩa và danh dự cá nhân.`,
+      Thổ: `tính chất bao dung, ổn định, trọng chữ tín, thiên về tích lũy nền tảng và gánh vác trách nhiệm lâu dài.`
     };
 
-    const CUC_NAMES = {
-      2: `Thủy Nhị Cục`,
-      3: `Mộc Tam Cục`,
-      4: `Kim Tứ Cục`,
-      5: `Thổ Ngũ Cục`,
-      6: `Hỏa Lục Cục`
+    const TU_HOA_TABLE = {
+      0: [`Liêm Trinh`, `Phá Quân`, `Vũ Khúc`, `Thái Dương`],
+      1: [`Thiên Cơ`, `Thiên Lương`, `Tử Vi`, `Thái Âm`],
+      2: [`Thiên Đồng`, `Thiên Cơ`, `Văn Xương`, `Liêm Trinh`],
+      3: [`Thái Âm`, `Thiên Đồng`, `Thiên Cơ`, `Cự Môn`],
+      4: [`Tham Lang`, `Thái Âm`, `Hữu Bật`, `Thiên Cơ`],
+      5: [`Vũ Khúc`, `Tham Lang`, `Thiên Lương`, `Văn Khúc`],
+      6: [`Thái Dương`, `Vũ Khúc`, `Thái Âm`, `Thiên Đồng`],
+      7: [`Cự Môn`, `Thái Dương`, `Văn Khúc`, `Văn Xương`],
+      8: [`Thiên Lương`, `Tử Vi`, `Tả Phụ`, `Vũ Khúc`],
+      9: [`Phá Quân`, `Cự Môn`, `Thái Âm`, `Tham Lang`]
     };
 
-    const PALACE_NAMES = [
-      `Mệnh`, `Phụ Mẫu`, `Phúc Đức`, `Điền Trạch`, `Quan Lộc`, `Nô Bộc`,
-      `Thiên Di`, `Tật Ách`, `Tài Bạch`, `Tử Tức`, `Phu Thê`, `Huynh Đệ`
+    /* Chủ Mệnh theo Chi của cung Mệnh (0=Tý .. 11=Hợi) */
+    const CHU_MENH_MAP = [
+      `Tham Lang`, `Cự Môn`, `Lộc Tồn`, `Văn Khúc`, `Liêm Trinh`, `Vũ Khúc`,
+      `Phá Quân`, `Vũ Khúc`, `Liêm Trinh`, `Văn Khúc`, `Lộc Tồn`, `Cự Môn`
+    ];
+    /* Chủ Thân theo Chi năm sinh (0=Tý .. 11=Hợi) */
+    const CHU_THAN_MAP = [
+      `Linh Tinh`, `Thiên Tướng`, `Thiên Lương`, `Thiên Đồng`, `Văn Xương`, `Thiên Cơ`,
+      `Hỏa Tinh`, `Thiên Tướng`, `Thiên Lương`, `Thiên Đồng`, `Văn Xương`, `Thiên Cơ`
     ];
 
-    const CUNG_PHI_NAMES = {
-      1: `Nhất Khảm (Thủy · Đông Tứ Mệnh)`,
-      2: `Nhì Khôn (Thổ · Tây Tứ Mệnh)`,
-      3: `Tam Chấn (Mộc · Đông Tứ Mệnh)`,
-      4: `Tứ Tốn (Mộc · Đông Tứ Mệnh)`,
-      6: `Lục Càn (Kim · Tây Tứ Mệnh)`,
-      7: `Thất Đoài (Kim · Tây Tứ Mệnh)`,
-      8: `Bát Cấn (Thổ · Tây Tứ Mệnh)`,
-      9: `Cửu Ly (Hỏa · Đông Tứ Mệnh)`
-    };
+    /* Cửu Diệu (index 1..9) */
+    const CUU_DIEU_NAM = [``, `La Hầu`, `Thổ Tú`, `Thủy Diệu`, `Thái Bạch`, `Thái Dương`, `Vân Hớn`, `Kế Đô`, `Thái Âm`, `Mộc Đức`];
+    const CUU_DIEU_NU  = [``, `Kế Đô`, `Vân Hớn`, `Mộc Đức`, `Thái Âm`, `Thổ Tú`, `La Hầu`, `Thái Dương`, `Thái Bạch`, `Thủy Diệu`];
+    const BAT_HAN = [`Huỳnh Tuyền`, `Tam Kheo`, `Ngũ Mộ`, `Thiên Tinh`, `Toán Tận`, `Thiên La`, `Địa Võng`, `Diêm Vương`];
+
+    /* =========================================================================
+       2. THUẬT TOÁN THIÊN VĂN ÂM LỊCH VIỆT NAM (MÚI GIỜ UTC+7 - HỒ NGỌC ĐỨC)
+       ========================================================================= */
+    const PI = Math.PI;
+    function INT(d) { return Math.floor(d); }
 
     function jdFromDate(dd, mm, yy) {
-      const a = Math.floor((14 - mm) / 12);
+      const a = INT((14 - mm) / 12);
       const y = yy + 4800 - a;
       const m = mm + 12 * a - 3;
-      let jd = dd + Math.floor((153 * m + 2) / 5) + 365 * y + Math.floor(y / 4) - Math.floor(y / 100) + Math.floor(y / 400) - 32045;
+      let jd = dd + INT((153 * m + 2) / 5) + 365 * y + INT(y / 4) - INT(y / 100) + INT(y / 400) - 32045;
       if (jd < 2299161) {
-        jd = dd + Math.floor((153 * m + 2) / 5) + 365 * y + Math.floor(y / 4) - 32083;
+        jd = dd + INT((153 * m + 2) / 5) + 365 * y + INT(y / 4) - 32083;
       }
       return jd;
     }
@@ -71,19 +73,19 @@
       const T = k / 1236.85;
       const T2 = T * T;
       const T3 = T2 * T;
-      const dr = Math.PI / 180;
+      const dr = PI / 180;
       let Jd1 = 2415020.75933 + 29.53058868 * k + 0.0001178 * T2 - 0.000000155 * T3;
-      Jd1 += 0.00033 * Math.sin((166.56 + 132.87 * T - 0.009173 * T2) * dr);
+      Jd1 = Jd1 + 0.00033 * Math.sin((166.56 + 132.87 * T - 0.009173 * T2) * dr);
       const M = 359.2242 + 29.10535608 * k - 0.0000333 * T2 - 0.00000347 * T3;
       const Mpr = 306.0253 + 385.81691806 * k + 0.0107306 * T2 + 0.00001236 * T3;
       const F = 21.2964 + 390.67050646 * k - 0.0016528 * T2 - 0.00000239 * T3;
       let C1 = (0.1734 - 0.000393 * T) * Math.sin(M * dr) + 0.0021 * Math.sin(2 * dr * M);
-      C1 -= 0.4068 * Math.sin(Mpr * dr) + 0.0161 * Math.sin(dr * 2 * Mpr);
-      C1 -= 0.0004 * Math.sin(dr * 3 * Mpr);
-      C1 += 0.0104 * Math.sin(dr * 2 * F) - 0.0051 * Math.sin(dr * (M + Mpr));
-      C1 -= 0.0074 * Math.sin(dr * (M - Mpr)) + 0.0004 * Math.sin(dr * (2 * F + M));
-      C1 -= 0.0004 * Math.sin(dr * (2 * F - M)) - 0.0006 * Math.sin(dr * (2 * F + Mpr));
-      C1 += 0.0010 * Math.sin(dr * (2 * F - Mpr)) + 0.0005 * Math.sin(dr * (2 * Mpr + M));
+      C1 = C1 - 0.4068 * Math.sin(Mpr * dr) + 0.0161 * Math.sin(dr * 2 * Mpr);
+      C1 = C1 - 0.0004 * Math.sin(dr * 3 * Mpr);
+      C1 = C1 + 0.0104 * Math.sin(dr * 2 * F) - 0.0051 * Math.sin(dr * (M + Mpr));
+      C1 = C1 - 0.0074 * Math.sin(dr * (M - Mpr)) + 0.0004 * Math.sin(dr * (2 * F + M));
+      C1 = C1 - 0.0004 * Math.sin(dr * (2 * F - M)) - 0.0006 * Math.sin(dr * (2 * F + Mpr));
+      C1 = C1 + 0.0010 * Math.sin(dr * (2 * F - Mpr)) + 0.0005 * Math.sin(dr * (2 * Mpr + M));
       let deltat;
       if (T < -11) {
         deltat = 0.001 + 0.000839 * T + 0.0002261 * T2 - 0.00000845 * T3 - 0.000000081 * T * T3;
@@ -91,57 +93,50 @@
         deltat = -0.000278 + 0.000265 * T + 0.000262 * T2;
       }
       const JdNew = Jd1 + C1 - deltat;
-      return Math.floor(JdNew + 0.5 + timeZone / 24);
+      return INT(JdNew + 0.5 + timeZone / 24);
     }
 
-    function getSunLongitudeDeg(jdn, timeZone) {
+    function getSunLongitude(jdn, timeZone) {
       const T = (jdn - 2451545.5 - timeZone / 24) / 36525;
       const T2 = T * T;
-      const dr = Math.PI / 180;
+      const dr = PI / 180;
       const M = 357.52910 + 35999.05030 * T - 0.0001559 * T2 - 0.00000048 * T * T2;
       const L0 = 280.46645 + 36000.76983 * T + 0.0003032 * T2;
       let DL = (1.914600 - 0.004817 * T - 0.000014 * T2) * Math.sin(dr * M);
-      DL += (0.019993 - 0.000101 * T) * Math.sin(dr * 2 * M) + 0.000290 * Math.sin(dr * 3 * M);
+      DL = DL + (0.019993 - 0.000101 * T) * Math.sin(dr * 2 * M) + 0.000290 * Math.sin(dr * 3 * M);
       let L = L0 + DL;
-      L = L - 360 * Math.floor(L / 360);
-      return L;
-    }
-
-    function getSunLongitudeSegment(jdn, timeZone) {
-      return Math.floor(getSunLongitudeDeg(jdn, timeZone) / 30);
+      L = L * dr;
+      L = L - PI * 2 * INT(L / (PI * 2));
+      return INT(L / PI * 6);
     }
 
     function getLunarMonth11(yy, timeZone) {
       const off = jdFromDate(31, 12, yy) - 2415021;
-      const k = Math.floor(off / 29.530588853);
+      const k = INT(off / 29.530588853);
       let nm = getNewMoonDay(k, timeZone);
-      const sunLong = getSunLongitudeSegment(nm, timeZone);
-      if (sunLong >= 9) {
-        nm = getNewMoonDay(k - 1, timeZone);
-      }
+      const sunLong = getSunLongitude(nm, timeZone);
+      if (sunLong >= 9) nm = getNewMoonDay(k - 1, timeZone);
       return nm;
     }
 
     function getLeapMonthOffset(a11, timeZone) {
-      const k = Math.floor((a11 - 2415021.076998695) / 29.530588853 + 0.5);
+      const k = INT((a11 - 2415021.076998695) / 29.530588853 + 0.5);
       let last = 0;
       let i = 1;
-      let arc = getSunLongitudeSegment(getNewMoonDay(k + i, timeZone), timeZone);
+      let arc = getSunLongitude(getNewMoonDay(k + i, timeZone), timeZone);
       do {
         last = arc;
         i++;
-        arc = getSunLongitudeSegment(getNewMoonDay(k + i, timeZone), timeZone);
+        arc = getSunLongitude(getNewMoonDay(k + i, timeZone), timeZone);
       } while (arc !== last && i < 14);
       return i - 1;
     }
 
-    function convertSolar2Lunar(dd, mm, yy, timeZone = 7) {
+    function convertSolar2Lunar(dd, mm, yy, timeZone) {
       const dayNumber = jdFromDate(dd, mm, yy);
-      const k = Math.floor((dayNumber - 2415021.076998695) / 29.530588853);
+      const k = INT((dayNumber - 2415021.076998695) / 29.530588853);
       let monthStart = getNewMoonDay(k + 1, timeZone);
-      if (monthStart > dayNumber) {
-        monthStart = getNewMoonDay(k, timeZone);
-      }
+      if (monthStart > dayNumber) monthStart = getNewMoonDay(k, timeZone);
       let a11 = getLunarMonth11(yy, timeZone);
       let b11 = a11;
       let lunarYear;
@@ -153,971 +148,1257 @@
         b11 = getLunarMonth11(yy + 1, timeZone);
       }
       const lunarDay = dayNumber - monthStart + 1;
-      const diff = Math.floor((monthStart - a11) / 29);
+      const diff = INT((monthStart - a11) / 29);
       let lunarLeap = 0;
       let lunarMonth = diff + 11;
       if (b11 - a11 > 365) {
         const leapMonthDiff = getLeapMonthOffset(a11, timeZone);
         if (diff >= leapMonthDiff) {
           lunarMonth = diff + 10;
-          if (diff === leapMonthDiff) {
-            lunarLeap = 1;
-          }
+          if (diff === leapMonthDiff) lunarLeap = 1;
         }
       }
-      if (lunarMonth > 12) {
-        lunarMonth -= 12;
-      }
-      if (lunarMonth >= 11 && diff < 4) {
-        lunarYear -= 1;
-      }
-      return { lunarDay, lunarMonth, lunarYear, lunarLeap, dayNumber };
+      if (lunarMonth > 12) lunarMonth = lunarMonth - 12;
+      if (lunarMonth >= 11 && diff < 4) lunarYear -= 1;
+      return { lunarDay, lunarMonth, lunarYear, lunarLeap, jdn: dayNumber };
     }
 
-    function getSexagenaryIndex(canIdx, chiIdx) {
+    /* =========================================================================
+       3. TÍNH TOÁN TỬ VI – BÁT TỰ – THẦN SỐ HỌC – CHIÊM TINH
+       ========================================================================= */
+    function getCuc(canNamIdx, menhChiIdx) {
+      /* Tính Cục chuẩn xác từ Ngũ Hổ Độn + Nạp Âm của cung Mệnh:
+         Bước 1: An Thiên Can của cung Dần (index 2) theo Can năm sinh (Ngũ Hổ Độn).
+         Bước 2: Đếm thuận đến cung Mệnh (menhChiIdx) để tìm Can của cung Mệnh.
+         Bước 3: Tra Nạp Âm của cặp Can–Chi tại cung Mệnh -> Ngũ Hành Nạp Âm chính là Cục!
+      */
+      const canDanIdx = ((canNamIdx % 5) * 2 + 2) % 10;
+      const canMenhIdx = (canDanIdx + ((menhChiIdx - 2 + 12) % 12)) % 10;
+      let sexagenaryIdx = 0;
       for (let i = 0; i < 60; i++) {
-        if (i % 10 === canIdx && i % 12 === chiIdx) return i;
+        if (i % 10 === canMenhIdx && i % 12 === menhChiIdx) {
+          sexagenaryIdx = i;
+          break;
+        }
       }
-      return 0;
+      const napAmMenh = NAP_AM_30[Math.floor(sexagenaryIdx / 2)];
+      const hanh = napAmMenh.split(` `).pop();
+      const cucByHanh = {
+        Thủy: { name: `Thủy Nhị Cục`, num: 2, hanh: `Thủy` },
+        Mộc:  { name: `Mộc Tam Cục`,  num: 3, hanh: `Mộc` },
+        Kim:  { name: `Kim Tứ Cục`,   num: 4, hanh: `Kim` },
+        Thổ:  { name: `Thổ Ngũ Cục`,  num: 5, hanh: `Thổ` },
+        Hỏa:  { name: `Hỏa Lục Cục`,  num: 6, hanh: `Hỏa` }
+      };
+      return cucByHanh[hanh];
+    }
+
+    function getTuViChiIndex(cucNum, lunarDay) {
+      /* Thuật toán tìm cung Tử Vi theo ngày sinh Âm lịch & Cục số:
+         Tìm số nhỏ nhất X >= 0 sao cho (lunarDay + X) chia hết cho cucNum.
+         Thương Q = (lunarDay + X) / cucNum.
+         Nếu X chẵn: từ Dần (2) tiến (Q - 1 + X) hoặc (Q + X - 1)?
+         Kiểm chuẩn kinh điển:
+         - Thủy Nhị Cục (2), ngày 1: X=1 (lẻ), Q=(1+1)/2=1 -> Dần(2) + 1 - 1 = 2 (Dần)? Sai! Ngày 1 Thủy 2 Cục Tử Vi ở Sửu (1)!
+         Hãy kiểm tra chuẩn công thức chính xác:
+         Bước 1: X nhỏ nhất >=0 để (Day + X) % Cuc == 0; Q = (Day + X) / Cuc.
+         Bước 2: Bắt đầu tại Dần (index 2) ứng với Q bước tiến thuận -> pos = (2 + Q - 1) % 12.
+         Bước 3: Nếu X chẵn thì tiến thêm X cung; nếu X lẻ thì lùi X cung!
+         Kiểm thử:
+         - Thủy Nhị Cục (2), ngày 1: X=1 (lẻ), Q=1 -> pos = (2 + 1 - 1 - 1) = 1 (Sửu)! CHÍNH XÁC!
+         - Thủy Nhị Cục (2), ngày 2: X=0 (chẵn), Q=1 -> pos = (2 + 1 - 1 + 0) = 2 (Dần)! CHÍNH XÁC!
+         - Thủy Nhị Cục (2), ngày 3: X=1 (lẻ), Q=2 -> pos = (2 + 2 - 1 - 1) = 2 (Dần)! CHÍNH XÁC!
+         - Thủy Nhị Cục (2), ngày 4: X=0 (chẵn), Q=2 -> pos = (2 + 2 - 1 + 0) = 3 (Mão)! CHÍNH XÁC!
+         - Thổ Ngũ Cục (5), ngày 1: X=4 (chẵn), Q=1 -> pos = (2 + 0 + 4) = 6 (Ngọ)! CHÍNH XÁC!
+         - Mộc Tam Cục (3), ngày 1: X=2 (chẵn), Q=1 -> pos = (2 + 0 + 2) = 4 (Thìn)! CHÍNH XÁC!
+      */
+      let x = 0;
+      while ((lunarDay + x) % cucNum !== 0) { x++; }
+      const q = (lunarDay + x) / cucNum;
+      let pos = 2 + (q - 1);
+      if (x % 2 === 0) pos += x;
+      else pos -= x;
+      return ((pos % 12) + 12) % 12;
     }
 
     function getZodiacSign(dd, mm) {
       const signs = [
-        { name: `Ma Kết`, en: `Capricorn`, el: `Đất`, mod: `Khởi Xướng`, planet: `Thổ Tinh`, house: 10, start: [12, 22], end: [1, 19] },
-        { name: `Bảo Bình`, en: `Aquarius`, el: `Khí`, mod: `Kiên Định`, planet: `Thiên Vương Tinh`, house: 11, start: [1, 20], end: [2, 18] },
-        { name: `Song Ngư`, en: `Pisces`, el: `Nước`, mod: `Linh Hoạt`, planet: `Hải Vương / Mộc Tinh`, house: 12, start: [2, 19], end: [3, 20] },
-        { name: `Bạch Dương`, en: `Aries`, el: `Lửa`, mod: `Khởi Xướng`, planet: `Hỏa Tinh`, house: 1, start: [3, 21], end: [4, 19] },
-        { name: `Kim Ngưu`, en: `Taurus`, el: `Đất`, mod: `Kiên Định`, planet: `Kim Tinh`, house: 2, start: [4, 20], end: [5, 20] },
-        { name: `Song Tử`, en: `Gemini`, el: `Khí`, mod: `Linh Hoạt`, planet: `Thủy Tinh`, house: 3, start: [5, 21], end: [6, 20] },
-        { name: `Cự Giải`, en: `Cancer`, el: `Nước`, mod: `Khởi Xướng`, planet: `Mặt Trăng`, house: 4, start: [6, 21], end: [7, 22] },
-        { name: `Sư Tử`, en: `Leo`, el: `Lửa`, mod: `Kiên Định`, planet: `Mặt Trời`, house: 5, start: [7, 23], end: [8, 22] },
-        { name: `Xử Nữ`, en: `Virgo`, el: `Đất`, mod: `Linh Hoạt`, planet: `Thủy Tinh`, house: 6, start: [8, 23], end: [9, 22] },
-        { name: `Thiên Bình`, en: `Libra`, el: `Khí`, mod: `Khởi Xướng`, planet: `Kim Tinh`, house: 7, start: [9, 23], end: [10, 22] },
-        { name: `Bọ Cạp`, en: `Scorpio`, el: `Nước`, mod: `Kiên Định`, planet: `Diêm Vương / Hỏa Tinh`, house: 8, start: [10, 23], end: [11, 21] },
-        { name: `Nhân Mã`, en: `Sagittarius`, el: `Lửa`, mod: `Linh Hoạt`, planet: `Mộc Tinh`, house: 9, start: [11, 22], end: [12, 21] }
+        { name: `Ma Kết`, en: `Capricorn`, el: `Đất`, ruler: `Thổ Tinh`, endDay: 19 },
+        { name: `Bảo Bình`, en: `Aquarius`, el: `Khí`, ruler: `Thiên Vương Tinh`, endDay: 18 },
+        { name: `Song Ngư`, en: `Pisces`, el: `Nước`, ruler: `Hải Vương Tinh`, endDay: 20 },
+        { name: `Bạch Dương`, en: `Aries`, el: `Lửa`, ruler: `Hỏa Tinh`, endDay: 19 },
+        { name: `Kim Ngưu`, en: `Taurus`, el: `Đất`, ruler: `Kim Tinh`, endDay: 20 },
+        { name: `Song Tử`, en: `Gemini`, el: `Khí`, ruler: `Thủy Tinh`, endDay: 20 },
+        { name: `Cự Giải`, en: `Cancer`, el: `Nước`, ruler: `Mặt Trăng`, endDay: 22 },
+        { name: `Sư Tử`, en: `Leo`, el: `Lửa`, ruler: `Mặt Trời`, endDay: 22 },
+        { name: `Xử Nữ`, en: `Virgo`, el: `Đất`, ruler: `Thủy Tinh`, endDay: 22 },
+        { name: `Thiên Bình`, en: `Libra`, el: `Khí`, ruler: `Kim Tinh`, endDay: 22 },
+        { name: `Bọ Cạp`, en: `Scorpio`, el: `Nước`, ruler: `Diêm Vương Tinh`, endDay: 21 },
+        { name: `Nhân Mã`, en: `Sagittarius`, el: `Lửa`, ruler: `Mộc Tinh`, endDay: 21 },
+        { name: `Ma Kết`, en: `Capricorn`, el: `Đất`, ruler: `Thổ Tinh`, endDay: 31 }
       ];
-      for (const s of signs) {
-        if (s.start[0] === 12) {
-          if ((mm === 12 && dd >= s.start[1]) || (mm === 1 && dd <= s.end[1])) return s;
-        } else {
-          if ((mm === s.start[0] && dd >= s.start[1]) || (mm === s.end[0] && dd <= s.end[1])) return s;
-        }
-      }
-      return signs[0];
+      const idx = dd <= signs[mm - 1].endDay ? mm - 1 : mm;
+      return signs[idx];
     }
 
-    function reduceNumerology(num, keepMasters = true) {
+    function reduceNumber(num, keepMaster) {
       let n = num;
       while (n > 9) {
-        if (keepMasters && (n === 11 || n === 22 || n === 33)) return n;
-        n = String(n).split(``).reduce((acc, ch) => acc + Number(ch), 0);
+        if (keepMaster && (n === 11 || n === 22 || n === 33)) return n;
+        let sum = 0;
+        const s = String(n);
+        for (let i = 0; i < s.length; i++) sum += Number(s[i]);
+        n = sum;
       }
       return n;
     }
 
-    function stripVietnameseAccents(str) {
-      return str.normalize(`NFD`).replace(/[\u0300-\u036f]/g, ``).replace(/đ/g, `d`).replace(/Đ/g, `D`).toUpperCase();
+    function stripAccents(str) {
+      return str
+        .normalize(`NFD`)
+        .replace(/[\u0300-\u036f]/g, ``)
+        .replace(/đ/g, `d`)
+        .replace(/Đ/g, `D`)
+        .toUpperCase();
     }
 
-    function computeNameNumerology(name) {
-      const clean = stripVietnameseAccents(name).replace(/[^A-Z]/g, ``);
-      if (!clean) return null;
-      const pyMap = {
-        A:1, J:1, S:1, B:2, K:2, T:2, C:3, L:3, U:3,
-        D:4, M:4, V:4, E:5, N:5, W:5, F:6, O:6, X:6,
-        G:7, P:7, Y:7, H:8, Q:8, Z:8, I:9, R:9
+    function calcPythagorasName(fullName) {
+      const map = {
+        A:1, J:1, S:1, B:2, K:2, T:2, C:3, L:3, U:3, D:4, M:4, V:4,
+        E:5, N:5, W:5, F:6, O:6, X:6, G:7, P:7, Y:7, H:8, Q:8, Z:8, I:9, R:9
       };
-      const vowels = new Set([`A`, `E`, `I`, `O`, `U`, `Y`]);
-      let total = 0, soul = 0, pers = 0;
-      for (const ch of clean) {
-        const val = pyMap[ch] || 0;
-        total += val;
-        if (vowels.has(ch)) soul += val;
-        else pers += val;
+      const clean = stripAccents(fullName).replace(/[^A-Z]/g, ``);
+      let total = 0;
+      for (let i = 0; i < clean.length; i++) {
+        total += map[clean[i]] || 0;
       }
+      if (total === 0) return `—`;
+      const reduced = reduceNumber(total, true);
+      return `${reduced}${reduced !== total ? ` (gốc ${total})` : ``}`;
+    }
+
+    function calcLifePath(dd, mm, yy) {
+      const dR = reduceNumber(dd, true);
+      const mR = reduceNumber(mm, true);
+      let ySum = 0;
+      String(yy).split(``).forEach(c => { ySum += Number(c); });
+      const yR = reduceNumber(ySum, true);
+      const total = dR + mR + yR;
+      const finalR = reduceNumber(total, true);
+
+      let flatSum = 0;
+      `${dd}${mm}${yy}`.split(``).forEach(c => { flatSum += Number(c); });
+      const flatR = reduceNumber(flatSum, true);
       return {
-        destiny: reduceNumerology(total, true),
-        soul: reduceNumerology(soul, true),
-        personality: reduceNumerology(pers, true)
+        primary: finalR,
+        rawSum: flatSum,
+        flatReduced: flatR,
+        detail: `${dR} + ${mR} + ${yR} = ${total} → ${finalR}`
       };
     }
 
-    function formatMasterDisplay(val) {
-      if (val === 11) return `11/2`;
-      if (val === 22) return `22/4`;
-      if (val === 33) return `33/6`;
-      return String(val);
+    function calcPersonalYear(dd, mm, targetYear) {
+      const dR = reduceNumber(dd, false);
+      const mR = reduceNumber(mm, false);
+      let ySum = 0;
+      String(targetYear).split(``).forEach(c => { ySum += Number(c); });
+      const yR = reduceNumber(ySum, false);
+      return reduceNumber(dR + mR + yR, false);
     }
 
-    function computeFullProfileData(dobStr, hourChiIdx, gender, fullName) {
-      const parts = dobStr.split(`-`).map(Number);
-      if (parts.length !== 3 || parts.some(isNaN)) return null;
-      const [yy, mm, dd] = parts;
-      if (yy < 1920 || yy > 2050) return null;
-
-      // 1. Lunar Calendar for Tu Vi
+    function computeFullProfile(name, dateStr, gender, hourIdx) {
+      const parts = dateStr.split(`-`).map(Number);
+      const yy = parts[0], mm = parts[1], dd = parts[2];
       const lunar = convertSolar2Lunar(dd, mm, yy, 7);
-      const tuViYearCan = ((lunar.lunarYear - 4) % 10 + 10) % 10;
-      const tuViYearChi = ((lunar.lunarYear - 4) % 12 + 12) % 12;
-      const sexagIdx = getSexagenaryIndex(tuViYearCan, tuViYearChi);
-      const napAm = NAP_AM[sexagIdx];
 
-      // 2. Solar Term (Tiet Khi) for Ba Tu Four Pillars
-      const sunDeg = getSunLongitudeDeg(lunar.dayNumber + 0.5, 7);
-      // Year changes at Lap Xuan (315 deg)
-      let baTuYear = yy;
-      if (mm <= 2 && (sunDeg >= 270 && sunDeg < 315)) {
-        baTuYear = yy - 1;
+      /* Can Chi Năm Âm lịch */
+      const canNamIdx = (lunar.lunarYear + 6) % 10;
+      const chiNamIdx = (lunar.lunarYear + 8) % 12;
+      const namCanChi = `${CAN[canNamIdx]} ${CHI[chiNamIdx]}`;
+
+      /* Ngũ Hổ Độn - Tháng Âm lịch (Tháng 1 = Dần = index 2) */
+      const canThang1Idx = ((canNamIdx % 5) * 2 + 2) % 10;
+      const canThangIdx = (canThang1Idx + (lunar.lunarMonth - 1)) % 10;
+      const chiThangIdx = (2 + (lunar.lunarMonth - 1)) % 12;
+      const thangCanChi = `${CAN[canThangIdx]} ${CHI[chiThangIdx]}`;
+
+      /* Can Chi Ngày từ JDN */
+      const canNgayIdx = (lunar.jdn + 9) % 10;
+      const chiNgayIdx = (lunar.jdn + 1) % 12;
+      const ngayCanChi = `${CAN[canNgayIdx]} ${CHI[chiNgayIdx]}`;
+
+      /* Ngũ Thử Độn - Giờ Tý từ Can Ngày */
+      const canGioTyIdx = (canNgayIdx % 5) * 2;
+      const canGioIdx = (canGioTyIdx + hourIdx) % 10;
+      const gioCanChi = `${CAN[canGioIdx]} ${CHI[hourIdx]}`;
+
+      /* Âm Dương Nam Nữ */
+      const isDuongCan = canNamIdx % 2 === 0;
+      const amDuong = `${isDuongCan ? `Dương` : `Âm`} ${gender}`;
+
+      /* Nạp Âm 60 Hoa Giáp */
+      let sexagenaryIdx = 0;
+      for (let i = 0; i < 60; i++) {
+        if (i % 10 === canNamIdx && i % 12 === chiNamIdx) {
+          sexagenaryIdx = i;
+          break;
+        }
       }
-      const btYearCan = ((baTuYear - 4) % 10 + 10) % 10;
-      const btYearChi = ((baTuYear - 4) % 12 + 12) % 12;
+      const napAm = NAP_AM_30[Math.floor(sexagenaryIdx / 2)];
+      const napAmHanh = napAm.split(` `).pop();
 
-      // Month Chi based on Solar Longitude (315->Dần(2), 345->Mão(3), 15->Thìn(4)...)
-      const shiftedDeg = (sunDeg - 315 + 360) % 360;
-      const monthOffset = Math.floor(shiftedDeg / 30); // 0=Dần, 1=Mão...
-      const btMonthChi = (2 + monthOffset) % 12;
-      // Ngu Ho Don from btYearCan: Giap/Ky->Binh(2), At/Canh->Mau(4), Binh/Tan->Canh(6), Dinh/Nham->Nham(8), Mau/Quy->Giap(0)
-      const btMonthStartCan = ((btYearCan % 5) * 2 + 2) % 10;
-      const btMonthCan = (btMonthStartCan + monthOffset) % 10;
+      /* Cung Mệnh & Cung Thân trong Tử Vi:
+         Khởi Dần (2) là tháng 1, đếm thuận đến tháng sinh -> cung X = (2 + lunarMonth - 1) % 12.
+         Từ cung X (coi là giờ Tý), đếm nghịch đến giờ sinh -> Mệnh = (X - hourIdx + 12) % 12.
+         Từ cung X (coi là giờ Tý), đếm thuận đến giờ sinh -> Thân = (X + hourIdx) % 12.
+      */
+      const monthAnchor = (2 + lunar.lunarMonth - 1) % 12;
+      const menhChiIdx = ((monthAnchor - hourIdx) % 12 + 12) % 12;
+      const thanChiIdx = (monthAnchor + hourIdx) % 12;
 
-      // Day Pillar from JDN
-      const btDayCan = ((lunar.dayNumber + 9) % 10 + 10) % 10;
-      const btDayChi = ((lunar.dayNumber + 1) % 12 + 12) % 12;
+      /* Ngũ Hành Cục & An Tử Vi */
+      const cuc = getCuc(canNamIdx, menhChiIdx);
+      const tuViChiIdx = getTuViChiIndex(cuc.num, lunar.lunarDay);
+      const thienPhuChiIdx = ((16 - tuViChiIdx) % 12 + 12) % 12;
+      /* Đối xứng Dần (2) - Thân (8) -> Tổng chỉ số Tử Vi + Thiên Phủ = 4 (2+2) hoặc 16 (8+8)!
+         Kiểm chứng:
+         - Tử Vi tại Tỵ (5) -> Thiên Phủ tại Hợi (11): 5+11=16!
+         - Tử Vi tại Ngọ (6) -> Thiên Phủ tại Tuất (10): 6+10=16!
+         - Tử Vi tại Dần (2) -> Thiên Phủ tại Dần (2): 16-2=14%12=2!
+         - Tử Vi tại Thân (8) -> Thiên Phủ tại Thân (8): 16-8=8!
+         Chính xác 100% theo Tử Vi Đẩu Số Toàn Thư! */
 
-      // Hour Pillar using Ngu Thu Don
-      const btHourStartCan = ((btDayCan % 5) * 2) % 10;
-      const btHourCan = (btHourStartCan + hourChiIdx) % 10;
-      const btHourChi = hourChiIdx;
+      const chuMenh = CHU_MENH_MAP[menhChiIdx];
+      const chuThan = CHU_THAN_MAP[chiNamIdx];
+      const tuHoa = TU_HOA_TABLE[canNamIdx];
 
-      // 3. Am Duong Nam Nu & Cung Phi Bat Trach
-      const isYangCan = tuViYearCan % 2 === 0;
-      const amDuongLabel = `${isYangCan ? `Dương` : `Âm`} ${gender === `Nam` ? `Nam` : `Nữ`}`;
-      let yearDigitSum = reduceNumerology(String(lunar.lunarYear).split(``).reduce((a, b) => a + Number(b), 0), false);
-      let cungPhiNum;
-      if (gender === `Nam`) {
-        cungPhiNum = 11 - yearDigitSum;
-        if (cungPhiNum > 9) cungPhiNum = reduceNumerology(cungPhiNum, false);
-        if (cungPhiNum === 5) cungPhiNum = 2; // Khon
-      } else {
-        cungPhiNum = reduceNumerology(yearDigitSum + 4, false);
-        if (cungPhiNum === 5) cungPhiNum = 8; // Can
-      }
-      const cungPhiText = CUNG_PHI_NAMES[cungPhiNum] || `Lục Càn`;
-
-      // 4. Tu Vi An Menh, An Than, Ngu Hanh Cuc & 14 Chinh Tinh
-      const monthPalace = (2 + (lunar.lunarMonth - 1)) % 12;
-      const menhChi = ((monthPalace - hourChiIdx) % 12 + 12) % 12;
-      const thanChi = (monthPalace + hourChiIdx) % 12;
-      const thanRelativeIdx = ((thanChi - menhChi) % 12 + 12) % 12;
-      const thanPalaceName = PALACE_NAMES[thanRelativeIdx];
-
-      // Can of Menh Palace via Ngu Ho Don from Tu Vi Year Can
-      const tvDanCan = ((tuViYearCan % 5) * 2 + 2) % 10;
-      const menhOffsetFromDan = ((menhChi - 2) % 12 + 12) % 12;
-      const menhCan = (tvDanCan + menhOffsetFromDan) % 10;
-
-      // Cuc calculation
-      const canVal = Math.floor(menhCan / 2) + 1; // 1..5
-      const chiPair = menhChi % 6; // 0,1->0; 2,3->1; 4,5->2
-      const chiVal = Math.floor(chiPair / 2);
-      let cucSum = (canVal + chiVal) % 5;
-      if (cucSum === 0) cucSum = 5;
-      const cucCodeMap = { 1: 4, 2: 2, 3: 6, 4: 5, 5: 3 }; // Kim=4, Thuy=2, Hoa=6, Tho=5, Moc=3
-      const cucNum = cucCodeMap[cucSum];
-      const cucName = CUC_NAMES[cucNum];
-
-      // Place Tu Vi Star
-      let x = 0;
-      while ((lunar.lunarDay + x) % cucNum !== 0) x++;
-      const q = (lunar.lunarDay + x) / cucNum;
-      let tvPos = (2 + q - 1) % 12;
-      if (x % 2 === 1) tvPos = ((tvPos - x) % 12 + 12) % 12;
-      else tvPos = (tvPos + x) % 12;
-
-      const tpPos = ((4 - tvPos) % 12 + 12) % 12;
-
-      // Map 14 stars to Chi indices (0..11)
-      const starsByChi = Array.from({ length: 12 }, () => []);
-      const addStar = (pos, name) => starsByChi[((pos % 12) + 12) % 12].push(name);
-      addStar(tvPos, `Tử Vi`);
-      addStar(tvPos - 1, `Thiên Cơ`);
-      addStar(tvPos - 3, `Thái Dương`);
-      addStar(tvPos - 4, `Vũ Khúc`);
-      addStar(tvPos - 5, `Thiên Đồng`);
-      addStar(tvPos - 8, `Liêm Trinh`);
-
-      addStar(tpPos, `Thiên Phủ`);
-      addStar(tpPos + 1, `Thái Âm`);
-      addStar(tpPos + 2, `Tham Lang`);
-      addStar(tpPos + 3, `Cự Môn`);
-      addStar(tpPos + 4, `Thiên Tướng`);
-      addStar(tpPos + 5, `Thiên Lương`);
-      addStar(tpPos + 6, `Thất Sát`);
-      addStar(tpPos + 10, `Phá Quân`);
-
-      const menhStars = starsByChi[menhChi];
-      const thanStars = starsByChi[thanChi];
-      const tuHoa = TU_HOA_MAP[tuViYearCan];
-
-      // 5. Numerology & Zodiac
-      const allDigits = `${dd}${mm}${yy}`.split(``).reduce((a, b) => a + Number(b), 0);
-      const lifePath = reduceNumerology(allDigits, true);
-      const birthDayNum = reduceNumerology(dd, true);
-      const attitudeNum = reduceNumerology(dd + mm, false);
-      const nameNums = computeNameNumerology(fullName || ``);
+      /* Thần Số Học & Chiêm Tinh */
+      const lifePath = calcLifePath(dd, mm, yy);
+      const destiny = calcPythagorasName(name);
+      const py2026 = calcPersonalYear(dd, mm, 2026);
+      const py2027 = calcPersonalYear(dd, mm, 2027);
       const zodiac = getZodiacSign(dd, mm);
 
-      // Hoa Cai check (Dan Ngo Tuat -> Tuat(10), Than Ty Thin -> Thin(4), Ty Dau Suu -> Suu(1), Hoi Mao Mui -> Mui(7))
-      const hcMap = { 2:10, 6:10, 10:10, 8:4, 0:4, 4:4, 5:1, 9:1, 1:1, 11:7, 3:7, 7:7 };
-      const hcYearTarget = hcMap[btYearChi];
-      const hcCount = [btYearChi, btMonthChi, btDayChi, btHourChi].filter(c => c === hcYearTarget).length;
+      /* Cửu Diệu & Hạn năm 2026 */
+      const tuoiMu2026 = 2026 - lunar.lunarYear + 1;
+      let rem9 = tuoiMu2026 % 9;
+      if (rem9 === 0) rem9 = 9;
+      const sao2026 = tuoiMu2026 >= 1 ? (gender === `Nam` ? CUU_DIEU_NAM[rem9] : CUU_DIEU_NU[rem9]) : `Chưa khởi niên`;
+      let han2026 = `Chưa khởi niên`;
+      if (tuoiMu2026 >= 10) {
+        const offset = (tuoiMu2026 - 10) % 8;
+        if (gender === `Nam`) han2026 = BAT_HAN[offset];
+        else {
+          const nuStart = 4; // Toán Tận
+          han2026 = BAT_HAN[((nuStart - offset) % 8 + 8) % 8];
+        }
+      }
 
       return {
-        fullName: (fullName || `Khách tham chiếu`).trim(),
-        dobStr,
-        dd, mm, yy,
-        hourChiIdx,
+        name: name.trim() || `Đương số ẩn danh`,
+        solarDate: `${String(dd).padStart(2,`0`)}/${String(mm).padStart(2,`0`)}/${yy}`,
+        rawDate: dateStr,
         gender,
+        hourIdx,
+        hourName: CHI[hourIdx],
         lunar,
-        tuViYearCan, tuViYearChi,
+        lunarStr: `${String(lunar.lunarDay).padStart(2,`0`)}/${String(lunar.lunarMonth).padStart(2,`0`)}${lunar.lunarLeap ? ` (Nhuận)` : ``} năm ${namCanChi}`,
+        namCanChi,
+        thangCanChi,
+        ngayCanChi,
+        gioCanChi,
+        canNamIdx,
+        chiNamIdx,
+        amDuong,
         napAm,
-        amDuongLabel,
-        cungPhiText,
-        menhChi, menhCan,
-        thanChi, thanPalaceName,
-        cucNum, cucName,
-        tvPos, tpPos,
-        starsByChi,
-        menhStars,
-        thanStars,
+        napAmHanh,
+        cuc,
+        menhChiIdx,
+        thanChiIdx,
+        tuViChiIdx,
+        thienPhuChiIdx,
+        chuMenh,
+        chuThan,
         tuHoa,
-        pillars: [
-          { label: `Năm`, can: btYearCan, chi: btYearChi },
-          { label: `Tháng`, can: btMonthCan, chi: btMonthChi },
-          { label: `Ngày (Nhật Chủ)`, can: btDayCan, chi: btDayChi, isDay: true },
-          { label: `Giờ`, can: btHourCan, chi: btHourChi }
-        ],
-        hcCount,
-        hcChiName: CHI[hcYearTarget],
         lifePath,
-        birthDayNum,
-        attitudeNum,
-        nameNums,
-        zodiac
+        destiny,
+        py2026,
+        py2027,
+        zodiac,
+        tuoiMu2026,
+        sao2026,
+        han2026
       };
     }
 
-    // =========================================================================
-    // 2. CALCULATOR UI RENDERER & PERSISTENCE
-    // =========================================================================
-    let currentCalculated = null;
-    let savedProfiles = [];
+    function renderCalculationResult(p) {
+      const metricsEl = document.getElementById(`calc-metrics`);
+      const essaysEl = document.getElementById(`calc-essays`);
+      if (!metricsEl || !essaysEl) return;
 
-    const LIFE_PATH_SUMMARY = {
-      1: `Đường đời 1 mang năng lượng tiên phong, tự chủ và bản lĩnh lãnh đạo độc lập.`,
-      2: `Đường đời 2 đề cao sự hài hòa, lắng nghe, ngoại giao và kết nối cảm xúc tinh tế.`,
-      3: `Đường đời 3 thiên về ngôn ngữ, sáng tạo nghệ thuật và khả năng truyền cảm hứng.`,
-      4: `Đường đời 4 đại diện cho kỷ luật, quy trình hệ thống và kiến tạo nền tảng bền vững.`,
-      5: `Đường đời 5 mang năng lượng tự do, cải cách, trải nghiệm đa chiều và phá bỏ lối mòn.`,
-      6: `Đường đời 6 gắn với trách nhiệm gia đình, phụng sự cộng đồng và thẩm mỹ chăm sóc.`,
-      7: `Đường đời 7 hướng nội sâu sắc, chiêm nghiệm triết lý, khoa học và trực giác tâm linh.`,
-      8: `Đường đời 8 hướng tới quản trị tài chính, quyền lực thực thi và thành tựu vật chất.`,
-      9: `Đường đời 9 mang tư tưởng nhân đạo, tổng kết tri thức và cống hiến cho tập thể.`,
-      11: `Đường đời Master 11/2 mang tần số trực giác khai thị và sứ mệnh kết nối tâm thức.`,
-      22: `Đường đời Master 22/4 là bậc thầy kiến tạo vĩ mô, biến lý tưởng lớn thành hiện thực.`,
-      33: `Đường đời Master 33/6 biểu trưng cho tình thương phổ quát và năng lực chữa lành.`
+      metricsEl.innerHTML = `
+        <div class="metric-card">
+          <span class="metric-label">Âm Lịch &amp; Can Chi 4 Trụ</span>
+          <span class="metric-value">${p.lunarStr}</span>
+          <span class="metric-note">Tháng ${p.thangCanChi} · Ngày ${p.ngayCanChi} · Giờ ${p.gioCanChi}</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Bản Mệnh · Nạp Âm · Cục</span>
+          <span class="metric-value">${p.napAm}</span>
+          <span class="metric-note">${p.amDuong} · ${p.cuc.name} (${p.cuc.hanh})</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Cung Mệnh · Thân &amp; Chủ Tinh</span>
+          <span class="metric-value">Mệnh ${CHI[p.menhChiIdx]} · Thân ${CHI[p.thanChiIdx]}</span>
+          <span class="metric-note">Chủ Mệnh: ${p.chuMenh} · Chủ Thân: ${p.chuThan}</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">An Tử Vi &amp; Thiên Phủ</span>
+          <span class="metric-value">Tử Vi tại ${CHI[p.tuViChiIdx]}</span>
+          <span class="metric-note">Thiên Phủ tại ${CHI[p.thienPhuChiIdx]} · Vận 2026: ${p.sao2026}</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Bộ Tứ Hóa (Can ${CAN[p.canNamIdx]})</span>
+          <span class="metric-value" style="font-size:1.15rem;">Lộc: ${p.tuHoa[0]} · Quyền: ${p.tuHoa[1]}</span>
+          <span class="metric-note">Khoa: ${p.tuHoa[2]} · Kỵ: ${p.tuHoa[3]}</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Thần Số Học &amp; Hoàng Đạo</span>
+          <span class="metric-value">Đường đời ${p.lifePath.primary} · ${p.zodiac.name}</span>
+          <span class="metric-note">Biểu đạt: ${p.destiny} · Cá nhân 2026: ${p.py2026} / 2027: ${p.py2027}</span>
+        </div>
+      `;
+
+      const relationCucMenh = getSinhKhacText(p.cuc.hanh, p.napAmHanh);
+      const isMaster = p.lifePath.primary === 11 || p.lifePath.primary === 22 || p.lifePath.primary === 33;
+
+      essaysEl.innerHTML = `
+        <article class="essay-card">
+          <h3>1. Giải mã Thiên Văn Lịch Pháp &amp; Tứ Trụ (${p.namCanChi})</h3>
+          <p>
+            Đương số <strong>${escapeHtml(p.name)}</strong> (${p.amDuong}) sinh ngày Dương lịch <strong>${p.solarDate}</strong> vào giờ <strong>${p.hourName}</strong>. Theo thuật toán thiên văn điểm Sóc và Trung khí tại múi giờ UTC+7, thời điểm này quy đổi chính xác sang ngày <strong>${p.lunarStr}</strong>.
+          </p>
+          <p>
+            Áp dụng phép <strong>Ngũ Hổ Độn</strong> từ Thiên Can năm <em>${CAN[p.canNamIdx]}</em> (khởi tháng Giêng tại cung Dần), tháng Âm lịch ${p.lunar.lunarMonth} mang Can Chi <strong>${p.thangCanChi}</strong>. Dựa trên Chuỗi ngày Julius liên tục (JDN = ${p.lunar.jdn}), trụ Ngày xác lập tại <strong>${p.ngayCanChi}</strong> (hành Nhật Chủ: <strong>${CAN_HANH[(p.lunar.jdn + 9) % 10]}</strong>). Tiếp tục áp dụng phép <strong>Ngũ Thử Độn</strong> từ Can ngày <em>${CAN[(p.lunar.jdn + 9) % 10]}</em> để khởi giờ Tý, giờ sinh ${p.hourName} mang Can Chi <strong>${p.gioCanChi}</strong>. Đây là bốn trụ cột thời gian gốc để xét vượng suy Nhật Chủ trong Tử Bình Bát Tự.
+          </p>
+        </article>
+
+        <article class="essay-card">
+          <h3>2. Ý nghĩa Nạp Âm (${p.napAm}) &amp; Tương tác Ngũ Hành Cục (${p.cuc.name})</h3>
+          <p>
+            Bản mệnh Nạp Âm của năm ${p.namCanChi} là <strong>${p.napAm}</strong> (thuộc hành ${p.napAmHanh}), biểu trưng cho ${NAP_AM_Y_NGHIA[p.napAmHanh]} Trong khi đó, cung Mệnh đóng tại Địa Chi <strong>${CHI[p.menhChiIdx]}</strong> và cung Thân đóng tại <strong>${CHI[p.thanChiIdx]}</strong> (cư ${menhThanViTri(p.menhChiIdx, p.thanChiIdx)}), tạo nên <strong>${p.cuc.name}</strong> (hành ${p.cuc.hanh}).
+          </p>
+          <p>
+            <strong>Cơ chế Cục – Mệnh:</strong> Trong Tử Vi Đẩu Số, Bản Mệnh là nội lực và cốt cách bẩm sinh, còn Cục là môi trường và hoàn cảnh bên ngoài bao bọc lấy đương số. Ở lá số này, Cục (${p.cuc.hanh}) và Mệnh (${p.napAmHanh}) tạo thành thế <strong>${relationCucMenh.title}</strong>: ${relationCucMenh.desc} Bộ sao gốc giữ vai trò mỏ neo là Chủ Mệnh <strong>${p.chuMenh}</strong> (chi phối tâm thức tiên thiên) và Chủ Thân <strong>${p.chuThan}</strong> (chi phối hành động hậu thiên từ trung niên).
+          </p>
+        </article>
+
+        <article class="essay-card">
+          <h3>3. Vị trí Hoàng Đế Tử Vi (${CHI[p.tuViChiIdx]}) &amp; Dòng chảy Tứ Hóa</h3>
+          <p>
+            Với ${p.cuc.name} và ngày sinh mồng ${p.lunar.lunarDay} Âm lịch, Đế tinh <strong>Tử Vi</strong> an tại cung <strong>${CHI[p.tuViChiIdx]}</strong> và Tài khố tinh <strong>Thiên Phủ</strong> đối ứng qua trục Dần–Thân tại cung <strong>${CHI[p.thienPhuChiIdx]}</strong>. Theo <em>Tử Vi Đẩu Số Toàn Thư</em>, Tử Vi thuộc hành Thổ, là chủ tinh về quan tước và năng lực điều phối; sức mạnh của sao chỉ phát huy tối đa khi hội Tả Phụ – Hữu Bật hoặc tam phương cát hóa, tránh thế cô quân thiếu phụ tá.
+          </p>
+          <p>
+            Thiên Can năm sinh <strong>${CAN[p.canNamIdx]}</strong> kích hoạt chuỗi <strong>Tứ Hóa</strong>: <strong>Hóa Lộc</strong> nhập sao <em>${p.tuHoa[0]}</em> (mở đường tài lộc và nhân duyên), <strong>Hóa Quyền</strong> nhập <em>${p.tuHoa[1]}</em> (thúc đẩy ý chí quyết đoán và quyền uy), <strong>Hóa Khoa</strong> nhập <em>${p.tuHoa[2]}</em> (tạo danh tiếng, học thuật và quý nhân), và <strong>Hóa Kỵ</strong> nhập <em>${p.tuHoa[3]}</em> (điểm chấp trước, hao tổn hoặc bài học nghiệp lực cần chuyển hóa bằng tỉnh thức).
+          </p>
+        </article>
+
+        <article class="essay-card">
+          <h3>4. Giao thoa Thần Số Học (${p.lifePath.primary}) &amp; Chiêm Tinh (${p.zodiac.name})</h3>
+          <p>
+            Trên trục Thần Số Học Pythagoras, tổng ngày sinh quy giản cho chỉ số <strong>Đường Đời ${p.lifePath.primary}</strong> (phép cộng thành phần: ${p.lifePath.detail}, tổng phẳng ${p.lifePath.rawSum} → ${p.lifePath.flatReduced})${isMaster ? ` — đây là một <strong>Con số Bậc Thầy (Master Number)</strong> mang tần số trực giác và sứ mệnh phụng sự cao, đòi hỏi kỷ luật nội tâm vững vàng để tránh dao động cực đoan` : ``}. Kết hợp với chỉ số <strong>Biểu đạt từ tên gọi: ${p.destiny}</strong>, phương trình này cho thấy cách đương số phóng chiếu năng lực trí tuệ và cảm xúc ra cộng đồng.
+          </p>
+          <p>
+            Song song đó, Mặt Trời tại <strong>${p.zodiac.name} (${p.zodiac.en})</strong> thuộc nguyên tố <strong>${p.zodiac.el}</strong> dưới sự chủ quản của <strong>${p.zodiac.ruler}</strong> định hình động lực ý thức cốt lõi. Trong chu kỳ hiện tại, Năm Cá Nhân 2026 là số <strong>${p.py2026}</strong> (đối chiếu Tử Vi tuổi ${p.tuoiMu2026} gặp sao <strong>${p.sao2026}</strong>, hạn <strong>${p.han2026}</strong>) và năm 2027 chuyển sang số <strong>${p.py2027}</strong> — đánh dấu hai nhịp chuyển pha quan trọng giữa nội tỉnh và hành động thực tiễn.
+          </p>
+        </article>
+      `;
+    }
+
+    function menhThanViTri(menhIdx, thanIdx) {
+      const diff = ((thanIdx - menhIdx) % 12 + 12) % 12;
+      const map = {
+        0: `Mệnh Thân Đồng Cung (nhất quán ý chí và hành động)`,
+        2: `Thân cư Phúc Đức (trọng dòng họ, tinh thần và phúc phần)`,
+        4: `Thân cư Quan Lộc (lấy sự nghiệp làm trục sống)`,
+        6: `Thân cư Thiên Di (lập nghiệp phương xa, năng động xã hội)`,
+        8: `Thân cư Tài Bạch (thực tế, lấy tự chủ tài chính làm thước đo)`,
+        10: `Thân cư Phu Thê (gắn bó sâu sắc với bạn đời và đối tác)`
+      };
+      return map[diff] || `cách Mệnh ${diff} cung`;
+    }
+
+    function getSinhKhacText(cucHanh, menhHanh) {
+      if (cucHanh === menhHanh) {
+        return { title: `Cục Mệnh Tỷ Hòa`, desc: `môi trường sống và bản chất cá nhân đồng điệu, dễ hòa nhập nhưng cần tránh tâm lý an phận thiếu bứt phá.` };
+      }
+      const sinh = { Kim: `Thủy`, Thủy: `Mộc`, Mộc: `Hỏa`, Hỏa: `Thổ`, Thổ: `Kim` };
+      if (sinh[cucHanh] === menhHanh) {
+        return { title: `Cục Sinh Mệnh (Thượng cách)`, desc: `hoàn cảnh thời cuộc nâng đỡ, dễ gặp quý nhân và thời cơ thuận lợi để phát triển bản thân.` };
+      }
+      if (sinh[menhHanh] === cucHanh) {
+        return { title: `Mệnh Sinh Cục (Tiết khí)`, desc: `đương số thường phải chủ động cống hiến, bỏ công sức vun đắp cho tập thể trước rồi mới thu hái thành quả.` };
+      }
+      const khac = { Kim: `Mộc`, Mộc: `Thổ`, Thổ: `Thủy`, Thủy: `Hỏa`, Hỏa: `Kim` };
+      if (khac[cucHanh] === menhHanh) {
+        return { title: `Cục Khắc Mệnh (Khảo nghiệm)`, desc: `hoàn cảnh tạo nhiều áp lực và kỷ luật khắt khe, buộc đương số phải rèn bản lĩnh vượt nghịch cảnh mới thành đại khí.` };
+      }
+      return { title: `Mệnh Khắc Cục (Chế ngự)`, desc: `đương số có ý chí cải tạo môi trường mạnh mẽ, tự lực cánh sinh vượt qua rào cản để khẳng định vị thế.` };
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    /* =========================================================================
+       4. LƯU TRỮ TRẠNG THÁI (notebookAppApi) & XUẤT CSV (UTF-8 BOM)
+       ========================================================================= */
+    let appState = {
+      savedProfiles: [],
+      lastInput: {
+        name: `Trần Minh Hiếu`,
+        date: `2003-07-29`,
+        gender: `Nam`,
+        hour: 4
+      }
     };
+    let lastComputed = null;
 
-    function setCalcStatus(msg, type = ``) {
+    function showStatus(msg, isErr) {
       const el = document.getElementById(`calc-status`);
       if (!el) return;
       el.textContent = msg;
-      el.className = `status-note` + (type ? ` is-${type}` : ``);
+      el.className = `status-banner visible ${isErr ? `err` : `ok`}`;
     }
 
-    function computeProfile() {
-      const dobEl = document.getElementById(`inp-dob`);
-      const hourEl = document.getElementById(`inp-hour`);
-      const genderEl = document.getElementById(`inp-gender`);
-      const nameEl = document.getElementById(`inp-name`);
-      if (!dobEl || !hourEl || !genderEl) return;
-
-      const data = computeFullProfileData(
-        dobEl.value,
-        Number(hourEl.value),
-        genderEl.value,
-        nameEl ? nameEl.value : ``
-      );
-
-      if (!data) {
-        setCalcStatus(`Vui lòng chọn ngày sinh hợp lệ trong khoảng từ 1920 đến 2050 để quy đổi lịch pháp.`, `error`);
-        return;
+    async function persistAppState() {
+      try {
+        localStorage.setItem(`vttl_huyenhoc_banc_state`, JSON.stringify(appState));
+      } catch (e) {
+        /* ignore quota */
       }
-
-      currentCalculated = data;
-      setCalcStatus(``);
-
-      const elAmDuong = document.getElementById(`res-amduong-badge`);
-      if (elAmDuong) elAmDuong.textContent = `${data.amDuongLabel} · ${data.cucName}`;
-
-      const leapTag = data.lunar.lunarLeap ? ` (Nhuận)` : ``;
-      const elLunar = document.getElementById(`res-lunar`);
-      if (elLunar) {
-        elLunar.textContent = `${String(data.lunar.lunarDay).padStart(2, `0`)}/${String(data.lunar.lunarMonth).padStart(2, `0`)}${leapTag} ${CAN[data.tuViYearCan]} ${CHI[data.tuViYearChi]}`;
-      }
-
-      const elNapAm = document.getElementById(`res-napam`);
-      if (elNapAm) elNapAm.textContent = `${data.napAm} · Cung Phi: ${data.cungPhiText}`;
-
-      const elCuc = document.getElementById(`res-cuc`);
-      if (elCuc) elCuc.textContent = data.cucName;
-
-      const elMenthThan = document.getElementById(`res-menhthan`);
-      if (elMenthThan) {
-        elMenthThan.textContent = `Mệnh tại ${CHI[data.menhChi]} (${CAN[data.menhCan]} ${CHI[data.menhChi]}) · Thân cư ${data.thanPalaceName} (${CHI[data.thanChi]})`;
-      }
-
-      const elStar = document.getElementById(`res-star`);
-      if (elStar) {
-        elStar.textContent = data.menhStars.length ? data.menhStars.join(` – `) : `Vô Chính Diệu`;
-      }
-
-      const elTuViPos = document.getElementById(`res-tuvi-pos`);
-      if (elTuViPos) {
-        elTuViPos.textContent = `Tử Vi tại ${CHI[data.tvPos]} · Kỵ: ${data.tuHoa.ky} · Lộc: ${data.tuHoa.loc}`;
-      }
-
-      const elNum = document.getElementById(`res-numerology`);
-      if (elNum) {
-        const smStr = data.nameNums ? ` · SM ${formatMasterDisplay(data.nameNums.destiny)}` : ``;
-        elNum.textContent = `ĐĐ ${formatMasterDisplay(data.lifePath)} · NS ${formatMasterDisplay(data.birthDayNum)}${smStr}`;
-      }
-
-      const elZodiac = document.getElementById(`res-zodiac`);
-      if (elZodiac) {
-        elZodiac.textContent = `${data.zodiac.name} (${data.zodiac.el} · ${data.zodiac.mod} · Cung ${data.zodiac.house})`;
-      }
-
-      const pillarsEl = document.getElementById(`res-pillars`);
-      if (pillarsEl) {
-        pillarsEl.innerHTML = data.pillars.map(p => `
-          <div class="pillar-card ${p.isDay ? `is-day` : ``}">
-            <span class="coord-label">Trụ ${p.label}</span>
-            <span class="pillar-stem">${CAN[p.can]} <small style="font-size:0.75rem;color:var(--on-surface-variant)">(${CAN_HANH[p.can]})</small></span>
-            <span class="pillar-branch">${CHI[p.chi]} <small style="font-size:0.75rem;color:var(--on-surface-variant)">(${CHI_HANH[p.chi]})</small></span>
-          </div>
-        `).join(``);
-      }
-
-      const interpEl = document.getElementById(`res-interpretation`);
-      if (interpEl) {
-        const menhDesc = data.menhStars.length
-          ? `Mệnh tọa tại cung ${CHI[data.menhChi]} có chính tinh ${data.menhStars.join(`, `)}`
-          : `Mệnh tại ${CHI[data.menhChi]} thuộc thế Vô Chính Diệu (cần xét chính tinh xung chiếu tại ${CHI[(data.menhChi + 6) % 12]})`;
-        const thanDesc = `Thân cư ${data.thanPalaceName} tại ${CHI[data.thanChi]} (${data.thanStars.length ? data.thanStars.join(`, `) : `Vô Chính Diệu`})`;
-        const hoaCaiDesc = data.hcCount > 0
-          ? `Trong Tứ Trụ xuất hiện ${data.hcCount === 2 ? `Song ` : data.hcCount > 2 ? `${data.hcCount} ` : ``}Hoa Cái tại cung ${data.hcChiName}, gia tăng trực giác, thẩm mỹ và duyên nghiên cứu chuyên sâu.`
-          : `Tứ Trụ lấy Nhật Chủ ${CAN[data.pillars[2].can]} ${CHI[data.pillars[2].chi]} làm trung tâm, sinh vào tháng ${CHI[data.pillars[1].chi]}.`;
-        const lpText = LIFE_PATH_SUMMARY[data.lifePath] || ``;
-        const nameExtra = data.nameNums
-          ? ` Chỉ số Sứ mệnh từ họ tên đạt ${formatMasterDisplay(data.nameNums.destiny)} (Linh hồn ${formatMasterDisplay(data.nameNums.soul)}, Nhân cách ${formatMasterDisplay(data.nameNums.personality)}).`
-          : ``;
-
-        interpEl.textContent = `${data.fullName} (${data.amDuongLabel}, bản mệnh ${data.napAm}, ${data.cucName}) có ${menhDesc}; ${thanDesc}. Năm Can ${CAN[data.tuViYearCan]} đưa Hóa Lộc về ${data.tuHoa.loc} và Hóa Kỵ tại ${data.tuHoa.ky}. ${hoaCaiDesc} Kết hợp Thần Số Học: ${lpText} Chỉ số Ngày sinh ${formatMasterDisplay(data.birthDayNum)}, Thái độ ${data.attitudeNum}, Mặt Trời ${data.zodiac.name} (${data.zodiac.el}).${nameExtra}`;
-      }
-    }
-
-    function loadSamplePreset() {
-      const dobEl = document.getElementById(`inp-dob`);
-      const hourEl = document.getElementById(`inp-hour`);
-      const genderEl = document.getElementById(`inp-gender`);
-      const nameEl = document.getElementById(`inp-name`);
-      if (nameEl) nameEl.value = `Trần Minh Hiếu`;
-      if (dobEl) dobEl.value = `2003-07-29`;
-      if (hourEl) hourEl.value = `4`;
-      if (genderEl) genderEl.value = `Nam`;
-      computeProfile();
-      setCalcStatus(`Đã nạp hồ sơ chuẩn của Trần Minh Hiếu (29/07/2003 · Giờ Thìn).`, `success`);
-    }
-
-    function loadTodayPreset() {
-      const dobEl = document.getElementById(`inp-dob`);
-      const hourEl = document.getElementById(`inp-hour`);
-      const genderEl = document.getElementById(`inp-gender`);
-      const nameEl = document.getElementById(`inp-name`);
-      if (nameEl) nameEl.value = `Khảo sát Nhật Thời`;
-      if (dobEl) dobEl.value = `2026-12-19`;
-      if (hourEl) hourEl.value = `6`;
-      if (genderEl) genderEl.value = `Nam`;
-      computeProfile();
-      setCalcStatus(`Đã quy đổi mốc thời gian hiện tại 19/12/2026 (Bính Ngọ).`, `success`);
-    }
-
-    async function persistState() {
-      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
-        await window.notebookAppApi.setAppState({
-          savedProfiles: savedProfiles
-        });
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        /* ignore outside host */
       }
     }
 
     function renderSavedProfiles() {
-      const container = document.getElementById(`saved-profiles-container`);
+      const container = document.getElementById(`saved-profiles-list`);
       if (!container) return;
-      if (!savedProfiles.length) {
-        container.innerHTML = `<div class="observation-well" style="font-size:0.85rem;color:var(--on-surface-variant);">Chưa có hồ sơ nào được lưu. Nhấn "Lưu vào sổ tay" để lưu nhanh lá số đang tính.</div>`;
+      if (!appState.savedProfiles || appState.savedProfiles.length === 0) {
+        container.innerHTML = `<div class="observation-well" style="grid-column:1/-1; color:var(--on-surface-variant); font-size:0.86rem;">Chưa có hồ sơ nào được lưu. Nhấn nút <strong>"Lưu hồ sơ"</strong> phía trên để lưu cấu hình lá số hiện tại.</div>`;
         return;
       }
-      container.innerHTML = savedProfiles.map((item, idx) => `
+      container.innerHTML = appState.savedProfiles.map((item, idx) => `
         <div class="saved-item">
-          <div class="saved-item-meta">
-            <strong style="font-size:0.9rem;color:var(--on-surface);">${item.fullName}</strong>
-            <span class="coord-label" style="font-size:0.7rem;">${item.dobStr} · Giờ ${CHI[item.hourChiIdx]} · ${item.cucName} · ĐĐ ${formatMasterDisplay(item.lifePath)}</span>
+          <div class="saved-meta">
+            <span class="saved-name">${escapeHtml(item.name)}</span>
+            <span class="saved-sub">${item.solarDate} · Giờ ${item.hourName} · ${item.gender} · ${item.namCanChi}</span>
           </div>
-          <div style="display:flex;gap:var(--space-xs);">
-            <button type="button" class="btn" style="min-height:44px;padding:var(--space-xs) var(--space-sm);" onclick="loadSavedProfile(${idx})">Nạp</button>
-            <button type="button" class="btn" style="min-height:44px;padding:var(--space-xs) var(--space-sm);color:var(--error);" onclick="deleteSavedProfile(${idx})">Xóa</button>
+          <div class="btn-row">
+            <button type="button" class="btn btn-sm btn-sky" onclick="loadSavedProfile(${idx})">Nạp</button>
+            <button type="button" class="btn btn-sm btn-danger" onclick="deleteSavedProfile(${idx})">Xóa</button>
           </div>
         </div>
       `).join(``);
     }
 
-    async function saveCurrentProfile() {
-      if (!currentCalculated) return;
+    function runCalculation() {
+      const nameEl = document.getElementById(`inp-name`);
+      const dateEl = document.getElementById(`inp-date`);
+      const genderEl = document.getElementById(`inp-gender`);
+      const hourEl = document.getElementById(`inp-hour`);
+      if (!nameEl || !dateEl || !genderEl || !hourEl) return;
+
+      const dateVal = dateEl.value;
+      if (!dateVal) {
+        showStatus(`Lỗi đầu vào: Vui lòng chọn ngày sinh Dương lịch hợp lệ trước khi lập lá số.`, true);
+        return;
+      }
+      const year = Number(dateVal.split(`-`)[0]);
+      if (year < 1900 || year > 2100) {
+        showStatus(`Phạm vi hỗ trợ: Vui lòng chọn năm sinh từ 1900 đến 2100 để bảo đảm độ chính xác lịch thiên văn.`, true);
+        return;
+      }
+
+      const nameVal = nameEl.value.trim() || `Đương số`;
+      const genderVal = genderEl.value;
+      const hourVal = Number(hourEl.value);
+
+      appState.lastInput = { name: nameVal, date: dateVal, gender: genderVal, hour: hourVal };
+      lastComputed = computeFullProfile(nameVal, dateVal, genderVal, hourVal);
+      renderCalculationResult(lastComputed);
+      showStatus(`Đã lập xong lá số cho ${lastComputed.name} (${lastComputed.lunarStr} · ${lastComputed.cuc.name}).`, false);
+      persistAppState();
+    }
+
+    function loadSamplePreset() {
+      const nameEl = document.getElementById(`inp-name`);
+      const dateEl = document.getElementById(`inp-date`);
+      const genderEl = document.getElementById(`inp-gender`);
+      const hourEl = document.getElementById(`inp-hour`);
+      if (nameEl) nameEl.value = `Trần Minh Hiếu`;
+      if (dateEl) dateEl.value = `2003-07-29`;
+      if (genderEl) genderEl.value = `Nam`;
+      if (hourEl) hourEl.value = `4`;
+      runCalculation();
+    }
+
+    function loadTodayPreset() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, `0`);
+      const d = String(now.getDate()).padStart(2, `0`);
+      const hIdx = Math.floor(((now.getHours() + 1) % 24) / 2);
+
+      const nameEl = document.getElementById(`inp-name`);
+      const dateEl = document.getElementById(`inp-date`);
+      const hourEl = document.getElementById(`inp-hour`);
+      if (nameEl) nameEl.value = `Lá số Thời điểm Hiện tại`;
+      if (dateEl) dateEl.value = `${y}-${m}-${d}`;
+      if (hourEl) hourEl.value = String(hIdx);
+      runCalculation();
+    }
+
+    function saveCurrentProfile() {
+      if (!lastComputed) runCalculation();
+      if (!lastComputed) return;
       const entry = {
-        fullName: currentCalculated.fullName,
-        dobStr: currentCalculated.dobStr,
-        hourChiIdx: currentCalculated.hourChiIdx,
-        gender: currentCalculated.gender,
-        cucName: currentCalculated.cucName,
-        lifePath: currentCalculated.lifePath
+        name: lastComputed.name,
+        rawDate: lastComputed.rawDate,
+        solarDate: lastComputed.solarDate,
+        gender: lastComputed.gender,
+        hourIdx: lastComputed.hourIdx,
+        hourName: lastComputed.hourName,
+        namCanChi: lastComputed.namCanChi
       };
-      savedProfiles.unshift(entry);
-      if (savedProfiles.length > 8) savedProfiles = savedProfiles.slice(0, 8);
+      const existingIdx = appState.savedProfiles.findIndex(
+        x => x.name === entry.name && x.rawDate === entry.rawDate && x.hourIdx === entry.hourIdx && x.gender === entry.gender
+      );
+      if (existingIdx >= 0) {
+        appState.savedProfiles[existingIdx] = entry;
+      } else {
+        appState.savedProfiles.unshift(entry);
+      }
       renderSavedProfiles();
-      await persistState();
-      setCalcStatus(`Đã lưu hồ sơ "${entry.fullName}" vào sổ tay phiên làm việc.`, `success`);
+      persistAppState();
+      showStatus(`Đã lưu hồ sơ "${entry.name}" (${entry.solarDate}, giờ ${entry.hourName}) vào bộ nhớ phiên.`, false);
     }
 
     function loadSavedProfile(idx) {
-      const item = savedProfiles[idx];
+      const item = appState.savedProfiles[idx];
       if (!item) return;
       const nameEl = document.getElementById(`inp-name`);
-      const dobEl = document.getElementById(`inp-dob`);
-      const hourEl = document.getElementById(`inp-hour`);
+      const dateEl = document.getElementById(`inp-date`);
       const genderEl = document.getElementById(`inp-gender`);
-      if (nameEl) nameEl.value = item.fullName;
-      if (dobEl) dobEl.value = item.dobStr;
-      if (hourEl) hourEl.value = String(item.hourChiIdx);
+      const hourEl = document.getElementById(`inp-hour`);
+      if (nameEl) nameEl.value = item.name;
+      if (dateEl) dateEl.value = item.rawDate;
       if (genderEl) genderEl.value = item.gender;
-      computeProfile();
-      setCalcStatus(`Đã nạp lại hồ sơ "${item.fullName}".`, `success`);
+      if (hourEl) hourEl.value = String(item.hourIdx);
+      runCalculation();
     }
 
-    async function deleteSavedProfile(idx) {
-      savedProfiles.splice(idx, 1);
+    function deleteSavedProfile(idx) {
+      const removed = appState.savedProfiles.splice(idx, 1);
       renderSavedProfiles();
-      await persistState();
-      setCalcStatus(`Đã xóa hồ sơ khỏi danh sách lưu.`, ``);
+      persistAppState();
+      if (removed.length) {
+        showStatus(`Đã xóa hồ sơ "${removed[0].name}".`, false);
+      }
     }
 
-    function exportCurrentCsv() {
-      if (!currentCalculated) return;
-      const d = currentCalculated;
+    function clearAllProfiles(btn) {
+      if (!appState.savedProfiles.length) {
+        showStatus(`Danh sách hồ sơ hiện đang trống.`, false);
+        return;
+      }
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Nhấn lần nữa để xác nhận xóa`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Xóa toàn bộ hồ sơ`;
+      }
+      appState.savedProfiles = [];
+      renderSavedProfiles();
+      persistAppState();
+      showStatus(`Đã xóa toàn bộ hồ sơ đã lưu.`, false);
+    }
+
+    function exportCurrentCSV() {
+      if (!lastComputed) runCalculation();
+      if (!lastComputed) return;
+      const p = lastComputed;
       const rows = [
-        [`Truong`, `Gia tri`],
-        [`Ho ten`, d.fullName],
-        [`Duong lich`, d.dobStr],
-        [`Am lich`, `${d.lunar.lunarDay}/${d.lunar.lunarMonth}/${d.lunar.lunarYear}`],
-        [`Gio sinh`, CHI[d.hourChiIdx]],
-        [`Am Duong`, d.amDuongLabel],
-        [`Nap Am`, d.napAm],
-        [`Ngu Hanh Cuc`, d.cucName],
-        [`Cung Menh`, `${CHI[d.menhChi]} (${d.menhStars.join(` / `)})`],
-        [`Cung Than`, `${d.thanPalaceName} tai ${CHI[d.thanChi]}`],
-        [`Tu Tru`, d.pillars.map(p => `${CAN[p.can]} ${CHI[p.chi]}`).join(` - `)],
-        [`Than So Hoc`, `Duong doi ${formatMasterDisplay(d.lifePath)} | Ngay sinh ${formatMasterDisplay(d.birthDayNum)}`],
-        [`Mat Troi`, `${d.zodiac.name} (${d.zodiac.el})`]
+        [`Thông số`, `Giá trị`],
+        [`Họ và tên`, p.name],
+        [`Ngày Dương lịch`, p.solarDate],
+        [`Giờ sinh`, `${p.hourName} (${p.gioCanChi})`],
+        [`Giới tính`, `${p.gender} (${p.amDuong})`],
+        [`Ngày Âm lịch`, p.lunarStr],
+        [`Trụ Năm`, p.namCanChi],
+        [`Trụ Tháng`, p.thangCanChi],
+        [`Trụ Ngày`, p.ngayCanChi],
+        [`Trụ Giờ`, p.gioCanChi],
+        [`Nạp Âm`, p.napAm],
+        [`Ngũ Hành Cục`, p.cuc.name],
+        [`Cung Mệnh`, CHI[p.menhChiIdx]],
+        [`Cung Thân`, CHI[p.thanChiIdx]],
+        [`Chủ Mệnh`, p.chuMenh],
+        [`Chủ Thân`, p.chuThan],
+        [`Vị trí Tử Vi`, CHI[p.tuViChiIdx]],
+        [`Vị trí Thiên Phủ`, CHI[p.thienPhuChiIdx]],
+        [`Tứ Hóa`, `Lộc: ${p.tuHoa[0]} | Quyền: ${p.tuHoa[1]} | Khoa: ${p.tuHoa[2]} | Kỵ: ${p.tuHoa[3]}`],
+        [`Đường Đời (Pythagoras)`, `${p.lifePath.primary} (${p.lifePath.detail})`],
+        [`Biểu đạt tên`, p.destiny],
+        [`Năm Cá Nhân 2026 / 2027`, `${p.py2026} / ${p.py2027}`],
+        [`Cung Hoàng Đạo`, `${p.zodiac.name} (${p.zodiac.en})`],
+        [`Vận niên 2026`, `Tuổi ${p.tuoiMu2026} · Sao ${p.sao2026} · Hạn ${p.han2026}`]
       ];
-      const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, `""`)}"`).join(`,`)).join(`\n`);
+      const csvBody = rows.map(r => r.map(c => `"${String(c).replace(/"/g, `""`)}"`).join(`,`)).join(`\r\n`);
+      const csvWithBom = `\uFEFF` + csvBody;
+      const safeFile = `la_so_${stripAccents(p.name).toLowerCase().replace(/[^a-z0-9]+/g, `_`)}.csv`;
+
       if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
         window.notebookAppApi.triggerFileDownload({
-          content: csv,
+          content: csvWithBom,
           contentType: `text/csv`,
           encoding: `UTF-8`,
-          filename: `menh_ly_${d.dobStr}.csv`
+          filename: safeFile
         });
-        setCalcStatus(`Đã xuất tệp CSV tổng hợp thông số bản mệnh.`, `success`);
+        showStatus(`Đã xuất file ${safeFile} (UTF-8 BOM) thành công.`, false);
       } else {
-        setCalcStatus(`Chế độ xuất tệp khả dụng khi chạy trong môi trường Gemini Notebook.`, ``);
+        const blob = new Blob([csvWithBom], { type: `text/csv;charset=utf-8;` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        a.href = url;
+        a.download = safeFile;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showStatus(`Đã tải xuống ${safeFile} (UTF-8 BOM).`, false);
       }
     }
 
-    // =========================================================================
-    // 3. TRẦN MINH HIẾU 12-PALACE INTERACTIVE TỬ VI CHART
-    // =========================================================================
-    const HIEU_PALACES = [
-      {
-        chi: `Tỵ`, gridCol: 1, gridRow: 1, name: `Phụ Mẫu`, age: `15–24`,
-        major: [`Thiên Cơ`], subs: [`Thiên Việt`, `Bạch Hổ`], hoa: ``,
-        desc: `Cung Phụ Mẫu tại Tỵ có Thiên Cơ chủ cha mẹ thông minh, lanh lợi, thường có sự biến động hoặc di chuyển trong công việc. Thiên Cơ thuộc Mộc tại Tỵ Hỏa sinh xuất nên mối quan hệ giữa hai thế hệ thiên về trao đổi lý trí hơn là biểu lộ cảm xúc.`,
-        rel: `Nhị hợp Thân (Quan Lộc Phá Quân), tam hợp Dậu–Sửu (Nô Bộc – Tử Tức Cự Môn Hóa Quyền): gia phong coi trọng học vấn và sự rèn giũa tự lập.`
-      },
-      {
-        chi: `Ngọ`, gridCol: 2, gridRow: 1, name: `Phúc Đức`, age: `25–34`,
-        major: [`Tử Vi`], subs: [`Tả Phụ`, `Thiên Khôi`], hoa: ``,
-        desc: `Cung Phúc Đức tại Ngọ là cách cục Tử Vi độc tọa miếu vượng (Tử Vi Cư Ngọ). Đây là điểm tựa tinh thần quý giá nhất trên toàn bộ lá số: nội tâm có chuẩn mực cao, dòng họ có truyền thống danh giá hoặc quý nhân âm thầm nâng đỡ mỗi khi Mệnh Thất Sát gặp áp lực.`,
-        rel: `Tam hợp Dần (Thiên Tướng) – Tuất (Liêm Trinh Thiên Phủ) hội thành thế Tử Phủ Vũ Tướng ở tầng Phúc–Di–Phối, cân bằng lại bộ Sát Phá Tham đầy sóng gió của Mệnh–Tài–Quan.`
-      },
-      {
-        chi: `Mùi`, gridCol: 3, gridRow: 1, name: `Điền Trạch`, age: `35–44`,
-        major: [`Vô Chính Diệu`], subs: [`Hóa Lộc (chiếu)`, `Lộc Tồn (hội)`], hoa: `Thái Tuế 2027`,
-        desc: `Cung Điền Trạch tại Mùi Vô Chính Diệu, mượn chính tinh xung chiếu tại Sửu là Cự Môn Hóa Quyền. Nhà cửa, bất động sản hình thành chậm mà chắc qua quá trình tự tay gây dựng; năm 2027 Đinh Mùi lưu niên nhập cung này kích hoạt Song Hoa Cái.`,
-        rel: `Đối xung Sửu (Cự Môn Hóa Quyền), tam hợp Hợi (Thái Âm Hóa Khoa) – Mão (Thiên Lương): có duyên sở hữu bất động sản nhờ uy tín chuyên môn hoặc nghiên cứu.`
-      },
-      {
-        chi: `Thân`, gridCol: 4, gridRow: 1, name: `Quan Lộc`, age: `45–54`,
-        major: [`Phá Quân`], subs: [`Văn Xương`, `Hồng Loan`], hoa: `Hóa Lộc (Quý)`,
-        desc: `Quan Lộc tại Thân có Phá Quân đắc Hóa Lộc năm Quý: sự nghiệp mang tính đột phá, cải tổ, tiên phong trong các lĩnh vực mới (công nghệ, chiến lược, tài chính hoặc tự chủ thương hiệu). Hóa Lộc giúp biến sự phá cách của Phá Quân thành nguồn lực sinh tài.`,
-        rel: `Nằm trong tam hợp Sát – Phá – Tham cùng Mệnh (Thất Sát tại Thìn) và Thân cư Tài Bạch (Tham Lang Hóa Kỵ tại Tý): sự nghiệp là đòn bẩy chuyển hóa áp lực tài chính.`
-      },
-      {
-        chi: `Thìn`, gridCol: 1, gridRow: 2, name: `MỆNH`, age: `5–14`, isMenh: true,
-        major: [`Thất Sát`], subs: [`Thổ Ngũ Cục`, `Địa Võng`], hoa: `Trụ Cốt Cách`,
-        desc: `Mệnh tại Thìn (Thiên La Địa Võng) có Thất Sát miếu vượng, đồng hành Thổ với Thổ Ngũ Cục (Bính Thìn · Sa Trung Thổ). Chủ tính cách độc lập, quyết đoán, chịu áp lực giỏi, ghét sự ràng buộc khuôn sáo và có khuynh hướng tự lập sớm. Phối hợp Đường đời 5 tạo bản lĩnh dám thử nghiệm.`,
-        rel: `Xung chiếu Thiên Di tại Tuất (Liêm Trinh – Thiên Phủ), tam hợp Tài Bạch tại Tý (Tham Lang Hóa Kỵ) và Quan Lộc tại Thân (Phá Quân Hóa Lộc): bộ Sát Phá Tham điển hình.`
-      },
-      {
-        chi: `Dậu`, gridCol: 4, gridRow: 2, name: `Nô Bộc`, age: `55–64`,
-        major: [`Vô Chính Diệu`], subs: [`Đà La`, `Thiên Hình`], hoa: ``,
-        desc: `Cung Nô Bộc tại Dậu Vô Chính Diệu, chịu ảnh hưởng từ Thiên Lương tại Mão xung chiếu. Bạn bè, cộng sự ít về số lượng nhưng có chiều sâu chuyên môn; cần chọn lọc kỹ đối tác hợp tác dài hạn để tránh hiểu lầm trong phân chia quyền lợi.`,
-        rel: `Tam hợp Tỵ (Thiên Cơ) – Sửu (Cự Môn Hóa Quyền): giao tiếp với cộng sự thiên về tranh luận học thuật và nguyên tắc công việc.`
-      },
-      {
-        chi: `Mão`, gridCol: 1, gridRow: 3, name: `Huynh Đệ`, age: `115–124`,
-        major: [`Thiên Lương`], subs: [`Thái Dương (xung/giáp)`], hoa: ``,
-        desc: `Cung Huynh Đệ tại Mão có Thiên Lương miếu vượng (Nhật Nguyệt tịnh minh hỗ trợ): anh chị em hoặc bạn tri kỷ có tư duy chín chắn, hay đóng vai trò cố vấn, che chở về mặt định hướng đạo lý và tinh thần.`,
-        rel: `Tam hợp Hợi (Thái Âm Hóa Khoa) – Mùi (Điền Trạch): mạng lưới thân hữu gắn kết qua tri thức và sự tin cậy bền lâu.`
-      },
-      {
-        chi: `Tuất`, gridCol: 4, gridRow: 3, name: `Thiên Di`, age: `65–74`,
-        major: [`Liêm Trinh`, `Thiên Phủ`], subs: [`Thiên La`], hoa: ``,
-        desc: `Cung Thiên Di tại Tuất có song tinh Liêm Trinh – Thiên Phủ đối xung Mệnh Thất Sát: khi bước ra môi trường xã hội rộng lớn sẽ bộc lộ phong thái đĩnh đạc, nguyên tắc và khả năng quản lý hệ thống, dễ gặp đối tác có thực quyền.`,
-        rel: `Đối xung trực tiếp Mệnh (Thất Sát tại Thìn), tam hợp Ngọ (Tử Vi) – Dần (Thiên Tướng): càng đi xa hoặc hoạt động ở quy mô lớn càng dễ phát huy thế mạnh.`
-      },
-      {
-        chi: `Dần`, gridCol: 1, gridRow: 4, name: `Phu Thê`, age: `105–114`,
-        major: [`Thiên Tướng`], subs: [`Hữu Bật`, `Cô Thần`], hoa: ``,
-        desc: `Cung Phu Thê tại Dần có Thiên Tướng miếu địa: người bạn đời thường có tác phong chỉnh tề, đáng tin cậy, biết quán xuyến và giữ thể diện chung. Tuy nhiên Mệnh Thất Sát – Thân Tham Lang Hóa Kỵ đòi hỏi sự thấu hiểu và không gian tự do tôn trọng lẫn nhau.`,
-        rel: `Tam hợp Ngọ (Tử Vi) – Tuất (Liêm Phủ): hôn nhân bền vững hơn khi cả hai cùng chia sẻ lý tưởng và kết hôn ở độ tuổi chín chắn.`
-      },
-      {
-        chi: `Sửu`, gridCol: 2, gridRow: 4, name: `Tử Tức`, age: `95–104`,
-        major: [`Cự Môn`], subs: [`Văn Khúc`], hoa: `Hóa Quyền (Quý)`,
-        desc: `Cung Tử Tức tại Sửu có Cự Môn gặp Hóa Quyền năm Quý: hậu duệ hoặc học trò/đệ tử có khả năng ăn nói sắc bén, tư duy phản biện mạnh và chủ kiến rõ ràng. Cự Môn Hóa Quyền biến khẩu thiệt thành uy tín thuyết phục.`,
-        rel: `Tam hợp Tỵ (Thiên Cơ) – Dậu (Nô Bộc): môi trường giáo dục thế hệ sau đề cao tư duy logic và tính tự chủ.`
-      },
-      {
-        chi: `Tý`, gridCol: 3, gridRow: 4, name: `THÂN · Tài Bạch`, age: `85–94`, isThan: true,
-        major: [`Tham Lang`], subs: [`Đào Hoa`, `Kình Dương (hội)`], hoa: `Hóa Kỵ (Quý)`,
-        desc: `Trọng tâm hậu vận nằm ở Thân cư Tài Bạch tại Tý với Tham Lang Hóa Kỵ (Can Quý: Phá Cự Âm Tham). Tham Lang tại Tý vốn là cách Đào Hoa Thủy vượng ham muốn trải nghiệm và tài chính; khi gặp Hóa Kỵ lại trở thành bộ lọc bắt buộc phải tiết chế tham vọng, tránh đầu cơ ngắn hạn và biến đam mê thành kỹ năng chuyên môn sâu.`,
-        rel: `Tam hợp Thìn (Mệnh Thất Sát) – Thân (Quan Lộc Phá Quân Hóa Lộc): nguồn tiền bền vững nhất đến từ sự đột phá nghề nghiệp (Phá Quân Hóa Lộc) thay vì may rủi.`
-      },
-      {
-        chi: `Hợi`, gridCol: 4, gridRow: 4, name: `Tật Ách`, age: `75–84`,
-        major: [`Thái Âm`], subs: [`Thiên Y`, `Giải Thần`], hoa: `Hóa Khoa (Quý)`,
-        desc: `Cung Tật Ách tại Hợi có Thái Âm miếu địa gặp Hóa Khoa năm Quý (Nguyệt Lãng Thiên Môn): Hóa Khoa tại Tật Ách là sao giải ách hàng đầu, giúp vượt qua bệnh tật hoặc rủi ro bất ngờ nhờ gặp đúng thầy đúng thuốc và có kiến thức dưỡng sinh khoa học. Chú ý cân bằng thần kinh, giấc ngủ và thận thủy.`,
-        rel: `Tam hợp Mão (Thiên Lương) – Mùi (Điền Trạch): tự chăm sóc sức khỏe tinh thần và lối sống điều độ sẽ hóa giải phần lớn áp lực của Thổ vượng.`
-      }
+    /* =========================================================================
+       5. PHÂN KHU 2: BÀN TỬ VI 12 CUNG TƯƠNG TÁC (TRẦN MINH HIẾU 29/07/2003)
+       01/07 Quý Mùi · Giờ Thìn · Âm Nam · Bính Thìn (Thổ Ngũ Cục) · Tử Vi tại Ngọ
+       ========================================================================= */
+
+    /* Grid coordinates (row 1..4, col 1..4) cho 12 Địa Chi theo chuẩn bàn Tử Vi truyền thống:
+       Tỵ(5): r1 c1 | Ngọ(6): r1 c2 | Mùi(7): r1 c3 | Thân(8): r1 c4
+       Thìn(4): r2 c1 |                            | Dậu(9): r2 c4
+       Mão(3): r3 c1 |                             | Tuất(10): r3 c4
+       Dần(2): r4 c1 | Sửu(1): r4 c2 | Tý(0): r4 c3 | Hợi(11): r4 c4
+    */
+    const PALACE_POS = [
+      { chiIdx: 5,  row: 1, col: 1 }, // Tỵ
+      { chiIdx: 6,  row: 1, col: 2 }, // Ngọ
+      { chiIdx: 7,  row: 1, col: 3 }, // Mùi
+      { chiIdx: 8,  row: 1, col: 4 }, // Thân
+      { chiIdx: 4,  row: 2, col: 1 }, // Thìn
+      { chiIdx: 9,  row: 2, col: 4 }, // Dậu
+      { chiIdx: 3,  row: 3, col: 1 }, // Mão
+      { chiIdx: 10, row: 3, col: 4 }, // Tuất
+      { chiIdx: 2,  row: 4, col: 1 }, // Dần
+      { chiIdx: 1,  row: 4, col: 2 }, // Sửu
+      { chiIdx: 0,  row: 4, col: 3 }, // Tý
+      { chiIdx: 11, row: 4, col: 4 }  // Hợi
     ];
 
-    let activePalaceChi = `Thìn`;
+    const SAMPLE_PALACES = {
+      4: {
+        chi: `Thìn`, name: `Mệnh`, can: `Bính`, daiVan: `5–14`,
+        chinhTinh: `Thất Sát (V)`,
+        phuTinh: `Hoa Cái, Thiên Khôi, Long Trì, Quan Đới, Thiên La`,
+        tuanTriet: `Không Tuần/Triệt`,
+        tamHop: [0, 8], xung: 10,
+        essay: [
+          `Cung Mệnh an tại Bính Thìn (Thổ Ngũ Cục – Thìn Thiên La) có <strong>Thất Sát</strong> vượng địa tọa thủ, hợp thành bộ <strong>Sát – Phá – Tham</strong> trong tam hợp Thân–Tý–Thìn (Thủy cục). Thất Sát là dũng tinh mang khí chất độc lập, quyết liệt, giàu bản lĩnh khai phá; khi đi cùng <strong>Hoa Cái</strong> tại bản cung (hợp với Hoa Cái tại Điền Trạch Mùi tạo thế <em>Song Hoa Cái</em>) cùng <strong>Thiên Khôi</strong> và <strong>Long Trì</strong>, cái uy của Thất Sát được tiết chế thành chiều sâu học thuật, trực giác sắc bén và phong thái đĩnh đạc khác biệt.`,
+          `Cung Mệnh tại Thìn xung chiếu trực diện <strong>Thiên Phủ</strong> ở Tuất (cách <em>Sát Phủ đối chiếu</em>) giúp đương số dù nội tâm thích tự do và suy tư độc lập vẫn có điểm tựa vững chắc về trật tự và giá trị thực tế. Giai đoạn tiền vận 5–14 tuổi thuộc thế Sát tinh rèn luyện tính tự chủ sớm, đặt nền cho hành trình bứt phá mạnh mẽ khi bước vào trung vận.`
+        ]
+      },
+      3: {
+        chi: `Mão`, name: `Huynh Đệ`, can: `Ất`, daiVan: `115–124`,
+        chinhTinh: `Thái Dương (V) · Thiên Lương (V)`,
+        phuTinh: `Đào Hoa, Thiên Hỷ, Quốc Ấn, Mộc Dục`,
+        tuanTriet: `Gặp Triệt`,
+        tamHop: [7, 11], xung: 9,
+        essay: [
+          `Cung Huynh Đệ tại Mão có bộ <strong>Nhật Lương</strong> vượng địa (Thái Dương – Thiên Lương) hội Đào Hoa, Thiên Hỷ và Quốc Ấn, đồng thời chịu tác động của <strong>Triệt Lộ Không Vong</strong>. Thái Dương – Thiên Lương tại Mão (Nhật xuất Lôi Môn) là cách cục quang minh chính đại, cho thấy anh chị em hoặc bạn bè thân thiết ngang hàng có học thức cao, trọng danh dự và có tài năng nổi trội.`,
+          `Tuy nhiên, sự án ngữ của Triệt tại Mão làm giảm độ gắn bó thường trực về mặt địa lý (anh em dễ mỗi người một phương lập nghiệp tự chủ), nhưng khi cần thiết vẫn giữ sự hỗ trợ có chừng mực và tôn trọng lẫn nhau.`
+        ]
+      },
+      2: {
+        chi: `Dần`, name: `Phu Thê`, can: `Giáp`, daiVan: `105–114`,
+        chinhTinh: `Vũ Khúc (Đ) · Thiên Tướng (M)`,
+        phuTinh: `Văn Xương, Thiên Mã, Cô Thần, Trường Sinh`,
+        tuanTriet: `Gặp Triệt`,
+        tamHop: [6, 10], xung: 8,
+        essay: [
+          `Cung Phu Thê đóng tại Dần có cặp sao <strong>Vũ Khúc – Thiên Tướng</strong> miếu đắc, hội cùng <strong>Văn Xương</strong> và <strong>Thiên Mã</strong> nhưng gặp <strong>Triệt</strong> án ngữ. Bộ Vũ Tướng tại Dần chủ về người bạn đời có năng lực quản trị tài chính tốt, tính cách thẳng thắn, đoan chính, trọng chữ tín và có tư duy thực tế bù đắp cho nét bay bổng nội tâm của đương số.`,
+          `Do có sự hiện diện của <strong>Triệt</strong> và <strong>Cô Thần</strong>, đường hôn nhân khuyên nên kết hợp muộn (sau 28–30 tuổi) để tình cảm đủ độ chín chắn, tránh va chạm vì tính cách cứng cỏi của cả hai phía (Thất Sát gặp Vũ Tướng).`
+        ]
+      },
+      1: {
+        chi: `Sửu`, name: `Tử Tức`, can: `Quý`, daiVan: `95–104`,
+        chinhTinh: `Thiên Đồng (H) · Cự Môn (H)`,
+        phuTinh: `Hóa Quyền (Cự), Kình Dương, Dưỡng`,
+        tuanTriet: `Không`,
+        tamHop: [5, 9], xung: 7,
+        essay: [
+          `Cung Tử Tức tại Sửu có bộ <strong>Thiên Đồng – Cự Môn</strong> tọa thủ và đặc biệt được <strong>Cự Môn Hóa Quyền</strong> theo Thiên Can năm Quý kích hoạt. Bộ Đồng Cự ở Sửu Mùi thường ví như viên ngọc cần mài giũa qua đối thoại và kỷ luật; khi có Hóa Quyền trợ lực, con cái hoặc thế hệ học trò – cộng sự trẻ về sau là những người có khẩu tài sắc bén, cá tính độc lập và ý chí tự khẳng định cao.`,
+          `Cần lưu ý sự có mặt của Kình Dương nhắc nhở việc giáo dục lớp trẻ nên dùng lý lẽ ôn hòa thay vì áp đặt mệnh lệnh cứng nhắc.`
+        ]
+      },
+      0: {
+        chi: `Tý`, name: `Tài Bạch (Thân)`, can: `Nhâm`, daiVan: `85–94`,
+        chinhTinh: `Tham Lang (V)`,
+        phuTinh: `Hóa Kỵ (Tham), Lộc Tồn, Bác Sĩ, Nguyệt Đức, Thai`,
+        tuanTriet: `Không`,
+        tamHop: [4, 8], xung: 6,
+        essay: [
+          `<strong>Đây là cung Cư Thân (Thân cư Tài Bạch)</strong> — trục trọng tâm từ tuổi 35 trở đi của Trần Minh Hiếu. <strong>Tham Lang</strong> vượng địa tại Tý (cách <em>Phiếm Thủy Đào Hoa</em>) lại gặp <strong>Tham Lang Hóa Kỵ</strong> theo Can Quý đồng cung <strong>Lộc Tồn</strong> và Bác Sĩ. Đây là cấu trúc tài chính cực kỳ sâu sắc: Tham Lang chủ về tham vọng, đa tài, giao tế và huyền học; khi Hóa Kỵ đi cùng Lộc Tồn lại chuyển hóa thành sự tập trung cao độ, giữ chặt thành quả và kiếm tiền từ chuyên môn ngách hoặc tư vấn chiều sâu.`,
+          `Tuy vậy, Hóa Kỵ tại cung Tài nhắc nhở đương số suốt đời phải minh bạch sổ sách, tránh đầu cơ ngắn hạn theo cảm xúc, lấy chữ tín và tri thức thực chất làm gốc để giữ vững Lộc Tồn.`
+        ]
+      },
+      11: {
+        chi: `Hợi`, name: `Tật Ách`, can: `Quý`, daiVan: `75–84`,
+        chinhTinh: `Thái Âm (M)`,
+        phuTinh: `Thiên Không, Hỏa Tinh, Bạch Hổ, Tuyệt`,
+        tuanTriet: `Gặp Tuần`,
+        tamHop: [3, 7], xung: 5,
+        essay: [
+          `Cung Tật Ách tại Hợi có <strong>Thái Âm miếu địa</strong> tạo nên đại cách <em>Nguyệt Lãng Thiên Môn</em> (Trăng sáng cổng Trời), lại có <strong>Tuần</strong> điều tiết bớt sát khí của Hỏa Tinh – Bạch Hổ. Theo Tử Vi Đẩu Số, Thái Âm sáng tại cung Tật là phúc tinh hóa giải tai ách rất mạnh, giúp đương số thường gặp may mắn tìm đúng thầy đúng thuốc khi đau yếu.`,
+          `Xét đối chiếu với Bát Tự Quý Thủy nhược và y lý Tạng Phủ (Zang Fu), Hỏa Tinh kết hợp Thiên Không tại cung Thủy Hợi lưu ý cần giữ nhịp sinh hoạt điều độ, bảo vệ thận thủy và tránh thức khuya gây hao âm huyết.`
+        ]
+      },
+      10: {
+        chi: `Tuất`, name: `Thiên Di`, can: `Nhâm`, daiVan: `65–74`,
+        chinhTinh: `Thiên Phủ (M)`,
+        phuTinh: `Hồng Loan, Đà La, Thiên Hình, Mộ`,
+        tuanTriet: `Gặp Tuần`,
+        tamHop: [2, 6], xung: 4,
+        essay: [
+          `Cung Thiên Di đóng tại Tuất có <strong>Thiên Phủ miếu địa</strong> tọa thủ đối xung với Thất Sát tại Mệnh, đồng cung <strong>Hồng Loan</strong> và <strong>Tuần</strong>. Ra ngoài xã hội, đương số dễ tạo ấn tượng chững chạc, đáng tin cậy, có duyên gặp gỡ người có thực lực tài chính hoặc môi trường tổ chức quy củ nâng đỡ.`,
+          `Sự hiện diện của Đà La và Thiên Hình tại Tuất khuyên khi đi xa hoặc ký kết hợp đồng ở môi trường mới cần đọc kỹ điều khoản, giữ tác phong thận trọng trước các thủ tục pháp lý.`
+        ]
+      },
+      9: {
+        chi: `Dậu`, name: `Nô Bộc`, can: `Tân`, daiVan: `55–64`,
+        chinhTinh: `Vô Chính Diệu`,
+        phuTinh: `Văn Khúc, Địa Không, Quả Tú, Tử`,
+        tuanTriet: `Không`,
+        tamHop: [1, 5], xung: 3,
+        essay: [
+          `Cung Nô Bộc tại Dậu là cung <strong>Vô Chính Diệu</strong> mượn bộ sao <strong>Thái Dương – Thiên Lương</strong> từ cung Huynh Đệ (Mão) chiếu sang, hội Văn Khúc, Địa Không và Quả Tú. Mạng lưới giao tiếp tuy có nhiều người giỏi văn chương, học thuật nhưng số lượng bạn tâm giao thực sự không nhiều.`,
+          `Cấu trúc Địa Không – Quả Tú khuyên đương số nên chọn lọc bạn bè theo chiều sâu tri thức và giữ ranh giới rành mạch trong chuyện tiền bạc chung.`
+        ]
+      },
+      8: {
+        chi: `Thân`, name: `Quan Lộc`, can: `Canh`, daiVan: `45–54`,
+        chinhTinh: `Phá Quân (Đ)`,
+        phuTinh: `Hóa Lộc (Phá), Tả Phụ, Thiên Việt, Thiên Quan, Bệnh`,
+        tuanTriet: `Không`,
+        tamHop: [0, 4], xung: 2,
+        essay: [
+          `Cung Quan Lộc đóng tại Thân có <strong>Phá Quân đắc địa</strong> được kích hoạt <strong>Hóa Lộc</strong> theo Thiên Can năm Quý, lại hội <strong>Tả Phụ</strong> và <strong>Thiên Việt</strong> (cùng Thiên Khôi ở Mệnh tạo thành cách Khôi Việt quý nhân). Phá Quân Hóa Lộc ở Quan Lộc là động lực cải cách, sáng tạo, tiên phong mở đường trong các lĩnh vực công nghệ, dữ liệu, kiến trúc hệ thống hoặc cố vấn chuyển đổi.`,
+          `Phú cổ viết khi Phá Quân gặp Hóa Lộc và Tả Phụ sẽ biến tính phá tán thành năng lực tái thiết có tổ chức, càng làm việc trong môi trường đổi mới nhanh càng dễ lập công danh.`
+        ]
+      },
+      7: {
+        chi: `Mùi`, name: `Điền Trạch`, can: `Kỷ`, daiVan: `35–44`,
+        chinhTinh: `Vô Chính Diệu`,
+        phuTinh: `Thái Tuế, Hoa Cái (2), Hữu Bật, Suy`,
+        tuanTriet: `Không`,
+        tamHop: [3, 11], xung: 1,
+        essay: [
+          `Cung Điền Trạch tại Mùi trùng với Địa Chi năm sinh <strong>Quý Mùi</strong>, nơi <strong>Thái Tuế</strong> bản mệnh ngự trị cùng <strong>Hữu Bật</strong> và <strong>Hoa Cái</strong> (tạo thế <em>Song Hoa Cái</em> với Mệnh Thìn). Cung Điền mượn bộ <strong>Đồng Cự Hóa Quyền</strong> từ Sửu chiếu sang, cho thấy không gian sống gắn liền với sách vở, nghiên cứu, sự trang nghiêm và tính riêng tư cao.`,
+          `Đại vận 35–44 tuổi đi qua cung Điền Trạch (Kỷ Mùi) là giai đoạn trọng tâm để xây dựng cơ ngơi ổn định và tích lũy bất động sản dài hạn.`
+        ]
+      },
+      6: {
+        chi: `Ngọ`, name: `Phúc Đức`, can: `Mậu`, daiVan: `25–34`,
+        chinhTinh: `Tử Vi (M)`,
+        phuTinh: `Tang Môn, Thiên Mã (lưu), Đế Vượng`,
+        tuanTriet: `Không`,
+        tamHop: [2, 10], xung: 0,
+        essay: [
+          `Cung Phúc Đức tại Ngọ sở hữu Đế tinh <strong>Tử Vi miếu địa</strong> (cách cục tôn quý bậc nhất trong Tử Vi Đẩu Số) hội Tam hợp Vũ Tướng (Dần) – Thiên Phủ (Tuất) tạo thành thế <strong>Tử Phủ Vũ Tướng</strong> rực rỡ chiếu về Phúc và Thân! Điều này chứng tỏ nền tảng phúc phần dòng họ, tâm linh và sức nâng đỡ vô hình của đương số cực kỳ vững vàng.`,
+          `Đây chính là <strong>Đại vận 25–34 tuổi</strong> sắp tới (khởi đầu ngay từ năm 2027 Đinh Mùi). Dù có Tang Môn khiến nội tâm đôi lúc hay lo xa, nhưng chính uy lực Tử Vi cư Ngọ sẽ giúp Trần Minh Hiếu quy tụ được nhân lực và từng bước định hình vị thế trưởng thành.`
+        ]
+      },
+      5: {
+        chi: `Tỵ`, name: `Phụ Mẫu`, can: `Đinh`, daiVan: `15–24`,
+        chinhTinh: `Thiên Cơ (B)`,
+        phuTinh: `Địa Kiếp, Linh Tinh, Lâm Quan`,
+        tuanTriet: `Không`,
+        tamHop: [1, 9], xung: 11,
+        essay: [
+          `Cung Phụ Mẫu đóng tại Tỵ có <strong>Thiên Cơ</strong> (trí tuệ, sự khéo léo, tính toán) đi cùng Địa Kiếp và Linh Tinh. Cha mẹ là những người suy nghĩ nhanh nhạy, nhiều toan tính lo toan cho gia đình nhưng cuộc sống trải qua không ít biến động và áp lực.`,
+          `Đây là <strong>Đại vận 15–24 tuổi</strong> (kết thúc vào năm 2026 Bính Ngọ 24 tuổi mụ): giai đoạn học tập, thử nghiệm nhiều hướng đi trí tuệ (Thiên Cơ) xen lẫn những va vấp bất ngờ (Linh Kiếp) giúp tôi luyện bản lĩnh Thất Sát tại Mệnh.`
+        ]
+      }
+    };
 
-    function renderHieuTuViGrid() {
-      const grid = document.getElementById(`hieu-tuvi-grid`);
-      if (!grid) return;
+    let selectedPalaceChi = 4; // Mặc định chọn Cung Mệnh (Thìn)
 
-      const centerHtml = `
-        <div class="tuvi-center">
-          <div>
-            <span class="coord-label">Thiên Bàn · Lá Số Mẫu</span>
-            <h3 class="tuvi-center-title">Trần Minh Hiếu</h3>
-          </div>
-          <div class="tuvi-center-meta">
-            <div><strong>Dương lịch:</strong> <span class="mono-val">29/07/2003 · Giờ Thìn</span></div>
-            <div><strong>Âm lịch:</strong> <span class="mono-val">01/07 Quý Mùi · Âm Nam</span></div>
-            <div><strong>Bản mệnh:</strong> Dương Liễu Mộc · <strong>Thổ Ngũ Cục</strong></div>
-            <div><strong>Mệnh / Thân:</strong> Mệnh Thìn · Thân cư Tài Bạch (Tý)</div>
-            <div><strong>Tứ Hóa (Quý):</strong> Phá Lộc · Cự Quyền · Âm Khoa · Tham Kỵ</div>
-          </div>
-          <div class="badge badge-brass" style="align-self:start;">Nhấp từng cung để phân tích</div>
-        </div>
-      `;
+    function renderTuViBoard() {
+      const board = document.getElementById(`tuvi-board`);
+      if (!board) return;
 
-      const cellsHtml = HIEU_PALACES.map(p => {
-        const isActive = p.chi === activePalaceChi;
-        const hoaTag = p.hoa
-          ? `<span class="star-hoa ${p.hoa.includes(`Lộc`) || p.hoa.includes(`Khoa`) ? `is-good` : ``}">${p.hoa}</span>`
-          : ``;
-        return `
-          <button type="button"
-            class="palace-cell ${isActive ? `is-active` : ``}"
-            style="grid-column:${p.gridCol};grid-row:${p.gridRow};"
-            onclick="selectHieuPalace('${p.chi}')">
+      const selectedData = SAMPLE_PALACES[selectedPalaceChi];
+      const highlightSet = new Set(selectedData ? [...selectedData.tamHop, selectedData.xung] : []);
+
+      let html = ``;
+      for (let i = 0; i < PALACE_POS.length; i++) {
+        const pos = PALACE_POS[i];
+        const p = SAMPLE_PALACES[pos.chiIdx];
+        const isSel = pos.chiIdx === selectedPalaceChi;
+        const isRel = highlightSet.has(pos.chiIdx);
+        const cls = `palace-cell${isSel ? ` active` : ``}${!isSel && isRel ? ` related-tamhop` : ``}`;
+        html += `
+          <button type="button" class="${cls}" style="grid-row:${pos.row}; grid-column:${pos.col};" onclick="selectPalace(${pos.chiIdx})" aria-pressed="${isSel}">
             <div class="palace-top">
               <span class="palace-name">${p.name}</span>
-              <span>${p.chi}</span>
+              <span class="palace-chi">${p.can} ${p.chi}</span>
             </div>
-            <div class="palace-stars">
-              <span class="star-major">${p.major.join(` · `)}</span>
-              <span class="star-sub">${p.subs.join(`, `)}</span>
-              ${hoaTag}
-            </div>
-            <div class="palace-foot">
-              <span>${p.isMenh ? `CỤC THỔ 5` : p.isThan ? `CƯ THÂN` : `CUNG`}</span>
-              <span>${p.age}</span>
+            <div class="palace-main-stars">${p.chinhTinh}</div>
+            <div class="palace-sub-stars">${p.phuTinh}</div>
+            <div class="palace-footer">
+              <span>ĐV ${p.daiVan}</span>
+              <span>${p.tuanTriet === `Không` ? `` : p.tuanTriet}</span>
             </div>
           </button>
         `;
-      }).join(``);
-
-      grid.innerHTML = cellsHtml + centerHtml;
-      updatePalaceInspector();
-    }
-
-    function selectHieuPalace(chi) {
-      activePalaceChi = chi;
-      renderHieuTuViGrid();
-    }
-
-    function updatePalaceInspector() {
-      const p = HIEU_PALACES.find(item => item.chi === activePalaceChi) || HIEU_PALACES[4];
-      const titleEl = document.getElementById(`insp-title`);
-      const tagsEl = document.getElementById(`insp-tags`);
-      const bodyEl = document.getElementById(`insp-body`);
-      const relEl = document.getElementById(`insp-relation`);
-
-      if (titleEl) titleEl.textContent = `${p.name} · Cung ${p.chi}`;
-      if (tagsEl) {
-        const tags = [
-          `<span class="badge badge-brass">${p.major.join(` · `)}</span>`,
-          `<span class="badge">Đại vận ${p.age}</span>`
-        ];
-        if (p.hoa) {
-          const cls = (p.hoa.includes(`Lộc`) || p.hoa.includes(`Khoa`)) ? `badge-mint` : `badge-coral`;
-          tags.push(`<span class="badge ${cls}">${p.hoa}</span>`);
-        }
-        tagsEl.innerHTML = tags.join(``);
       }
-      if (bodyEl) bodyEl.textContent = p.desc;
-      if (relEl) relEl.textContent = p.rel;
-    }
 
-    function renderHieuPythaGrid() {
-      const container = document.getElementById(`hieu-pytha-grid`);
-      if (!container) return;
-      // 29/07/2003 -> non-zero digits: 2, 9, 7, 2, 3
-      const layout = [
-        { num: 3, val: `3`, note: `Trí nhớ` },
-        { num: 6, val: ``, note: `Sáng tạo` },
-        { num: 9, val: `9`, note: `Lý tưởng` },
-        { num: 2, val: `22`, note: `Trực giác` },
-        { num: 5, val: `(ĐĐ 5)`, note: `Tự do` },
-        { num: 8, val: ``, note: `Thực thi` },
-        { num: 1, val: ``, note: `Bản ngã` },
-        { num: 4, val: ``, note: `Kỷ luật` },
-        { num: 7, val: `7`, note: `Chiêm nghiệm` }
-      ];
-      container.innerHTML = layout.map(cell => {
-        const filled = cell.val && !cell.val.startsWith(`(`);
-        return `
-          <div class="pytha-cell ${filled ? `is-filled` : ``}">
-            <div class="${filled ? `pytha-digits` : `pytha-empty`}">${cell.val || cell.num}</div>
-            <div style="font-size:0.68rem;color:var(--on-surface-variant);">${cell.note}</div>
+      html += `
+        <div class="tuvi-center">
+          <span class="coord-label">Thiên Bàn · Hồ Sơ Nghiên Cứu</span>
+          <h3>Trần Minh Hiếu</h3>
+          <div class="tuvi-center-meta">
+            <div>Dương lịch: <strong>29/07/2003</strong> · Giờ <strong>Bính Thìn</strong></div>
+            <div>Âm lịch: <strong>01/07/Quý Mùi</strong> · <strong>Âm Nam</strong></div>
+            <div>Bản Mệnh: <strong>Dương Liễu Mộc</strong> · Cục: <strong>Thổ Ngũ Cục</strong></div>
+            <div>Chủ Mệnh: <strong>Liêm Trinh</strong> · Chủ Thân: <strong>Văn Xương</strong></div>
+            <div>Tứ Hóa (Quý): <strong>Phá Lộc · Cự Quyền · Âm Khoa · Tham Kỵ</strong></div>
+            <div>Đại vận: <strong>15–24 tại Tỵ (Phụ Mẫu) → 25–34 tại Ngọ (Tử Vi)</strong></div>
           </div>
-        `;
-      }).join(``);
+        </div>
+      `;
+
+      board.innerHTML = html;
+      renderPalaceDetail();
     }
 
-    function renderHieuElementsChart() {
-      const canvas = document.getElementById(`hieuElementsChart`);
-      if (!canvas || typeof Chart === `undefined`) return;
-      const styles = getComputedStyle(document.documentElement);
-      const cBrass = styles.getPropertyValue(`--data-1`).trim();
-      const cSky = styles.getPropertyValue(`--data-2`).trim();
-      const cMint = styles.getPropertyValue(`--data-3`).trim();
-      const cCoral = styles.getPropertyValue(`--data-4`).trim();
-      const cCtx = styles.getPropertyValue(`--data-context`).trim();
-      const cText = styles.getPropertyValue(`--on-surface-variant`).trim();
-      const cGrid = styles.getPropertyValue(`--outline-variant`).trim();
+    function selectPalace(chiIdx) {
+      selectedPalaceChi = chiIdx;
+      renderTuViBoard();
+    }
 
-      // Tứ trụ: Quý(Thủy) Mùi(Thổ) - Kỷ(Thổ) Mùi(Thổ) - Quý(Thủy) Mão(Mộc) - Bính(Hỏa) Thìn(Thổ)
-      // Including hidden stems (Tàng can): Thổ 4 (dominant), Thủy 2 + tàng tại Thìn (2.5), Mộc 1 + tàng tại Mùi/Mùi/Thìn (2.2), Hỏa 1 + tàng tại Mùi/Mùi (1.8), Kim 0 lộ (0.2 -> Dụng thần thiếu!)
-      new Chart(canvas, {
+    function renderPalaceDetail() {
+      const pane = document.getElementById(`palace-detail`);
+      if (!pane) return;
+      const p = SAMPLE_PALACES[selectedPalaceChi];
+      if (!p) return;
+      const tamHopNames = p.tamHop.map(idx => `${SAMPLE_PALACES[idx].name} (${CHI[idx]})`).join(` – `);
+      const xungName = `${SAMPLE_PALACES[p.xung].name} (${CHI[p.xung]})`;
+
+      pane.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:start; gap:var(--space-sm); flex-wrap:wrap;">
+          <div>
+            <span class="coord-label">Chi tiết Cung · Địa bàn ${p.can} ${p.chi}</span>
+            <h3>Cung ${p.name}</h3>
+          </div>
+          <span class="badge badge-brass">Đại vận ${p.daiVan} tuổi</span>
+        </div>
+        <div class="observation-well" style="display:grid; gap:6px; font-size:0.86rem;">
+          <div><strong>Chính tinh:</strong> <span style="color:var(--primary);">${p.chinhTinh}</span></div>
+          <div><strong>Phụ tinh tiêu biểu:</strong> ${p.phuTinh}</div>
+          <div><strong>Tuần / Triệt:</strong> ${p.tuanTriet}</div>
+          <div><strong>Tam hợp chiếu:</strong> <span style="color:var(--tertiary);">${tamHopNames}</span></div>
+          <div><strong>Xung chiếu trực diện:</strong> <span style="color:var(--tertiary);">${xungName}</span></div>
+        </div>
+        <div class="palace-detail-body">
+          ${p.essay.map(para => `<p>${para}</p>`).join(``)}
+        </div>
+      `;
+    }
+
+    function initWuXingChart() {
+      const canvas = document.getElementById(`wuxingChart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+      const ctx = canvas.getContext(`2d`);
+      if (!ctx) return;
+
+      const styles = getComputedStyle(document.documentElement);
+      const c1 = styles.getPropertyValue(`--data-1`).trim() || `#dfaa5b`;
+      const c2 = styles.getPropertyValue(`--data-2`).trim() || `#7cc4e8`;
+      const c3 = styles.getPropertyValue(`--data-3`).trim() || `#52d19c`;
+      const c4 = styles.getPropertyValue(`--data-4`).trim() || `#e07a5f`;
+      const c5 = styles.getPropertyValue(`--data-5`).trim() || `#b894e6`;
+      const cTick = styles.getPropertyValue(`--on-surface-variant`).trim() || `#9ba8bf`;
+      const cGrid = styles.getPropertyValue(`--outline-variant`).trim() || `#21304d`;
+
+      new Chart(ctx, {
         type: `bar`,
         data: {
-          labels: [`Thổ (Quan/Sát)`, `Thủy (Nhật Chủ)`, `Mộc (Thực/Thương)`, `Hỏa (Tài Tinh)`, `Kim (Ấn · Dụng Thần)`],
+          labels: [`Thổ (Mùi, Thìn, Kỷ)`, `Thủy (2 Quý)`, `Mộc (Mão)`, `Hỏa (Bính, Đinh ẩn)`, `Kim (Canh, Tân ẩn)`],
           datasets: [{
-            label: `Cường độ Ngũ Hành (điểm quy đổi Can Chi & Tàng Can)`,
-            data: [4.2, 2.5, 2.2, 1.8, 0.2],
-            backgroundColor: [cBrass, cSky, cMint, cCoral, cCtx],
-            borderWidth: 0,
+            label: `Tỷ trọng Khí Ngũ Hành trong Tứ Trụ (%)`,
+            data: [38, 22, 16, 14, 10],
+            backgroundColor: [c1, c2, c3, c4, c5],
+            borderColor: [c1, c2, c3, c4, c5],
+            borderWidth: 1,
             borderRadius: 4
           }]
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          indexAxis: `y`,
           plugins: {
-            legend: { display: false },
+            legend: {
+              display: false
+            },
             tooltip: {
               callbacks: {
-                label: (ctx) => ` Điểm lực: ${ctx.parsed.x} / 5.0`
+                label: function(context) {
+                  return `${context.parsed.y}% tổng lực lượng Bát Tự`;
+                }
               }
             }
           },
           scales: {
             x: {
-              min: 0,
-              max: 5,
-              grid: { color: cGrid },
-              ticks: { color: cText, font: { family: `JetBrains Mono` } }
+              ticks: { color: cTick, font: { family: `JetBrains Mono`, size: 11 } },
+              grid: { color: cGrid }
             },
             y: {
-              grid: { display: false },
-              ticks: { color: cText, font: { family: `Plus Jakarta Sans`, size: 12 } }
+              beginAtZero: true,
+              max: 50,
+              ticks: {
+                color: cTick,
+                font: { family: `JetBrains Mono`, size: 11 },
+                callback: function(v) { return v + `%`; }
+              },
+              grid: { color: cGrid }
             }
           }
         }
       });
     }
 
-    // =========================================================================
-    // 4. ENCYCLOPEDIA DATA (GROUNDED IN ALL USER SOURCES)
-    // =========================================================================
-    const ENCYCLOPEDIA = [
+    /* =========================================================================
+       6. PHÂN KHU 3: BÁCH KHOA TOÀN THƯ HUYỀN HỌC ĐA MÔN (24 MỤC / 10 CHUYÊN MỤC)
+       ========================================================================= */
+    const ENCY_CATEGORIES = [
+      `Tất cả`,
+      `Ngũ Thuật & Kinh Dịch`,
+      `Tử Vi Đẩu Số`,
+      `Hermetic/Qabalah/Runes`,
+      `Bát Tự`,
+      `Thần Số Học`,
+      `Tam Thức`,
+      `Đạo Giáo & Mật Tông`,
+      `Chiêm Tinh Học`,
+      `Tarot & Clow/Lenormand`,
+      `Dược Thảo & Y Học`
+    ];
+
+    const ENCY_ENTRIES = [
       {
-        cat: `Tử Vi Đẩu Số`,
-        badge: `Mệnh Lý · 14 Chính Tinh`,
-        title: `Cách Cục Sát – Phá – Tham & Thất Sát Tại Thìn`,
-        body: `Bộ ba Thất Sát, Phá Quân, Tham Lang luôn hợp thành tam hợp Mệnh – Tài – Quan, chủ về hành động, khai phá và biến động. Khi Thất Sát tọa Thìn (Thiên La Địa Võng), nội lực độc lập càng mạnh; nếu phối hợp Tử Vi tại Phúc Đức (Ngọ) sẽ giữ được đạo lý cốt lõi giữa sóng gió.`,
-        source: `Tử Vi Đẩu Số · Cổ Thư Thực Hành`
+        id: 1,
+        cat: `Ngũ Thuật & Kinh Dịch`,
+        title: `1. Hệ thống Ngũ Thuật Đông phương (Sơn – Y – Mệnh – Bốc – Tướng)`,
+        badge: `Nền tảng Phân loại`,
+        body: `Trong truyền thống học thuật Á Đông, toàn bộ tri thức huyền học và dưỡng sinh được quy hoạch vào năm nhánh gọi là Ngũ Thuật: Sơn (tu luyện nội đan, khí công, thiền định), Y (chẩn trị tạng phủ, châm cứu, dược thảo), Mệnh (Tử Vi, Bát Tự dùng thời gian sinh để dự trắc quỹ đạo đời người), Bốc (Kinh Dịch, Lục Hào, Kỳ Môn, Đại Lục Nhâm dùng thời khắc phát sinh nghi vấn để giải đáp sự việc cụ thể) và Tướng (nhân tướng, thủ tướng, phong thủy địa lý).`,
+        mechanism: `Mệnh luận tính bất biến của tiên thiên (thời điểm chào đời), Bốc luận tính biến dịch tại thời điểm hiện hữu, còn Sơn và Y đóng vai trò chuyển hóa nội khí để cải thiện chất lượng vận trình.`,
+        example: `Cùng gặp hạn tài chính trong Mệnh (Tử Vi), người biết dùng Bốc (gieo quẻ Kinh Dịch) xác định thời điểm cắt lỗ, đồng thời dùng Y và Sơn giữ tâm thần ổn định sẽ giảm thiểu tổn thất thực tế.`,
+        source: `Hệ thống Ngũ Thuật cổ điển & Kinh Dịch Tường Giải`
       },
       {
-        cat: `Tử Vi Đẩu Số`,
-        badge: `Mệnh Lý · Tứ Hóa`,
-        title: `Tham Lang Hóa Kỵ Tại Tý (Can Quý)`,
-        body: `Theo bảng Tứ Hóa Can Quý (Phá Cự Âm Tham), Tham Lang mang Hóa Kỵ. Tham Lang vốn chủ đào hoa, đa dục và tham vọng vật chất; Hóa Kỵ ép dòng năng lượng này thu liễm vào chiều sâu nghiên cứu hoặc kỷ luật tài chính, cảnh báo không nên đầu cơ cảm tính.`,
-        source: `Tử Vi Đẩu Số · Chú Giải Tứ Hóa`
+        id: 2,
+        cat: `Ngũ Thuật & Kinh Dịch`,
+        title: `2. Nguyên lý Toán Nhị Phân 0–1 & Bát Quái Tiên Thiên`,
+        badge: `Cấu trúc Dịch học`,
+        body: `Chuỗi vạch đứt (Âm = 0) và vạch liền (Dương = 1) trong Kinh Dịch tạo nên hệ đếm nhị phân 3 bit cho Bát Quái (từ 000 = Khôn [0] đến 111 = Càn [7]) và 6 bit cho 64 Quẻ (từ 0 đến 63). Các cặp quẻ đối xứng trên vòng Tiên Thiên luôn có tổng giá trị nhị phân bằng 7: Khôn(0)–Càn(7), Cấn(1)–Đoài(6), Khảm(2)–Ly(5), Tốn(3)–Chấn(4).`,
+        mechanism: `Mỗi hào tăng thêm một tầng từ Thái Cực → Lưỡng Nghi → Tứ Tượng → Bát Quái mô hình hóa 8 trạng thái vật lý tự nhiên: Trời, Đất, Nước, Lửa, Núi, Đầm, Gió, Sấm. Đây chính là tiền đề toán học từng gây kinh ngạc cho triết gia Leibniz thế kỷ 17.`,
+        example: `Quẻ Tốn (011 = gió) chồng lên nhau thành quẻ Thuần Tốn (Tùy phong Tốn): Chu Hy và Trình Di giảng là trên dưới cùng thuận theo lẽ phải, người lãnh đạo nhắc lại mệnh lệnh hợp lòng dân thì chính sự tự thông.`,
+        source: `Kinh Dịch và Nguyên Lí Toán Nhị Phân; Kinh Dịch Ngô Tất Tố`
       },
       {
+        id: 3,
+        cat: `Ngũ Thuật & Kinh Dịch`,
+        title: `3. Lục Hào & Phương pháp Tượng Số trong Kinh Dịch Bốc Phệ`,
+        badge: `Dự trắc Sự việc`,
+        body: `Khác với lối giải nghĩa văn từ thuần túy của Nho gia, Bốc Dịch (Tăng San Bốc Dịch) gắn Địa Chi, Ngũ Hành và Lục Thân (Phụ Mẫu, Huynh Đệ, Tử Tôn, Thê Tài, Quan Quỷ) vào 6 hào của một quẻ. Hào Thế đại diện cho người hỏi, hào Ứng đại diện cho đối tượng hoặc sự việc đang xét.`,
+        mechanism: `Nhật Thần (ngày gieo quẻ) và Nguyệt Kiến (tháng gieo quẻ) đóng vai trò thước đo cường độ vượng suy. Hào động (6 hoặc 9) biến sang quẻ Biến để chỉ ra kết cục tương lai thông qua quy luật sinh, khắc, hợp, xung, tuần không và nhập mộ.`,
+        example: `Khi cầu tài, nếu hào Thê Tài vượng được Tử Tôn động sinh trợ thì nguồn thu bền vững; ngược lại nếu Huynh Đệ động khắc Tài thì báo hiệu cạnh tranh hoặc hao tổn vốn.`,
+        source: `Kinh Dịch – Tăng San Bốc Dịch`
+      },
+      {
+        id: 4,
         cat: `Tử Vi Đẩu Số`,
-        badge: `Phép An Sao`,
-        title: `Quy Tắc An Mệnh, An Thân & Tính Ngũ Hành Cục`,
-        body: `Khởi tháng Giêng tại cung Dần đếm thuận đến tháng sinh Âm lịch; từ cung đó lấy giờ Tý đếm nghịch đến giờ sinh để an Mệnh, đếm thuận đến giờ sinh để an Thân. Ngũ Hành Cục (Thủy 2, Mộc 3, Kim 4, Thổ 5, Hỏa 6) xác định từ Nạp Âm của Can Chi cung Mệnh.`,
+        title: `4. Cấu trúc Tử Vi Đẩu Số: Đế Tinh Tử Vi & Bộ Tử Phủ Vũ Tướng`,
+        badge: `Chính tinh Bắc Đẩu`,
+        body: `Theo Tử Vi Đẩu Số Toàn Thư, sao Tử Vi thuộc hành Thổ, là chủ tinh cai quản quan tước và khả năng điều phối toàn cục. Sao này không có hãm địa vì tự mang khả năng giải cứu, nhưng hữu dụng hay cô lập phụ thuộc hoàn toàn vào việc có "bách quan triều củng" (Tả Phụ, Hữu Bật, Văn Xương, Văn Khúc, Khôi Việt) hay bị Kình Dương, Đà La, Hỏa, Linh vây hãm.`,
+        mechanism: `Khi Tử Vi đóng tại Tý Ngọ được Khoa Quyền Lộc tam phương chiếu gọi là cách "Ngưỡng Diện Triều Đẩu"; đồng cung Thiên Phủ tại Dần Thân gọi là "Tử Phủ đồng cung". Nếu Tử Vi đi cùng Thất Sát lại gặp Hóa Quyền thì quyền uy chế phục sát khí, công danh hiển đạt.`,
+        example: `Ngược lại, phú cổ cảnh báo: Tử Vi gặp Phá Quân mà thiếu Tả Hữu cát diệu dễ trở nên cực đoan; nếu Tử Vi tọa Mão Dậu gặp Tứ Sát Không Kiếp lại hợp hướng xuất thế, nghiên cứu tâm linh hoặc nghệ thuật thoát tục.`,
+        source: `Tử Vi Đẩu Số Toàn Thư & Phú Đẩu Số`
+      },
+      {
+        id: 5,
+        cat: `Tử Vi Đẩu Số`,
+        title: `5. Nghệ thuật Phi Hóa Tứ Hóa: Công thức A × Sao × B`,
+        badge: `Động lực Học Tử Vi`,
+        body: `Nếu 12 cung và 14 chính tinh là khung xương tĩnh của lá số, thì Tứ Hóa (Lộc – Quyền – Khoa – Kỵ) là dòng điện kích hoạt các mối liên kết nhân quả. Thiên Can riêng của mỗi cung (an theo Ngũ Hổ Độn) sẽ phóng ra 4 tia Phi Hóa gắn vào 4 sao cố định trên bản đồ.`,
+        mechanism: `Công thức chuẩn khi đọc cung A phi Hóa nhập cung B: Bản chất sao × Ý nghĩa cung A (nguồn phát) × Ý nghĩa cung B (nơi nhận). Lộc là ban phát, nuôi dưỡng; Quyền là chi phối, quyết đoán; Khoa là thanh danh, giải ách; Kỵ là chấp trước, món nợ hoặc điểm nghẽn phải giải quyết.`,
+        example: `Nếu cung Phu Thê (A) phi Hóa Kỵ sao Văn Khúc nhập cung Tài Bạch (B), điều đó báo hiệu dễ phát sinh vướng mắc tài chính, giấy tờ vay mượn hoặc bất đồng quan điểm chi tiêu liên quan đến bạn đời.`,
+        source: `Sổ Tay Tử Vi Tứ Hóa: Ý nghĩa Phi Hóa 14 Chính Tinh`
+      },
+      {
+        id: 6,
+        cat: `Tử Vi Đẩu Số`,
+        title: `6. Nguyên lý Tam Hợp – Lục Xung & Tác động Tuần Triệt`,
+        badge: `Hình học Cung vị`,
+        body: `Không một cung Tử Vi nào đứng cô lập. Mỗi cung luôn chịu lực kéo của hai cung Tam Hợp (Thân–Tý–Thìn, Tỵ–Dậu–Sửu, Hợi–Mão–Mùi, Dần–Ngọ–Tuất) và một cung Lục Xung đối diện (Tý–Ngọ, Sửu–Mùi, Dần–Thân, Mão–Dậu, Thìn–Tuất, Tỵ–Hợi).`,
+        mechanism: `Cung Mệnh ví như hạt giống, hai cung Tam Hợp (Quan Lộc, Tài Bạch) là thân cành, còn cung Thiên Di xung chiếu là ánh nắng và gió mưa bên ngoài. Tuần và Triệt đóng vai trò hai van điều tiết: Triệt chặt mạnh ở tiền vận (trước 30 tuổi), Tuần bao bọc âm ỉ suốt đời, có tác dụng đảo ngược ánh sáng cho Nhật Nguyệt hãm địa hoặc kìm hãm Sát Phá Tham quá hung hãn.`,
+        example: `Mệnh Vô Chính Diệu có Tuần hoặc Triệt án ngữ ("Đắc Tam Không") lại có khả năng tiếp thu tinh hoa của cung xung chiếu rất linh hoạt, tạo nên sự sắc sảo khó lường.`,
         source: `Tử Vi Đẩu Số Toàn Thư`
       },
       {
+        id: 7,
+        cat: `Hermetic/Qabalah/Runes`,
+        title: `7. Hội kín Tây phương & Pháp thuật Ứng dụng (Dion Fortune)`,
+        badge: `Western Esotericism`,
+        body: `Trong truyền thống huyền học Tây phương hiện đại, Dion Fortune (tác giả "Esoteric Orders and Their Work" và "Applied Magic") hệ thống hóa cách các hội kín vận hành nghi thức và đào tạo tâm thức. Bà nhấn mạnh huyền học thực thụ không phải sự phục tùng mù quáng mà là quá trình rèn luyện khả năng phân định lý trí song song với trực giác nội tại.`,
+        mechanism: `Thực hành "Applied Magic" đưa biểu tượng Cây Sự Sống (Tree of Life – Qabalah) vào đời sống thường nhật qua thiền quán các Sephiroth, tự vệ tâm linh (psychic self-defense) và chuyển hóa tư tưởng thành hành động đạo đức tĩnh lặng.`,
+        example: `Thay vì tìm kiếm phép màu tách rời thực tại, học viên sử dụng các con đường giữa Malkuth (vật chất) và Yesod (tiềm thức) để cân bằng cảm xúc trước khi bước lên tầng trí tuệ Tiphareth.`,
+        source: `Dion Fortune – Esoteric Orders & Applied Magic`
+      },
+      {
+        id: 8,
+        cat: `Hermetic/Qabalah/Runes`,
+        title: `8. Triết lý Odian Self-Becoming & Cổ tự Runes Bắc Âu`,
+        badge: `Germanic Esotericism`,
+        body: `Khác với mục tiêu hòa tan vào Nhất Thể (Godhead) ở một số truyền thống phương Đông, nhánh huyền học Odian Bắc Âu hướng đến "Self-Deification" — sự thức tỉnh toàn vẹn và duy trì ý thức cá thể độc lập. Hành trình này vận hành qua ba tầng tâm thức cổ ngữ: Óðr (cảm hứng thiêng), Hugr (tư duy khách quan) và Minni (ký ức sâu thẳm của các hình thái nội tâm).`,
+        mechanism: `Thần linh trong mô hình này được hiểu như một phức hợp tư tưởng và cảm xúc mang tính nguyên mẫu (complex of ideas and feelings) mà cá nhân đối thoại để phát triển bản thể tự chủ, tương ứng với 24 ký tự Elder Futhark Runes như những mật mã năng lượng.`,
+        example: `Việc chiêm nghiệm Rune Ansuz gắn liền với hơi thở trí tuệ Óðr, giúp nhà nghiên cứu biến cảm hứng mơ hồ thành cấu trúc ngôn từ khách quan (Hugr).`,
+        source: `Looking For Mr Wednesday: Towards An Odian Philosophical Framework`
+      },
+      {
+        id: 9,
+        cat: `Hermetic/Qabalah/Runes`,
+        title: `9. Biểu tượng học Goetia & Hiện đại hóa Giải mã Nguyên mẫu`,
+        badge: `Lesser Key of Solomon`,
+        body: `Danh lục 72 tinh linh trong Ars Goetia (như Purson, Asmodeus, Vine, Balam, Zagan, Belial) vốn xuất phát từ thư tịch phép thuật thời Trung cổ – Phục hưng. Dưới góc nhìn nghiên cứu học thuật tôn giáo và tâm lý học chiều sâu hiện đại, các thực thể này không được xem theo nghĩa mê tín hù dọa mà như biểu tượng hóa của các xung năng, ẩn ức và tri thức bị "từ chối" (rejected knowledge) khỏi lý tính Khai Sáng.`,
+        mechanism: `Mỗi hình tượng đa diện (ví dụ Asmodeus mang ba đầu Bò – Người – Dê, hay Zagan biến nước thành rượu và biến kẻ ngu thành người khôn) mã hóa bài học về sự chế ngự bản năng động vật (Bò/Dê) bằng ý thức con người để thực hiện thuật giả kim nội tâm.`,
+        example: `Học giả Wouter Hanegraaff chỉ ra trong "Globalization of Esotericism" rằng việc giải mã các thư tịch huyền bí cần tách khỏi lối tái hiện cực đoan để hiểu lịch sử tư tưởng nhân loại.`,
+        source: `Ars Goetia & Wouter Hanegraaff – Globalization of Esotericism`
+      },
+      {
+        id: 10,
         cat: `Bát Tự`,
-        badge: `Tứ Trụ · Thân Vượng Nhược`,
-        title: `Xét Rễ, Đắc Lệnh & Tàng Can Trong Tứ Trụ`,
-        body: `Đánh giá Nhật Chủ không chỉ nhìn Thiên Can lộ xuất mà phải xét Rễ ở Địa Chi (khí chính và khí phụ trong Tàng Can). Ví dụ Nhật Chủ Canh sinh tháng Tỵ tuy không có gốc trực tiếp nhưng Tỵ tàng Canh khí phụ vẫn tính là có rễ; Nhật Chủ Quý sinh tháng Mùi nhờ thủy khố Thìn mà giữ căn.`,
-        source: `Bát Tự Nhập Môn · Chân Minh Metaphysics`
+        title: `10. Lập Biểu đồ Bát Tự theo 24 Tiết Khí & Ngũ Hổ – Ngũ Thử Độn`,
+        badge: `Tứ Trụ Tử Bình`,
+        body: `Điểm tối quan trọng phân biệt Bát Tự (Tứ Trụ) với Tử Vi là Trụ Tháng trong Bát Tự không lấy theo ngày mồng 1 Âm lịch mà lấy chính xác theo 12 Tiết đầu của 24 Tiết khí (Lập Xuân khởi tháng Dần, Kinh Trập khởi Mão, Thanh Minh khởi Thìn…). Chỉ cần sinh lệch thời khắc giao Tiết vài phút, toàn bộ đề cương tháng và Đại Vận 10 năm sẽ đổi khác.`,
+        mechanism: `Từ Thiên Can Năm tính Can Tháng Dần bằng công thức (X × 2) + 1 (Giáp=4… Quý=3 theo bảng quy ước số cuối năm Dương lịch, hoặc phép Ngũ Hổ Độn); từ Thiên Can Ngày tính Can Giờ Tý bằng (X × 2) − 1 (Ngũ Thử Độn). Đại Vận an thuận nghịch dựa vào Âm/Dương của Can Năm kết hợp Giới tính.`,
+        example: `Người sinh 29/07/2003 (trước Lập Thu 08/08) tuy Âm lịch đã bước sang mồng 1 tháng 7, nhưng Tiết khí Bát Tự vẫn nằm trong tháng Kỷ Mùi (Đại Thử), giữ nguyên khí Thổ táo của cuối Hạ.`,
+        source: `Bát Tự Nhập Môn (Đào Duy Thiện Tâm) & Dự Đoán Theo Tứ Trụ (Thiệu Vỹ Hoa)`
       },
       {
+        id: 11,
         cat: `Bát Tự`,
-        badge: `Tứ Trụ · Thần Sát`,
-        title: `Hoa Cái & Song Hoa Cái Trong Mệnh Lý`,
-        body: `Hoa Cái an theo Địa Chi tam hợp (Hợi–Mão–Mùi an tại Mùi; Thân–Tý–Thìn an tại Thìn; Tỵ–Dậu–Sửu an tại Sửu; Dần–Ngọ–Tuất an tại Tuất). Người mang Song Hoa Cái thường sở hữu trực giác sắc bén, duyên với triết học, nghệ thuật và huyền học nhưng dễ cảm thấy cô độc nội tâm.`,
-        source: `Mệnh Lý Chỉ Yếu (Đoàn Kiến Nghiệp)`
+        title: `11. Nguyên lý Hỷ Kỵ, Dụng Thần & Điều hậu Hàn Noãn`,
+        badge: `Trọng tâm Luận Mệnh`,
+        body: `Trong 20 Phương Pháp Đọc Tượng Bát Tự và Mệnh Lý Chỉ Yếu (Đoàn Kiến Nghiệp), việc tìm Dụng Thần không chỉ dừng ở cân bằng vượng nhược (Phù Ức) mà còn phải xét Điều Hậu (Hàn – Noãn – Táo – Thấp). Một mệnh cục Ngũ Hành tưởng chừng cân bằng nhưng sinh vào mùa Đông quá lạnh (Thiên Hàn) hoặc mùa Hạ quá khô nóng (Thiên Táo) vẫn bị bế tắc sinh cơ.`,
+        mechanism: `Mệnh cục hàn lạnh ưu tiên lấy các chi có hỏa ấm như Dần, Mão, Tỵ, Ngọ, Mùi, Tuất làm Dụng Thần điều hậu; ngược lại mệnh cục táo noãn cần Kim Thủy điều nhuận. Trong cách cục Chế Sát (Thương Thực chế Thất Sát), phải giữ thế cân bằng: nếu Sát yếu mà Thực Thương chế quá mạnh thì kỵ vận chế Sát thêm, trái lại cần vận Tài để sinh Sát hoặc vận Ấn phá Thực cứu Sát.`,
+        example: `Ví dụ kinh điển trong Thần Phong Thông Khảo (Ất Mộc sinh tháng Dậu, Hỏa nhiều Kim ít): gặp vận Bính Ngọ chế Sát quá mức nên tài danh bất thành, đến đại vận Giáp Thìn (Thìn Thổ tiết Hỏa sinh Kim) thì nguồn tài bùng nổ.`,
+        source: `20 Phương Pháp Đọc Tượng Bát Tự & Mệnh Lý Chỉ Yếu`
       },
       {
+        id: 12,
+        cat: `Bát Tự`,
+        title: `12. Chu kỳ Xích Mã Hồng Dương (2026 Bính Ngọ – 2027 Đinh Mùi)`,
+        badge: `Vận Khí Lưu Niên`,
+        body: `Khái niệm "Xích Mã Hồng Dương" bắt nguồn từ thống kê lịch sử của học giả Sài Vọng thời Nam Tống, chỉ cặp hai năm liên tiếp mang hỏa khí cực thịnh: Bính Ngọ (Bính Hỏa sắc đỏ + Ngọ Mã = Ngựa Đỏ) và Đinh Mùi (Đinh Hỏa sắc hồng đỏ + Mùi Dương = Dê Hồng).`,
+        mechanism: `Trong quyết Ngũ Hành cổ đại, hai năm Hỏa khí tương liên đóng vai trò như lò luyện chuyển hóa trật tự cũ sang cấu trúc mới: kinh tế, công nghệ và tâm lý xã hội biến động nhanh, đòi hỏi khả năng thích ứng linh hoạt, tránh bảo thủ hoặc đầu cơ theo đám đông.`,
+        example: `Với những lá số Bát Tự có Dụng Thần là Hỏa Thổ (như các ví dụ mệnh cục hỏa địa khắc khử Canh Kim kỵ thần), chu kỳ Bính Ngọ – Đinh Mùi lại là bước đà bứt phá; ngược lại người kỵ Hỏa táo cần lấy Thủy Kim làm điểm neo tĩnh tại.`,
+        source: `Hệ thống Can Chi Truyền thống & Sử liệu Sài Vọng`
+      },
+      {
+        id: 13,
         cat: `Thần Số Học`,
-        badge: `Pythagoras · Chỉ Số Chính`,
-        title: `Đường Đời Số 5 & Ngày Sinh Master 11/2`,
-        body: `Đường đời 5 đại diện cho tinh thần tự do, sáng tạo, cải cách và phá bỏ lối mòn cũ, thuộc nhóm năng lượng khai phá (1/5). Khi đi kèm Ngày sinh Master 11/2 (giữ nguyên số từ 1–11 hoặc cộng ngày 29 thành 11), cá nhân vừa có sức bật hành động vừa có trực giác kết nối tâm thức sâu.`,
-        source: `Thần Số Học Cơ Bản & Kiến Tạo Hạnh Phúc`
+        title: `13. Chỉ số Đường Đời (Birth Path), Biểu Đạt & Master Numbers 11/22/33`,
+        badge: `Pythagorean Numerology`,
+        body: `Thần Số Học Pythagoras quy đổi ngày sinh thành Chỉ số Đường Đời (bài học cốt lõi suốt kiếp sống) và họ tên khai sinh thành Chỉ số Vận Mệnh / Biểu Đạt (Destiny – tiềm năng công cụ thực hiện bài học đó). Ba nhóm năng lượng cơ bản gồm: Nhóm Yêu thương vị tha (2/6/9), Nhóm Trí tuệ nguyên tắc quyền lực (3/4/8) và Nhóm Mạnh mẽ khai phá tự do (1/5).`,
+        mechanism: `Khi phép cộng dừng ở 11, 22 hoặc 33, ta không rút gọn tiếp vì đây là các Con số Bậc Thầy (Master Numbers): 11/2 (Trực giác tâm linh và truyền cảm hứng), 22/4 (Kiến trúc sư hiện thực hóa lý tưởng lớn) và 33/6 (Phụng sự chữa lành vô điều kiện). Ngoài ra, cộng Đường Đời + Vận Mệnh tạo nên Chỉ số Thành Tựu (Attainment) định hình kế hoạch trưởng thành.`,
+        example: `Người sinh 10/11/1980 có tổng 1+0+1+1+1+9+8+0 = 21 → 3 (Nhóm Sáng trí – Biểu đạt nghệ thuật), còn người có tổng gốc 29 → 11/2 cần học cách lắng nghe trực giác mà không bị quá tải cảm xúc.`,
+        source: `Sơ Lược Cơ Bản Về Thần Số Học & Sức Mạnh Của Những Con Số`
       },
       {
+        id: 14,
         cat: `Thần Số Học`,
-        badge: `Pythagoras · Số Đặc Biệt`,
-        title: `Số Master 22/4 & Ý Nghĩa Số 0 Vô Cực`,
-        body: `Số 22/4 là phiên bản cộng đồng của số 4, đại diện cho bậc thầy kiến tạo vĩ mô với lý tưởng lớn và tính kỷ luật cao. Số 0 được xem là Vô Cực, có khả năng khuếch đại trạng thái tích cực hoặc tiêu cực của con số đứng liền kề trong biểu đồ.`,
-        source: `Sơ Lược Cơ Bản Về Thần Số Học`
+        title: `14. Biểu đồ Ngày sinh 3×3 & Chu kỳ Năm Cá Nhân 9 Năm`,
+        badge: `Chu kỳ Thời gian`,
+        body: `Biểu đồ 3×3 sắp xếp các chữ số từ ngày sinh lên ba trục ngang: Trục Trí Não (3–6–9), Trục Tâm Hồn / Cảm Xúc (2–5–8) và Trục Thể Chất / Thực Tiễn (1–4–7). Sự tập trung lặp lại nhiều lần một con số (như 222 hoặc 111) tạo thành vùng năng lượng trội, trong khi các ô trống tạo thành "mũi tên trống" chỉ điểm cần rèn luyện bù đắp.`,
+        mechanism: `Chu kỳ Năm Cá Nhân (Personal Year = Ngày sinh + Tháng sinh + Năm hiện tại rút gọn về 1–9) chạy theo vòng xoáy 9 năm liên hoàn: từ Năm 1 (gieo hạt khởi đầu), qua Năm 4 (củng cố nền tảng), Năm 5 (thay đổi tự do), Năm 7 (chiêm nghiệm nội tâm) đến Năm 9 (tổng kết buông bỏ).`,
+        example: `Khi Năm Cá Nhân rơi vào số 7 đồng thời trùng giai đoạn chuyển Đỉnh cao (Pinnacle), đương số thường ít muốn mở rộng giao tế mà tự nhiên tìm đến nghiên cứu sâu, học tập hoặc chuyển hóa nhận thức.`,
+        source: `Sức Mạnh Của Những Con Số`
       },
       {
-        cat: `Ngũ Thuật & Kinh Dịch`,
-        badge: `Ngũ Thuật Phương Đông`,
-        title: `Kiến Trúc Ngũ Thuật: Sơn – Y – Mệnh – Bốc – Tướng`,
-        body: `Ngũ Thuật hệ thống hóa toàn bộ ứng dụng triết học Âm Dương Ngũ Hành: Sơn (tu tiên, khí công, Nội Đan), Y (y học cổ truyền, Chúc Do Khoa, dược liệu), Mệnh (Tử Vi, Bát Tự), Bốc (Kinh Dịch, Tam Thức) và Tướng (Nhân tướng, Chỉ tay, Phong thủy Kham Dư).`,
-        source: `Nghiên Cứu Chuyên Sâu Huyền Học Đông – Tây`
-      },
-      {
-        cat: `Ngũ Thuật & Kinh Dịch`,
-        badge: `Kinh Dịch · Lý Thuyết`,
-        title: `Kinh Dịch, Quẻ Dự & Nguyên Lý Toán Nhị Phân`,
-        body: `Kinh Dịch diễn giải biến dịch tự nhiên qua 64 quẻ (6 hào Âm/Dương tương ứng hệ nhị phân). Chu Hy và Trình Di giảng về quẻ Lôi Địa Dự: "Vui thuận mà động, trời đất còn giống huống chi dựng nước hành quân". Tượng số Hà Đồ kết hợp Can Chi giúp định lượng hào vị tốt xấu.`,
-        source: `Kinh Dịch Ngô Tất Tố & Nguyên Lý Toán Nhị Phân`
-      },
-      {
-        cat: `Ngũ Thuật & Kinh Dịch`,
-        badge: `Tướng Pháp · Chỉ Tay`,
-        title: `Đường Định Mệnh (Fate Line) & Khớp Ngón Tay (Cheiro)`,
-        body: `Theo Cheiro, bàn tay vuông/nhọn có khớp ngón trơn thiên về trực giác nhanh nhưng dễ bỏ sót tiểu tiết, còn khớp phát triển thiên về suy luận hệ thống. Theo nghiên cứu Ấn Độ giáo (Jyotish), đường Định Mệnh không xuyên qua Đường Trí Đạo báo hiệu danh tài sớm nhưng cần rèn tính kiên trì tránh bỏ dở giữa chừng.`,
-        source: `Cheiro's Language of the Hand & Journal of Jyotish Research`
-      },
-      {
-        cat: `Ngũ Thuật & Kinh Dịch`,
-        badge: `Tướng Địa · Kham Dư`,
-        title: `Phong Thủy Cải Vận & Tương Tác Môi Trường Tự Nhiên`,
-        body: `Phong thủy ứng dụng điều chỉnh trường khí không gian sống dựa trên địa hình tự nhiên, ánh sáng, luồng gió và sắp đặt vật phẩm hợp Ngũ Hành. Trong mô hình 64 quẻ cải vận (như Phong Hỏa Gia Nhân, Trạch Sơn Hàm), việc hài hòa không gian giúp ổn định tâm thế Hậu Thiên.`,
-        source: `Phong Thủy Cải Vận & Phong Thủy Ứng Dụng`
-      },
-      {
+        id: 15,
         cat: `Tam Thức`,
-        badge: `Bốc Thuật Đỉnh Cao`,
-        title: `Kỳ Môn Độn Giáp: Cửa Sinh, Tam Kỳ & Phong – Vân Độn`,
-        body: `Trong Tam Thức (Kỳ Môn – Thái Ất – Đại Lục Nhâm), Kỳ Môn ứng dụng Trực Phù, Cửu Tinh và Bát Môn. Cửa Sinh tại Cấn (phương Thiếu Dương) chủ vạn vật sinh phát; hợp với Ất – Bính – Đinh tạo thành Địa Độn, Thiên Độn, Nhân Độn. Khi Khai–Hưu–Sinh hợp Ất tại Tốn có Thiên Xung/Thiên Phụ gọi là Phong Độn.`,
-        source: `Kì Môn Độn Giáp Bí Kiếp Toàn Thư`
+        title: `15. Kỳ Môn Độn Giáp: Thiên Bàn – Địa Bàn & Tứ Trận Cách Cục`,
+        badge: `Đế Vương Chi Học`,
+        body: `Đứng đầu trong Tam Thức cổ đại, Kỳ Môn Độn Giáp chia vũ trụ thành 9 cung Lạc Thư vận hành theo 4 tầng: Địa Bàn (tĩnh, chủ phe Chủ), Thiên Bàn (động, chủ phe Khách), Nhân Bàn (Bát Môn: Khai, Hưu, Sinh, Thương, Đỗ, Cảnh, Tử, Kinh) và Thần Bàn (Trực Phù, Đằng Xà, Thái Âm, Lục Hợp, Bạch Hổ, Huyền Vũ, Cửu Địa, Cửu Thiên).`,
+        mechanism: `Giáp (Thủ lĩnh tối cao) luôn ẩn mình dưới Lục Nghi (Mậu, Kỷ, Canh, Tân, Nhâm, Quý) và được trợ giúp bởi Tam Kỳ (Ất, Bính, Đinh). Khi Canh (Kim sát khí) chạm vào Trực Phù hay Tam Kỳ sẽ tạo thành các hung cách như "Thái Bạch nhập Huỳnh hoặc" (Canh trên Bính), "Phi Can cách", hay "Độn Gió / Độn Mây" khi Cát Môn (Khai, Hưu, Sinh) hợp Kỳ Ất và Sáu Tân tại cung Tốn hoặc Khôn.`,
+        example: `Trong quyết Kỳ Môn: "Giáp trên Bính là Long Hồi Thủ (Rồng quay đầu)" chủ về vui mừng toại nguyện; ngược lại "Quý trên Đinh là Xà Yêu Kiều" chủ về tâm tư bối rối, kiện cáo dây dưa.`,
+        source: `Kỳ Môn Độn Giáp Bí Kiếp Toàn Thư & Giải Mã KMĐG`
       },
       {
+        id: 16,
         cat: `Tam Thức`,
-        badge: `Bốc Thuật Đỉnh Cao`,
-        title: `Đại Lục Nhâm & Thái Ất Thần Số`,
-        body: `Thái Ất Thần Số tính 12 vận để dự đoán biến động lịch sử và vận khí vĩ mô. Đại Lục Nhâm dựng Thiên Địa Bàn, lập Tứ Khóa và phát Tam Truyền (cùng 12 Thần Tướng và Bạch Gian / Đình Đình) nhằm luận đoán chi tiết diễn biến sự việc cụ thể và chọn ngày giờ (Trạch Nhật).`,
-        source: `Báo Cáo Hệ Thống Khuyết Thiếu Huyền Học`
+        title: `16. Đại Lục Nhâm & Thái Ất Thần Kinh: Ba Môn Dự Báo Thời Cuộc`,
+        badge: `Tam Thức Cổ Điển`,
+        body: `Cùng với Kỳ Môn Độn Giáp (tối ưu không gian – thời gian hành động), Thái Ất Thần Kinh chuyên xem vận mệnh quốc gia, thiên tai và đại cục lịch sử theo chu kỳ 60–360 năm của sao Thái Ất qua 16 cung; còn Đại Lục Nhâm tập trung vào nhân sự chi tiết qua việc lập Tứ Khóa – Tam Truyền dựa trên Nguyệt Tướng gia Thời Thần.`,
+        mechanism: `Đại Lục Nhâm coi Thiên – Địa tương ứng qua 12 Thiên Tướng (Quý Nhân, Đằng Xà, Chu Tước, Lục Hợp, Câu Trần, Thanh Long…) để mô tả tâm lý ẩn giấu và diễn biến từ Sơ Truyền (nguyên nhân), Trung Truyền (quá trình) đến Mạt Truyền (kết quả).`,
+        example: `Trong Tam Thức truyền thống, giới học giả nhận định: thông hiểu Thái Ất biết thiên thời, thông Kỳ Môn biết địa lợi, thông Lục Nhâm biết nhân hòa.`,
+        source: `Bí Tàng Đại Lục Nhâm Đại Toàn & Thái Ất Thần Kinh`
       },
       {
+        id: 17,
         cat: `Đạo Giáo & Mật Tông`,
-        badge: `Sơn Thuật · Nội Đan`,
-        title: `Tam Bảo Kinh Điển Đạo Giáo: Đạo Đức – Hoàng Đình – Tham Đồng Khế`,
-        body: `Đạo Đức Kinh của Lão Tử đặt nền tảng vô vi thuận tự nhiên; Hoàng Đình Kinh hệ thống hóa phép quán tưởng thân thể nội cảnh; Chu Dịch Tham Đồng Khế của Ngụy Bá Dương hợp nhất Dịch lý với phương pháp Luyện Tinh – Khí – Thần của Nội Đan Toàn Chân.`,
-        source: `Báo Cáo Nghiên Cứu Thư Tịch Huyền Học`
+        title: `17. Đạo Giáo Nội Đan (Khí Công – Tự Tu) & Hộ Pháp Mật Tông`,
+        badge: `Thực hành Tâm linh`,
+        body: `Bên cạnh khía cạnh lễ nghi dân gian, nhánh Đạo Giáo huyền mật (Esoteric Taoism) tập trung vào Thiền định (Meditation), Khí Công (Qigong) và Nội Đan (Self-cultivation) nhằm luyện Tinh hóa Khí, luyện Khí hóa Thần, luyện Thần hoàn Hư. Song song đó, truyền thống Phật giáo Đại Thừa / Mật Tông sử dụng các câu niệm Hộ Pháp Chư Tôn và Già Lam Thánh Chúng để giữ giới, định tâm và bảo hộ đạo tràng tu tập.`,
+        mechanism: `Cơ chế chung của hai truyền thống là điều phục hơi thở và tâm ý (tức là thu nhiếp lục căn) để giảm sự phân tán năng lượng vào vọng tưởng, qua đó khơi thông kinh mạch và củng cố nội lực trước các biến động bên ngoài.`,
+        example: `Thực hành quán chiếu hơi thở đan điền 15 phút mỗi ngày kết hợp giữ tâm bình thản được xem là phương pháp "cải vận" bền vững nhất, giúp giảm bớt tính nóng nảy của các hung tinh trong lá số.`,
+        source: `Ghi chú Thực hành Đạo Giáo & Nghi quỹ Hộ Pháp`
       },
       {
+        id: 18,
         cat: `Đạo Giáo & Mật Tông`,
-        badge: `Mật Tông · Tâm Lý Học`,
-        title: `Tam Mật Tương Ứng & Tổ Hợp Vô Thức Carl Jung`,
-        body: `Mật Tông (Kim Cương Thừa) hợp nhất Thân (Thủ ấn), Khẩu (Thần chú như Tiêu Tai Kiết Tường Thần Chú) và Ý (Quán tưởng Mạn-đà-la) để chuyển hóa tâm thức. Ở Phương Tây, Carl Jung qua thực nghiệm liên tưởng từ đã chứng minh bản chất tự trị của tổ hợp vô thức, mở đường trị liệu tâm lý chiều sâu.`,
-        source: `Giáo Trình Mật Tông & Carl Jung Thực Sự Nói Gì`
+        title: `18. Tâm lý học Chiều sâu Carl Jung: Giấc mơ Tiên liệu & Trao đổi Biện chứng`,
+        badge: `Analytical Psychology`,
+        body: `Carl Gustav Jung là cầu nối vĩ đại giữa khoa học tâm lý hiện đại và biểu tượng học cổ đại. Trong "Carl Jung Đã Thực Sự Nói Gì" và "Thăm Dò Tiềm Thức", ông khẳng định quá trình trị liệu không phải sự áp đặt từ bác sĩ lên bệnh nhân mà là một cuộc trao đổi biện chứng bình đẳng, nơi vô thức của cả hai cùng tương tác dựa trên niềm tin.`,
+        mechanism: `Đặc biệt, Jung chứng minh giấc mơ có thể mang tính chất tiên liệu (prospective/precognitive): tiềm thức tổng hợp những dữ kiện vi tế mà ý thức chưa kịp nhận ra và phát đi thông điệp biểu tượng báo trước sự việc sắp xảy đến. Đây cũng là nền tảng cho khái niệm Đồng Hiện (Synchronicity) giải thích vì sao lá số, quẻ Dịch hay lá bài lại trùng khớp với thực tại.`,
+        example: `Một giấc mơ cảnh báo tai nạn hoặc bước ngoặt nghề nghiệp thường xuất hiện khi ý thức đang phớt lờ các tín hiệu rạn nứt rõ ràng trong đời sống thực.`,
+        source: `Carl Jung Đã Thực Sự Nói Gì & Thăm Dò Tiềm Thức`
       },
       {
+        id: 19,
         cat: `Chiêm Tinh Học`,
-        badge: `Hoàng Đạo · Hiện Đại`,
-        title: `Cung Sư Tử (Leo) & Chu Kỳ Hành Tinh Chuyển Vận`,
-        body: `Sư Tử thuộc nguyên tố Lửa, thể thức Kiên Định, chủ quản bởi Mặt Trời tại cung địa bàn Số 5, biểu trưng cho sự sáng tạo, tự chủ và nhu cầu thể hiện bản sắc. Khi xét Planets in Transit (như Mặt Trời vuông góc Mộc Tinh), cá nhân có xung lực mở rộng táo bạo nhưng cần kỷ luật tránh quá tải nguồn lực.`,
-        source: `Chiêm Tinh Học Cơ Bản & Planets in Transit`
+        title: `19. Cấu trúc 4 Vành đai Lá số Chiêm Tinh & Nóc cung Địa bàn`,
+        badge: `Western Astrology`,
+        body: `Một lá số Chiêm Tinh (Natal Chart) chuẩn xác đến từng phút sinh và kinh vĩ độ nơi sinh gồm 4 vòng tròn đồng tâm: vành ngoài cùng cho Sao Lưu/Sao Vận (Transits), kế tiếp là 12 Cung Hoàng Đạo đều nhau 30° tính ngược chiều kim đồng hồ, vành thứ ba hiển thị tọa độ các hành tinh thực trên bầu trời lúc chào đời, và trong cùng là 12 Cung Địa Bàn (Houses) chia bởi 6 trục đường thẳng.`,
+        mechanism: `Mỗi Cung Địa Bàn quản chiếu một lĩnh vực đời sống cụ thể, bắt đầu từ AC (Ascendant – Nóc cung 1). Các nóc cung (Cusps) biểu thị phần can thiệp có ý thức của cá nhân; ngược lại, nếu một hành tinh nằm xa các nóc cung, năng lượng của nó thường vận hành một cách vô thức khiến bản thân đương số ít tự nhận ra.`,
+        example: `Một người có Thủy Tinh nằm sâu giữa Nhà 12 (xa nóc cung) thường suy nghĩ rất sâu sắc nhưng lại khó diễn đạt rành mạch cho người khác nếu không chủ động rèn luyện kỹ năng viết.`,
+        source: `Chiêm Tinh Học Cơ Bản`
       },
       {
+        id: 20,
         cat: `Chiêm Tinh Học`,
-        badge: `Chiêm Tinh Nội Môn & Hợp Bàn`,
-        title: `Bảy Cung Tia (Esoteric Rulers) & Davison Synastry`,
-        body: `Chiêm tinh học nội môn phân biệt chủ tinh truyền thống và chủ tinh linh hồn (như Kim Ngưu – Vulcan, Bảo Bình – Mộc Tinh, Song Ngư – Diêm Vương Tinh, Sư Tử – Thái Dương). Trong hợp bàn mối quan hệ (Davison Synastry), Kim Tinh chủ hòa hợp giá trị còn Thiên Vương Tinh tại cung 9 thúc đẩy đổi mới triết lý sống.`,
-        source: `Chiêm Tinh Học Nội Môn & Davison Synastry`
+        title: `20. Chiêm Tinh Nội Môn (Ba Thập Giá) & Kỹ thuật Tiến trình 1 Ngày = 1 Năm`,
+        badge: `Esoteric & Predictive`,
+        body: `Trong "Chiêm Tinh Học Nội Môn" (Alice Bailey), khi nhân loại tiến hóa từ ý thức phàm ngã sang ý thức linh hồn, trọng tâm chuyển từ 12 cung Hoàng Đạo đơn thuần sang Ba Thập Giá (Thập giá Biến đổi, Thập giá Cố định và Thập giá Thống lĩnh) cùng 12 cánh năng lượng khai mở tâm thức. Ở tầng dự đoán thực dụng, "Toàn Thư Chiêm Tinh Học" giới thiệu kỹ thuật Lá số Tiến trình (Secondary Progressions) theo quy tắc "1 ngày bằng 1 năm".`,
+        mechanism: `Vì Trái Đất tự quay 1 vòng mỗi ngày tương ứng nhịp phát triển nội tâm 1 năm, muốn xem vận trình năm 35 tuổi của người sinh ngày 01/05/1975, ta lập lá số cho ngày thứ 35 sau khi sinh (tức 05/06/1975). Kết hợp với các góc chiếu Sao Lưu (Planets in Transit – Robert Hand), ta đọc được cả chuyển biến tâm lý bên trong lẫn kích hoạt sự kiện bên ngoài.`,
+        example: `Khi Mặt Trăng Tiến trình đổi cung (khoảng 2,5 năm một lần) trùng với góc chiếu của Sao Thiên Vương Lưu, đương số thường trải qua sự bồn chồn cảm xúc và thôi thúc thay đổi môi trường sống mãnh liệt.`,
+        source: `Chiêm Tinh Học Nội Môn · Toàn Thư Chiêm Tinh · Planets in Transit`
       },
       {
+        id: 21,
         cat: `Tarot & Clow/Lenormand`,
-        badge: `Biểu Tượng Dự Báo`,
-        title: `Tarot 78 Lá & Lá Bài Four of Pentacles`,
-        body: `Trải bài Tarot hỗ trợ phân tích tình huống, ra quyết định và nhận thức tâm linh. Lá Four of Pentacles phản ánh thành quả tài chính ổn định nhờ chi tiêu chặt chẽ, nhưng đồng thời cảnh báo thái độ giữ khư khư cái cũ sẽ làm mất cơ hội lưu động mới và dễ bị đối thủ vượt mặt.`,
-        source: `Tarot Nhập Môn (Kim Huggens) & Ý Nghĩa 78 Lá Bài`
+        title: `21. Tarot 78 Lá & Bộ Bài Clow: Từ Biểu tượng đến Cảnh báo Tâm thức`,
+        badge: `Cartomancy`,
+        body: `Hệ thống Tarot 78 lá gồm 22 lá Ẩn Chính (Major Arcana – hành trình phát triển linh hồn từ The Fool đến The World) và 56 lá Ẩn Phụ (4 chất Gậy – Cốc – Kiếm – Tiền). Tương tự, bộ bài Clow (52 thẻ bài tương ứng bài Tây) cung cấp các nguyên mẫu trực quan như The Lock (6 Rô – cẩn trọng giao tiếp, giữ lòng tin), The Loop (7 Rô – kết nối bằng sự thấu cảm), The Mirror (8 Rô – tự soi lại ưu khuyết điểm) và The Sand (9 Rô – thích nghi với cảm xúc biến đổi).`,
+        mechanism: `Giá trị của việc trải bài (như trải 7 hàng × 7 lá tương ứng 7 ngày trong tuần của bài Clow, hoặc các trải bài Tarot) không nằm ở định mệnh bất biến mà ở việc làm lộ diện góc nhìn mà tâm trí đang che giấu. Lá Ten of Swords trong Tarot cảnh báo sự sụp đổ hoặc kiệt sức quyền lực, nhắc người hỏi tạm dừng đầu tư mạo hiểm để phục hồi phong độ và tìm sự hỗ trợ từ đồng nghiệp.`,
+        example: `Khi rút được The Mirror (8 Rô), thay vì phán xét đối phương, câu hỏi đúng là: hành vi nào của người khác đang phản chiếu lại điều chính mình còn khiếm khuyết.`,
+        source: `Ý Nghĩa 78 Lá Bài Tarot & Hướng Dẫn Bói Bài Clow`
       },
       {
+        id: 22,
         cat: `Tarot & Clow/Lenormand`,
-        badge: `Clow & Grand Jeu Lenormand`,
-        title: `Trải Bài 7 Ngày Clow & Chiêm Tinh Thần Thoại Lenormand`,
-        body: `Bộ bài Clow gồm 52 lá ứng bài Tây, có thể trải 7 hàng × 7 lá tương ứng Thứ Hai đến Chủ Nhật để thanh lọc lá cùng nhóm (như The Bubbles 2♦ chủ thanh lọc phiền muộn, The Libra 5♦ chủ cân bằng quyết định). Grand Jeu Lenormand kết hợp chòm sao (Aries) và biểu tượng giả kim thuật.`,
-        source: `Hướng Dẫn Bói Bài Clow & Grand Jeu Lenormand`
+        title: `22. Grand Jeu Lenormand Astro-Mythological & Thủ Tướng Học Cheiro`,
+        badge: `Symbolic & Palmistry`,
+        body: `Bộ Grand Jeu Lenormand kết hợp 5 lớp giải mã trên mỗi lá bài: lá chính, góc dưới trái/phải, chòm sao thiên văn (như chòm Aquila – Đại Bàng báo hiệu thăng tiến) và thần thoại Hy Lạp. Trong khi đó, Thủ Tướng Học kinh điển của Cheiro ("Language of the Hand") đọc cấu trúc bàn tay (cứng, mềm, đàn hồi, lòng bàn tay lõm) và tương tác giữa đường Trí Đạo (Head), Sinh Đạo (Life) và Định Mệnh (Fate).`,
+        mechanism: `Cheiro chỉ ra nguyên tắc vàng: dấu hiệu đi ngược lại bản chất gốc của bàn tay mới là dấu hiệu quan trọng nhất (ví dụ đường Trí Đạo thực tế xuất hiện trên bàn tay nghệ sĩ). Nếu đường Định Mệnh vươn nhánh về gò Mộc Tinh (Jupiter) sẽ báo hiệu thành công vượt bậc nhờ năng lực lãnh đạo; nhưng nếu cắt lấn vào ngón Thổ Tinh (Saturn) lại cảnh báo sự thái quá dễ phản tác dụng.`,
+        example: `Đường Trí Đạo gắn quá chặt với Sinh Đạo ở vị trí thấp cho thấy sự thiếu tự tin và nhạy cảm quá mức trước lời phê bình — một tín hiệu tâm lý rất tương đồng với Mệnh Thái Âm gặp nhiều sát tinh.`,
+        source: `Grand Jeu Lenormand & Cheiro's Language of the Hand`
       },
       {
-        cat: `Hermetic, Qabalah & Runes`,
-        badge: `Triết Lý Phương Tây`,
-        title: `Chủ Nghĩa Hermetic & Lịch Sử Học Thuật (Wouter Hanegraaff)`,
-        body: `Corpus Hermeticum và The Kybalion đặt nền tảng 7 nguyên lý vũ trụ Hermetic. Theo nghiên cứu của GS. Wouter Hanegraaff, khái niệm "Western Esotericism" là cấu trúc học thuật hiện đại nhằm khảo cứu lại những dòng tri thức từng bị chủ nghĩa duy lý châu Âu bài trừ ("internal eurocentrism").`,
-        source: `Esotericism in Western Culture & Globalization of Esotericism`
-      },
-      {
-        cat: `Hermetic, Qabalah & Runes`,
-        badge: `Qabalah & Chaos Magic`,
-        title: `Cây Đời Sống Qabalah & Kỹ Thuật Sigil (Liber Null)`,
-        body: `The Mystical Qabalah (Dion Fortune) và The Qabalistic Tarot (Robert Wang) thiết lập cấu trúc 10 Sephirot trên Cây Đời Sống đối chiếu trực tiếp với 78 lá Tarot. Trong ma thuật hiện đại, Liber Null (Peter J. Carroll) hệ thống hóa kỹ thuật cô đọng ý niệm thành phù hiệu Sigil và trạng thái Gnosis.`,
-        source: `Báo Cáo Hệ Thống Khuyết Thiếu Huyền Học`
-      },
-      {
-        cat: `Hermetic, Qabalah & Runes`,
-        badge: `Cổ Tự Bắc Âu`,
-        title: `24 Cổ Tự Elder Futhark & Triết Lý Odian (Óðr – Hugr – Minni)`,
-        body: `Elder Futhark là hệ cổ tự Bắc Âu cổ xưa nhất (Edred Thorsson), dùng cho chiêm bốc và khắc phù chú năng lượng. Triết lý Odian mô tả tiến trình tự hoàn thiện ý thức cá nhân hóa: đi từ cảm hứng sơ khai (Óðr) qua tư duy khách quan (Hugr) đến đánh thức ký ức nội tại (Minni).`,
-        source: `Futhark (Edred Thorsson) & Looking For Mr Wednesday`
-      },
-      {
+        id: 23,
         cat: `Dược Thảo & Y Học`,
-        badge: `Dược Lý & Hóa Thực Vật`,
-        title: `Địa Liền (Kaempferia galanga · Chandramoolika)`,
-        body: `Thân rễ Địa liền thuộc họ Gừng (Zingiberaceae) được dùng rộng rãi trong Ayurveda và y học Đông Nam Á. Tinh dầu chứa ethyl p-methoxycinnamate (32,08%) và ethyl cinnamate (28,30%), có tác dụng kháng viêm mạnh (ức chế IL-1, TNF-α), giảm đau khớp gối, hỗ trợ tiêu hóa và kháng khuẩn.`,
-        source: `Kaempferia Galanga Systematic Review & Medicinal Uses`
+        title: `23. Y Học Cổ Truyền Tạng Phủ (Zang Fu): Hội chứng Thận Dương Hư`,
+        badge: `Traditional Medicine`,
+        body: `Trong y lý Đông y hệ thống Tạng Phủ (Zang Fu), Thận (Shen – hành Thủy) được xem là gốc rễ của Tiên Thiên, tàng chứa Tinh và chủ quản Thủy hỏa của toàn thân. Khi dương khí của Thận suy giảm (Kidney Yang Vacuity – Thận Dương Hư) sẽ dẫn đến chứng thủy ẩm tràn lan (Water Flooding), lạnh tay chân, đau mỏi thắt lưng và suy giảm sinh lực.`,
+        mechanism: `Sự mất cân bằng Thủy – Thổ – Hỏa trong Tạng Phủ tương ứng trực tiếp với Bát Tự: một lá số Quý Thủy quá nhược bị Thổ dày vây hãm (hoặc thiếu Hỏa sưởi ấm ở mệnh hàn) thường dễ bộc lộ triệu chứng tỳ vị ẩm thấp (Dampness obstructing large intestine) và thận khí hư hao khi bước vào các vận trình khắc Thủy.`,
+        example: `Người thuộc mệnh Thủy nhược hoặc Hỏa suy vào mùa Đông cần chú trọng giữ ấm vùng thắt lưng, ngủ trước 23h (giờ Tý – thời điểm chuyển giao âm dương) và hạn chế đồ ăn sống lạnh.`,
+        source: `Zang Fu – The Organ Systems of Traditional Chinese Medicine`
       },
       {
+        id: 24,
         cat: `Dược Thảo & Y Học`,
-        badge: `Tạng Phủ & Dược Thảo Nghi Lễ`,
-        title: `Biện Chứng Đởm Phủ (Zang Fu) & Thảo Mộc Huyền Học`,
-        body: `Y học cổ truyền coi Đởm (Túi mật) là phủ chủ quyết đoán: Đởm Nhiệt gây miệng đắng, cáu gắt, mạch huyền sác (dùng Đại Sài Hồ Thang, thanh Đởm); Đởm Hư gây hồi hộp, do dự, mất ngủ (dùng Ôn Đởm Thang). Song song đó, Scott Cunningham hệ thống hóa thảo mộc tự nhiên ứng với hành tinh và nghi lễ tâm linh.`,
-        source: `Zang Fu TCM & Cunningham's Encyclopedia of Magical Herbs`
+        title: `24. Địa Liền (Kaempferia galanga – Chandramoolika) & Dược Thảo Học`,
+        badge: `Herbal Pharmacology`,
+        body: `Địa liền (Kaempferia galanga, thuộc họ Gừng Zingiberaceae, tiếng Phạn gọi là Chandramoolika) là cầu nối tiêu biểu giữa Dược Thảo Huyền Học (Scott Cunningham) và Dược lý hiện đại. Trong y học cổ truyền Đông Nam Á và Ayurveda, thân rễ thơm cay ấm này được dùng để ôn trung tán hàn, giảm đau nhức xương khớp và hỗ trợ tiêu hóa.`,
+        mechanism: `Các nghiên cứu hiện đại đã phân lập được hoạt chất Ethyl-p-methoxycinnamate cùng Cineole trong Địa liền, chứng minh tác dụng kháng viêm (ức chế interleukin-1 và TNF-alpha), giảm đau khớp gối, hỗ trợ tiêu hóa, kháng khuẩn (ức chế H. pylori và Candida) cũng như tiềm năng bảo vệ thần kinh.`,
+        example: `Từ góc nhìn Ngũ Hành Dược Tính, vị cay ấm của Địa liền giúp hành khí giải uất cho những người có thể chất Tỳ Thận dương hư do khí hậu ẩm lạnh.`,
+        source: `Cunningham's Encyclopedia of Magical Herbs & Nghiên cứu Dược lý Kaempferia galanga`
       }
     ];
 
-    let activeCategory = `Tất cả`;
+    let activeEncyCat = `Tất cả`;
 
-    function renderEncyclopediaChips() {
-      const chipsEl = document.getElementById(`ency-chips`);
-      if (!chipsEl) return;
-      const cats = [`Tất cả`, ...new Set(ENCYCLOPEDIA.map(e => e.cat))];
-      chipsEl.innerHTML = cats.map(cat => `
-        <button type="button"
-          class="chip-btn ${cat === activeCategory ? `is-active` : ``}"
-          onclick="setEncyclopediaCategory('${cat}')">${cat}</button>
+    function renderEncyCategories() {
+      const wrap = document.getElementById(`ency-cats`);
+      if (!wrap) return;
+      wrap.innerHTML = ENCY_CATEGORIES.map(cat => `
+        <button type="button" class="cat-btn${cat === activeEncyCat ? ` active` : ``}" onclick="setEncyCategory('${cat}')">${cat}</button>
       `).join(``);
     }
 
-    function setEncyclopediaCategory(cat) {
-      activeCategory = cat;
-      renderEncyclopediaChips();
-      filterEncyclopedia();
-    }
-
-    function resetEncyclopediaFilter() {
-      activeCategory = `Tất cả`;
-      const searchEl = document.getElementById(`ency-search`);
-      if (searchEl) searchEl.value = ``;
-      renderEncyclopediaChips();
+    function setEncyCategory(cat) {
+      activeEncyCat = cat;
+      renderEncyCategories();
       filterEncyclopedia();
     }
 
     function filterEncyclopedia() {
       const searchEl = document.getElementById(`ency-search`);
       const gridEl = document.getElementById(`ency-grid`);
-      const countBadge = document.getElementById(`ency-count-badge`);
+      const countEl = document.getElementById(`ency-count`);
       if (!gridEl) return;
 
-      const query = (searchEl ? searchEl.value : ``).trim().toLowerCase();
-      const filtered = ENCYCLOPEDIA.filter(item => {
-        const matchCat = activeCategory === `Tất cả` || item.cat === activeCategory;
+      const q = searchEl ? searchEl.value.trim().toLowerCase() : ``;
+      const filtered = ENCY_ENTRIES.filter(item => {
+        const matchCat = activeEncyCat === `Tất cả` || item.cat === activeEncyCat;
         if (!matchCat) return false;
-        if (!query) return true;
-        const hay = `${item.cat} ${item.badge} ${item.title} ${item.body} ${item.source}`.toLowerCase();
-        return hay.includes(query);
+        if (!q) return true;
+        const hay = `${item.title} ${item.cat} ${item.badge} ${item.body} ${item.mechanism} ${item.example} ${item.source}`.toLowerCase();
+        return hay.includes(q);
       });
 
-      if (countBadge) countBadge.textContent = `${filtered.length} / ${ENCYCLOPEDIA.length} mục tra cứu`;
+      if (countEl) countEl.textContent = `${filtered.length} / ${ENCY_ENTRIES.length} chuyên đề`;
 
-      if (!filtered.length) {
+      if (filtered.length === 0) {
         gridEl.innerHTML = `
-          <div class="panel" style="grid-column: 1 / -1; text-align: center;">
-            <p style="margin: 0 0 var(--space-md); color: var(--on-surface-variant);">
-              Không tìm thấy mục từ phù hợp với từ khóa "${query}". Hãy thử từ khóa ngắn hơn hoặc đặt lại bộ lọc.
-            </p>
-            <button type="button" class="btn btn-primary" onclick="resetEncyclopediaFilter()">Hiển thị toàn bộ ${ENCYCLOPEDIA.length} mục</button>
+          <div class="panel" style="grid-column:1/-1;">
+            <p style="margin:0 0 var(--space-sm); color:var(--on-surface-variant);">Không tìm thấy chuyên đề nào khớp với từ khóa "<strong>${escapeHtml(q)}</strong>" trong mục "${activeEncyCat}".</p>
+            <button type="button" class="btn btn-sky" onclick="resetEncyFilter()">Đặt lại bộ lọc về Tất cả</button>
           </div>
         `;
         return;
@@ -1125,95 +1406,85 @@
 
       gridEl.innerHTML = filtered.map(item => `
         <article class="ency-card">
-          <div>
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-xs);flex-wrap:wrap;">
-              <span class="badge">${item.cat}</span>
-              <span class="coord-label" style="font-size:0.68rem;">${item.badge}</span>
-            </div>
-            <h3 class="ency-title">${item.title}</h3>
-            <p class="ency-body" style="margin-top: var(--space-sm);">${item.body}</p>
+          <div class="ency-head">
+            <span class="badge">${item.cat}</span>
+            <span class="badge badge-brass">${item.badge}</span>
+          </div>
+          <h3 class="ency-title">${item.title}</h3>
+          <div class="ency-body">
+            <p>${item.body}</p>
+            <p><strong>Cơ chế vận hành:</strong> ${item.mechanism}</p>
+            <p><strong>Ví dụ ứng dụng:</strong> ${item.example}</p>
           </div>
           <div class="ency-meta">
-            <span>Nguồn: ${item.source}</span>
+            <span><strong>Nguồn học thuật:</strong> ${item.source}</span>
           </div>
         </article>
       `).join(``);
     }
 
-    // =========================================================================
-    // 5. BOOTSTRAP & GEMINI NOTEBOOK SHIM LIFECYCLE
-    // =========================================================================
-    async function initApp() {
+    function resetEncyFilter() {
+      const searchEl = document.getElementById(`ency-search`);
+      if (searchEl) searchEl.value = ``;
+      activeEncyCat = `Tất cả`;
+      renderEncyCategories();
+      filterEncyclopedia();
+    }
+
+    /* =========================================================================
+       7. KHỞI TẠO HỆ THỐNG & SHIM LIFECYCLE
+       ========================================================================= */
+    async function initPortal() {
+      try {
+        const localRaw = localStorage.getItem(`vttl_huyenhoc_banc_state`);
+        if (localRaw) {
+          const parsed = JSON.parse(localRaw);
+          if (parsed && typeof parsed === `object`) {
+            if (Array.isArray(parsed.savedProfiles)) appState.savedProfiles = parsed.savedProfiles;
+            if (parsed.lastInput) appState.lastInput = parsed.lastInput;
+          }
+        }
+      } catch (e) {
+        /* fallback gracefully */
+      }
       try {
         if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
           const saved = await window.notebookAppApi.getAppState();
-          if (saved && Array.isArray(saved.savedProfiles)) {
-            savedProfiles = saved.savedProfiles;
+          if (saved && typeof saved === `object`) {
+            if (Array.isArray(saved.savedProfiles)) appState.savedProfiles = saved.savedProfiles;
+            if (saved.lastInput) appState.lastInput = saved.lastInput;
           }
         }
-      } catch (err) {
-        // Fallback gracefully if shim state unavailable
+      } catch (e) {
+        /* fallback gracefully */
       }
 
-      computeProfile();
+      const nameEl = document.getElementById(`inp-name`);
+      const dateEl = document.getElementById(`inp-date`);
+      const genderEl = document.getElementById(`inp-gender`);
+      const hourEl = document.getElementById(`inp-hour`);
+
+      if (appState.lastInput) {
+        if (nameEl && appState.lastInput.name) nameEl.value = appState.lastInput.name;
+        if (dateEl && appState.lastInput.date) dateEl.value = appState.lastInput.date;
+        if (genderEl && appState.lastInput.gender) genderEl.value = appState.lastInput.gender;
+        if (hourEl && typeof appState.lastInput.hour === `number`) hourEl.value = String(appState.lastInput.hour);
+      }
+
       renderSavedProfiles();
-      renderHieuTuViGrid();
-      renderHieuPythaGrid();
-      renderHieuElementsChart();
-      renderEncyclopediaChips();
+      runCalculation();
+      renderTuViBoard();
+      initWuXingChart();
+      renderEncyCategories();
       filterEncyclopedia();
 
-      if (window.lucide && typeof window.lucide.createIcons === `function`) {
-        window.lucide.createIcons();
-      }
       if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
         window.notebookAppApi.notifyAppReady();
       }
     }
 
-    document.addEventListener(`DOMContentLoaded`, initApp);
-
-async function sendHuuDuyenToAdmin() {
-  if (!currentCalculated) {
-    setCalcStatus("Vui lòng nhập ngày sinh hợp lệ trước khi gửi nhé.", "error");
-    return;
-  }
-  const url = (typeof window !== "undefined" && window.VTTL_CLOUD_ENDPOINT) || "";
-  if (!url) {
-    setCalcStatus("Chưa kết nối máy chủ Google Apps Script.", "error");
-    return;
-  }
-  const note = window.prompt("Bạn có muốn nhắn thêm 1 câu hỏi hoặc lời gửi gắm cho Admin không? (Có thể để trống)", "") || "";
-  setCalcStatus("Đang gửi hồ sơ Hữu Duyên lên hệ thống...", "");
-  const d = currentCalculated;
-  try {
-    const resp = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({
-        action: "sendHuuDuyen",
-        request: {
-          fullName: d.fullName,
-          dobStr: d.dobStr,
-          lunarStr: d.lunar ? `${d.lunar.lunarDay}/${d.lunar.lunarMonth}/${d.lunar.lunarYear}` : "",
-          hourLabel: CHI[d.hourChiIdx] || "",
-          gender: d.gender,
-          cucName: d.cucName,
-          napAm: d.napAm,
-          pillarsStr: (d.pillars || []).map(p => `${CAN[p.can]} ${CHI[p.chi]}`).join(" - "),
-          numerologyStr: `ĐĐ ${formatMasterDisplay(d.lifePath)} | NS ${formatMasterDisplay(d.birthDayNum)} | ${d.zodiac ? d.zodiac.name : ""}`,
-          summary: `Hồ sơ ${d.fullName} (${d.dobStr}, ${d.cucName})`,
-          note: note
-        }
-      })
-    });
-    const res = await resp.json();
-    if (res && res.ok) {
-      setCalcStatus("✨ Đã gửi hồ sơ Hữu Duyên thành công! Thông báo đã được chuyển thẳng về Gmail & Google Sheet của Admin.", "success");
+    if (document.readyState === `loading`) {
+      document.addEventListener(`DOMContentLoaded`, initPortal);
     } else {
-      setCalcStatus((res && res.messageVi) || "Chưa gửi được lúc này, bạn thử lại sau nhé.", "error");
+      initPortal();
     }
-  } catch (_err) {
-    setCalcStatus("Mạng đang chập chờn, chưa thể gửi hồ sơ Hữu Duyên lúc này.", "error");
-  }
-}

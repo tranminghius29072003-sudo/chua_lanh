@@ -1,0 +1,102 @@
+/* Shared 4-Pillar Navigation Bar (V7.0) */
+.vttl-pillar-bar {
+  position: sticky;
+  top: 0;
+  z-index: 980;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 14px;
+  background: rgba(10, 16, 29, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(223, 170, 91, 0.24);
+  font-family: "Be Vietnam Pro", "Plus Jakarta Sans", system-ui, sans-serif;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.vttl-pillar-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.vttl-pillar-link {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #cbd5e8;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  white-space: nowrap;
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.18s ease,
+    color 0.18s ease,
+    background-color 0.18s ease;
+}
+
+.vttl-pillar-link:hover {
+  border-color: #dfaa5b;
+  color: #f6dfaa;
+  transform: translateY(-1px);
+}
+
+.vttl-pillar-link.active {
+  background: linear-gradient(135deg, #f3d28f, #d4a959);
+  color: #14182a;
+  border-color: transparent;
+  box-shadow: 0 4px 14px rgba(223, 170, 91, 0.26);
+}
+
+.vttl-free-tag,
+.vttl-vip-tag {
+  flex: 0 0 auto;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.vttl-free-tag {
+  color: #8ee5b8;
+  background: rgba(82, 209, 156, 0.12);
+  border: 1px solid rgba(82, 209, 156, 0.3);
+}
+
+.vttl-vip-tag {
+  color: #f7cf7c;
+  background: rgba(223, 170, 91, 0.14);
+  border: 1px solid rgba(223, 170, 91, 0.38);
+}
+
+.vttl-vip-tag.is-unlocked {
+  color: #8ee5b8;
+  background: rgba(82, 209, 156, 0.14);
+  border-color: rgba(82, 209, 156, 0.38);
+}
+
+@media (max-width: 720px) {
+  .vttl-pillar-bar {
+    justify-content: flex-start;
+    padding: 8px 10px;
+    gap: 6px;
+  }
+  .vttl-pillar-link {
+    padding: 6px 12px;
+    font-size: 0.78rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vttl-pillar-link {
+    transition: none;
+  }
+}

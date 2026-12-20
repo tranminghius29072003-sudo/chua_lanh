@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0a101d">
+  <title>Forum Chữa Lành &amp; Trao Đổi Huyền Học — Vũ Trụ Trả Lời</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../src/styles/sharedNav.css?v=7.0">
+  <link rel="stylesheet" href="./forum.css?v=7.0">
+</head>
+<body>
+  <nav class="vttl-pillar-bar" aria-label="Điều hướng hệ thống">
+    <a class="vttl-pillar-link" href="../index.html">🌿 Chữa Lành</a>
+    <a class="vttl-pillar-link" href="../huyen-hoc/index.html">🔒 Huyền Học VIP</a>
+    <a class="vttl-pillar-link" href="../blog/index.html">📰 Blog Hằng Ngày</a>
+    <a class="vttl-pillar-link active" href="./index.html">💬 Forum</a>
+    <span class="vttl-free-tag">✦ Cộng Đồng Ấm Áp</span>
+  </nav>
+
+  <header class="fm-hero">
+    <div class="fm-hero-inner">
+      <div class="fm-kicker">✦ KHÔNG GIAN SẺ CHIA &amp; ĐỒNG ĐIỆU</div>
+      <h1 class="fm-title">Forum <em>Chữa Lành</em> &amp; Trao Đổi Huyền Học</h1>
+      <p class="fm-sub">Nơi mọi người nhẹ nhàng chia sẻ tâm sự, đặt câu hỏi về Tử Vi – Bát Tự – Tarot – Thần Số Học – Kinh Dịch, gửi nhau một trái tim năng lượng và cùng nhau chữa lành mỗi ngày.</p>
+    </div>
+  </header>
+
+  <main class="fm-container">
+    <!-- New Post Composer -->
+    <section class="fm-composer" aria-label="Đăng bài viết mới">
+      <h2 class="fm-sec-title">✍️ Chia Sẻ Câu Chuyện Hoặc Đặt Câu Hỏi Mới</h2>
+      <form id="fm-post-form">
+        <div class="fm-form-grid">
+          <input class="fm-input" id="fm-author" placeholder="Biệt danh của bạn (để trống sẽ là Ẩn danh)" maxlength="40">
+          <select class="fm-select" id="fm-cat">
+            <option value="Chữa lành">🌿 Tâm sự &amp; Chữa lành</option>
+            <option value="Tử Vi">📜 Hỏi đáp Tử Vi</option>
+            <option value="Bát Tự">⚖️ Bát Tự Tứ Trụ</option>
+            <option value="Tarot">🃏 Tarot &amp; Thông điệp</option>
+            <option value="Thần Số Học">🔢 Thần Số Học</option>
+            <option value="Kinh Dịch">☯️ Kinh Dịch &amp; Quẻ</option>
+            <option value="Hỏi đáp">✨ Chia sẻ tổng hợp</option>
+          </select>
+        </div>
+        <input class="fm-input" id="fm-title" required placeholder="Tiêu đề bài viết *" maxlength="120" style="margin-bottom:10px;">
+        <textarea class="fm-textarea" id="fm-content" required rows="3" placeholder="Viết suy nghĩ, trải nghiệm hoặc câu hỏi bạn muốn trao đổi cùng cộng đồng... (giữ sự tử tế &amp; tôn trọng lẫn nhau nhé)"></textarea>
+        <div class="fm-composer-foot">
+          <span class="fm-hint" id="fm-status"></span>
+          <button type="submit" class="fm-btn fm-btn-gold">✦ Đăng Lên Forum</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Filter & Search -->
+    <section class="fm-toolbar">
+      <input class="fm-input" id="fm-search" type="search" placeholder="Tìm chủ đề thảo luận...">
+      <div class="fm-chips" id="fm-chips"></div>
+    </section>
+
+    <!-- Thread List -->
+    <section class="fm-list" id="fm-list" aria-live="polite"></section>
+  </main>
+
+  <script src="../src/cloudConfig.js?v=7.0"></script>
+  <script src="./forum.js?v=7.0"></script>
+</body>
+</html>
