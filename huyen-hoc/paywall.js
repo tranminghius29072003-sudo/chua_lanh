@@ -5,8 +5,8 @@
   // CẤU HÌNH CHUYỂN KHOẢN (CHỈ CẦN SỬA 5 DÒNG NÀY THEO STK CỦA BẠN)
   // =========================================================================
   const BANK_CONFIG = {
-    bankName: "Ngân hàng (Cập nhật trong paywall.js)",
-    bankBin: "", // VD: "970422" (MBBank), "970436" (Vietcombank), "970407" (Techcombank)
+    bankName: "HDBank",
+    bankBin: "970437", // Mã BIN NAPAS chính thức của HDBank (VietQR)
     accountNumber: "040704070016381",
     accountHolder: "TRAN MINH HIEU",
     priceLabel: "99.000đ / trọn gói mở khóa + luận giải chi tiết",
