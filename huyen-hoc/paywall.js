@@ -15,10 +15,10 @@
     {
       id: "basic_1",
       code: "HH59",
-      name: "Cơ Bản (1 môn / 1 người)",
+      name: "Cơ Bản (1 người)",
       price: 59000,
       priceLabel: "59.000đ",
-      desc: "Chọn 1 môn (Tử Vi / Thần Số / Hoàng Đạo) • Áp dụng 1 người."
+      desc: "Mở 4 bài luận giải chi tiết (Lịch pháp, Nạp âm, Tứ Hóa, Thần số & Hoàng đạo) • 1 người."
     },
     {
       id: "private_only",
@@ -26,15 +26,15 @@
       name: "Luận Giải Riêng (1 người)",
       price: 80000,
       priceLabel: "80.000đ",
-      desc: "Bài luận giải chi tiết riêng tư theo câu hỏi • Áp dụng 1 người."
+      desc: "Mở 4 bài luận giải + 1 bài hỏi sâu riêng tư qua Hộp thư • 1 người."
     },
     {
       id: "combo_2",
       code: "HH99",
-      name: "Combo 2 Môn (1 người)",
+      name: "Combo Chuyên Sâu (1 người)",
       price: 99000,
       priceLabel: "99.000đ",
-      desc: "Kết hợp 2 trong 3 môn • Áp dụng 1 người."
+      desc: "Mở 4 bài luận giải + Bàn Tử Vi 12 cung & Biểu đồ Ngũ Hành • 1 người."
     },
     {
       id: "full_sys",
@@ -42,7 +42,7 @@
       name: "Full Hệ Thống (1 người)",
       price: 139000,
       priceLabel: "139.000đ",
-      desc: "Mở trọn bộ 12 cung, Bách khoa & 4 bảng tra cứu • 1 người."
+      desc: "Trọn bộ: 4 bài luận + Bàn 12 cung + Bách khoa 24 mục + 4 bảng tra cứu • 1 người."
     },
     {
       id: "full_deep",
@@ -51,7 +51,7 @@
       price: 159000,
       priceLabel: "159.000đ",
       hot: "ĐƯỢC CHỌN NHIỀU",
-      desc: "Full toàn bộ + 1 bài luận giải hỏi sâu riêng tư • 1 người."
+      desc: "Full toàn bộ hệ thống + 1 bài luận giải hỏi sâu riêng tư • 1 người."
     }
   ];
 
