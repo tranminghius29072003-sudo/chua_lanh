@@ -58,8 +58,23 @@
   let selectedPkg = PACKAGES[4]; // Mặc định gói Full + Hỏi Sâu 159k
 
   const UNLOCK_TIER_KEY = "vttl_hh_vip_tier_v8";
+  const BOUND_PERSON_KEY = "vttl_hh_bound_person_v8";
   // Xóa khóa boolean cũ để tránh mở nhầm toàn bộ cho khách gói thấp
   try { localStorage.removeItem("vttl_hh_vip_unlocked_v7"); } catch (_e) {}
+
+  function getBoundPerson() {
+    try {
+      const raw = localStorage.getItem(BOUND_PERSON_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch (_e) { return null; }
+  }
+
+  function setBoundPerson(p) {
+    try {
+      if (p) localStorage.setItem(BOUND_PERSON_KEY, JSON.stringify(p));
+      else localStorage.removeItem(BOUND_PERSON_KEY);
+    } catch (_e) {}
+  }
 
   function getEndpoint() {
     const url = (typeof window !== "undefined" && window.VTTL_CLOUD_ENDPOINT) || "";
@@ -192,6 +207,7 @@
     });
 
     const existingGate = document.getElementById("hh-paywall-gate");
+    applySinglePersonLock(activeTier);
     if (isFull) {
       if (existingGate) existingGate.remove();
       renderAdminToolbar();
@@ -364,6 +380,20 @@
           } catch (_err) { }
         }
         if (valid) {
+          // Gắn chặt mã VIP vào đúng 01 người / 01 lá số hiện tại trên form
+          const nEl = document.getElementById("inp-name");
+          const dEl = document.getElementById("inp-date");
+          const gEl = document.getElementById("inp-gender");
+          const hEl = document.getElementById("inp-hour");
+          if (dEl && dEl.value) {
+            setBoundPerson({
+              name: (nEl && nEl.value.trim()) || "Đương số",
+              date: dEl.value,
+              gender: (gEl && gEl.value) || "Nam",
+              hour: (hEl && hEl.value) || "4",
+              code: code
+            });
+          }
           setActiveTier(matchedTier);
           const oldGate = document.getElementById("hh-paywall-gate");
           if (oldGate) oldGate.remove();
@@ -380,6 +410,77 @@
         } else {
           msgEl.className = "hh-pay-msg err";
           msgEl.textContent = "Mã mở khóa chưa chính xác hoặc đã bị tắt. Bạn vui lòng kiểm tra lại nhé.";
+        }
+      });
+    }
+  }
+
+  function applySinglePersonLock(activeTier) {
+    const oldBar = document.getElementById("hh-bound-person-bar");
+    if (oldBar) oldBar.remove();
+
+    const nEl = document.getElementById("inp-name");
+    const dEl = document.getElementById("inp-date");
+    const gEl = document.getElementById("inp-gender");
+    const hEl = document.getElementById("inp-hour");
+    const formEls = [nEl, dEl, gEl, hEl].filter(Boolean);
+
+    // Admin hoặc chưa kích hoạt gói -> không khóa ô nhập (để khách thử trước khi mua)
+    if (activeTier === "admin" || activeTier === "none") {
+      formEls.forEach(function (el) {
+        el.disabled = false;
+        el.title = "";
+      });
+      return;
+    }
+
+    let bound = getBoundPerson();
+    if (!bound && dEl && dEl.value) {
+      bound = {
+        name: (nEl && nEl.value.trim()) || "Đương số",
+        date: dEl.value,
+        gender: (gEl && gEl.value) || "Nam",
+        hour: (hEl && hEl.value) || "4"
+      };
+      setBoundPerson(bound);
+    }
+
+    if (!bound) return;
+
+    // Khóa cứng đúng 01 người / 01 ngày giờ sinh đã gắn mã
+    if (nEl) nEl.value = bound.name;
+    if (dEl) dEl.value = bound.date;
+    if (gEl) gEl.value = bound.gender;
+    if (hEl) hEl.value = bound.hour;
+
+    formEls.forEach(function (el) {
+      el.disabled = true;
+      el.title = "Gói VIP này chỉ áp dụng cho 01 người duy nhất đã gắn mã.";
+    });
+
+    // Hiển thị thanh thông báo khóa 01 người + nút đổi sang mã mới nếu muốn xem người khác
+    const secCalc = document.getElementById("sec-calc");
+    if (secCalc) {
+      const bar = document.createElement("div");
+      bar.id = "hh-bound-person-bar";
+      bar.className = "hh-admin-vip-bar";
+      bar.style.borderColor = "rgba(223, 170, 91, 0.5)";
+      bar.style.background = "rgba(223, 170, 91, 0.12)";
+      bar.style.color = "#f5dcb0";
+      bar.style.margin = "0 0 16px 0";
+      bar.innerHTML = [
+        '<span>🔒 <strong>Gói đã gắn cố định 01 người:</strong> ' + bound.name + ' (' + bound.date + ' • ' + bound.gender + ') — không dùng chung để tra người khác.</span>',
+        '<button type="button" class="hh-admin-vip-btn" id="hh-btn-reset-person">🔓 Mua / Nhập mã cho người khác</button>'
+      ].join("");
+      const head = secCalc.querySelector(".section-head");
+      if (head) head.insertAdjacentElement("afterend", bar);
+      else secCalc.prepend(bar);
+
+      bar.querySelector("#hh-btn-reset-person").addEventListener("click", function () {
+        if (window.confirm("Bạn muốn thoát phiên lá số hiện tại để nhập Mã VIP mới cho người khác? (Bạn vẫn có thể nhập lại mã cũ bất cứ lúc nào.)")) {
+          setActiveTier("none");
+          setBoundPerson(null);
+          window.location.reload();
         }
       });
     }
