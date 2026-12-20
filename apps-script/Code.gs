@@ -51,16 +51,83 @@ function setupWorkspaceResources() {
   };
 
   const sh = ensureSheet("TongQuan", ["Loại Tài Nguyên", "Phân Hệ", "Liên Kết Truy Cập Trực Tiếp", "Mô Tả & Ghi Chú Phân Quyền"]);
-  sh.clearContents();
-  sh.appendRow(["Tài Nguyên Không Gian Làm Việc (V7 — tranminghius29072003@gmail.com)", "", "", ""]);
-  sh.appendRow(["Loại Tài Nguyên", "Nền Tảng", "Liên Kết Truy Cập Trực Tiếp", "Mô Tả & Ghi Chú Phân Quyền"]);
-  sh.appendRow(["Thư mục gốc Google Drive", "Google Drive Folder", links.rootFolderUrl, ROOT_FOLDER_NAME]);
-  sh.appendRow(["Thư mục bản lưu nhật ký người dùng", "Drive Subfolder", links.archiveFolderUrl, ARCHIVE_FOLDER_NAME + " (Snapshot HTML/PDF/Trải bài)"]);
-  sh.appendRow(["Ứng dụng Web App V7 (Chữa Lành)", "GitHub Pages", links.webAppUrl, "Không gian chữa lành, Tarot, Thiền, Luận giải riêng tư"]);
-  sh.appendRow(["Đài Huyền Học VIP (5 gói CK)", "GitHub Pages", links.huyenHocUrl, "Tử Vi 12 cung, Bát Tự, Thần Số, Bách Khoa (Khóa CK HDBank)"]);
-  sh.appendRow(["Blog Hằng Ngày (NotebookLM)", "GitHub Pages", links.blogUrl, "Blog tự tạo từ Prompt & JSON NotebookLM"]);
-  sh.appendRow(["Forum Cộng Đồng", "GitHub Pages", links.forumUrl, "Trao đổi Chữa Lành & Huyền Học"]);
-  sh.appendRow(["Bảng cơ sở dữ liệu hiện tại", "Google Spreadsheet", links.sheetUrl, "CSDL kết nối Apps Script (Users, Readings, PrivateReadings, VipPayments, BlogPosts, ForumThreads...)"]);
+  // Xóa sạch cả nội dung, định dạng cũ, đường viền và ô gộp (merged cells) để không bị lệch bố cục
+  sh.getDataRange().breakApart();
+  sh.clear();
+  sh.clearConditionalFormatRules();
+
+  // Bật font & kích thước gọn gàng
+  const fullRange = sh.getRange(1, 1, 12, 4);
+  fullRange.setFontFamily("Roboto").setFontSize(10).setVerticalAlignment("middle").setWrap(true);
+
+  // Tiêu đề chính (Row 1)
+  sh.getRange(1, 1, 1, 4).merge()
+    .setValue("✦ VŨ TRỤ TRẢ LỜI & CHỮA LÀNH V7 — TÀI NGUYÊN KHÔNG GIAN LÀM VIỆC")
+    .setBackground("#141b2d")
+    .setFontColor("#f5dcb0")
+    .setFontSize(14)
+    .setFontWeight("bold")
+    .setHorizontalAlignment("center");
+  sh.setRowHeight(1, 44);
+
+  // Phụ đề (Row 2)
+  sh.getRange(2, 1, 1, 4).merge()
+    .setValue("Chủ quản: " + ADMIN_EMAIL + "  •  Cập nhật lúc: " + new Date().toLocaleString("vi-VN"))
+    .setBackground("#1e2942")
+    .setFontColor("#cbd5e8")
+    .setFontSize(9.5)
+    .setFontStyle("italic")
+    .setHorizontalAlignment("center");
+  sh.setRowHeight(2, 28);
+
+  // Khoảng cách nhẹ (Row 3)
+  sh.setRowHeight(3, 12);
+
+  // Header bảng (Row 4)
+  sh.getRange(4, 1, 1, 4).setValues([[
+    "LOẠI TÀI NGUYÊN", "NỀN TẢNG", "LIÊN KẾT TRUY CẬP TRỰC TIẾP", "MÔ TẢ & GHI CHÚ PHÂN QUYỀN"
+  ]])
+    .setBackground("#2e3b5c")
+    .setFontColor("#f5dcb0")
+    .setFontWeight("bold")
+    .setFontSize(10)
+    .setHorizontalAlignment("center");
+  sh.setRowHeight(4, 34);
+
+  // Dữ liệu các hàng (Row 5..11) với Hyperlink bấm mở trực tiếp
+  const rows = [
+    ["Thư mục gốc Google Drive", "Google Drive", '=HYPERLINK("' + links.rootFolderUrl + '","📁 Mở Thư Mục Gốc")', ROOT_FOLDER_NAME],
+    ["Thư mục bản lưu nhật ký", "Drive Subfolder", '=HYPERLINK("' + links.archiveFolderUrl + '","📂 Mở Thư Mục Bản Lưu")', ARCHIVE_FOLDER_NAME + " (Snapshot HTML, PDF, trải bài)"],
+    ["Web App Chữa Lành (Free)", "GitHub Pages", '=HYPERLINK("' + links.webAppUrl + '","🌿 Mở Không Gian Chữa Lành")', "22 lá Tarot, Phòng thiền, Lọ sao, Đèn trời, Hộp thư Riêng tư"],
+    ["Đài Huyền Học VIP (5 gói CK)", "GitHub Pages", '=HYPERLINK("' + links.huyenHocUrl + '","🔒 Mở Đài Huyền Học VIP")', "Tử Vi 12 cung, Bát Tự, Thần Số, Bách Khoa (QR HDBank)"],
+    ["Blog Hằng Ngày", "GitHub Pages", '=HYPERLINK("' + links.blogUrl + '","📰 Mở Blog Hằng Ngày")', "Tự tạo từ Prompt & JSON NotebookLM"],
+    ["Forum Cộng Đồng", "GitHub Pages", '=HYPERLINK("' + links.forumUrl + '","💬 Mở Forum Chữa Lành")', "Trao đổi, chia sẻ & thả tim năng lượng"],
+    ["Cơ sở dữ liệu hệ thống", "Google Sheets", '=HYPERLINK("' + links.sheetUrl + '","📊 Mở Bảng Dữ Liệu")', "Users, Readings, PrivateReadings, VipPayments, BlogPosts, ForumThreads"]
+  ];
+
+  sh.getRange(5, 1, rows.length, 4).setValues(rows);
+  for (let i = 0; i < rows.length; i++) {
+    const r = 5 + i;
+    const bg = i % 2 === 0 ? "#ffffff" : "#f5f7fb";
+    sh.getRange(r, 1, 1, 4).setBackground(bg).setFontColor("#1a2238");
+    sh.getRange(r, 1).setFontWeight("bold");
+    sh.getRange(r, 2).setHorizontalAlignment("center").setFontColor("#3b4f7a").setFontWeight("bold");
+    sh.getRange(r, 3).setHorizontalAlignment("center").setFontColor("#1d4ed8").setFontWeight("bold");
+    sh.setRowHeight(r, 34);
+  }
+
+  // Viền bảng gọn gàng
+  sh.getRange(4, 1, rows.length + 1, 4).setBorder(true, true, true, true, true, true, "#cbd5e1", SpreadsheetApp.BorderStyle.SOLID);
+
+  // Độ rộng từng cột chuẩn đẹp, không bao giờ bị cắt chữ
+  sh.setColumnWidth(1, 250);
+  sh.setColumnWidth(2, 145);
+  sh.setColumnWidth(3, 240);
+  sh.setColumnWidth(4, 420);
+
+  // Ẩn lưới thừa để nhìn như Dashboard chuyên nghiệp
+  sh.setHiddenGridlines(true);
+  sh.setFrozenRows(4);
 
   Logger.log("SETUP DONE: " + JSON.stringify(links));
   return links;
