@@ -148,6 +148,32 @@ function getWorkspaceLinks_() {
   };
 }
 
+/**
+ * CHẠY HÀM NÀY KHI MUỐN RESET TẤT CẢ TÀI KHOẢN, CHỈ GIỮ LẠI ADMIN (tranminghius29072003@gmail.com):
+ * - KHÔNG xóa bất kỳ tab nào trong Google Sheet.
+ * - Chỉ xóa các dòng tài khoản thường trong tab "Users".
+ */
+function resetNonAdminAccounts() {
+  const sh = ensureSheet("Users", ["userId", "identifier", "pinHash", "role", "authMethod", "displayName", "preferredTheme", "preferredTone", "unlockedCardsJson", "createdAt", "lastSyncAt"]);
+  const values = sh.getDataRange().getValues();
+  let deleted = 0;
+  let keptAdmin = 0;
+  // Xóa từ dưới lên để không lệch chỉ số dòng
+  for (let i = values.length - 1; i >= 1; i--) {
+    const email = String(values[i][1] || "").trim().toLowerCase();
+    const role = String(values[i][3] || "").trim().toLowerCase();
+    if (email === ADMIN_EMAIL.toLowerCase() || role === "admin") {
+      sh.getRange(i + 1, 4).setValue("admin");
+      keptAdmin++;
+    } else {
+      sh.deleteRow(i + 1);
+      deleted++;
+    }
+  }
+  Logger.log("RESET DONE — Kept Admin: " + keptAdmin + ", Deleted non-admin users: " + deleted);
+  return { ok: true, keptAdmin: keptAdmin, deleted: deleted };
+}
+
 function getSS() {
   return SpreadsheetApp.openById(SPREADSHEET_ID);
 }
@@ -519,6 +545,23 @@ function doPost(e) {
       const shR = ensureSheet("ForumReplies", ["threadId", "author", "text", "createdAtIso"]);
       shR.appendRow([payload.threadId || "", r.author || "Ẩn danh", r.text || "", r.createdAtIso || new Date().toISOString()]);
       return jsonResponse({ ok: true });
+    }
+
+    if (action === "exportDriveSnapshot") {
+      const user = verifyAuth(payload.identifier, payload.pinHash);
+      if (!user) return jsonResponse({ ok: false, messageVi: "Phiên đăng nhập không hợp lệ." });
+      const props = PropertiesService.getScriptProperties();
+      let archId = props.getProperty("ARCHIVE_FOLDER_ID");
+      let folder;
+      try {
+        folder = archId ? DriveApp.getFolderById(archId) : getOrCreateFolder(ARCHIVE_FOLDER_NAME, getOrCreateFolder(ROOT_FOLDER_NAME, null));
+      } catch (_e) {
+        folder = getOrCreateFolder(ARCHIVE_FOLDER_NAME, getOrCreateFolder(ROOT_FOLDER_NAME, null));
+      }
+      const fileName = String(payload.fileName || ("VuTruTraLoi_SoTay_" + Date.now() + ".html"));
+      const blob = Utilities.newBlob(String(payload.htmlContent || ""), "text/html", fileName);
+      const file = folder.createFile(blob);
+      return jsonResponse({ ok: true, fileId: file.getId(), fileUrl: file.getUrl() });
     }
 
     if (action === "syncBundle") {
