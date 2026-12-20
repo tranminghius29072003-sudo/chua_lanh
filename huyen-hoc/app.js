@@ -1172,3 +1172,48 @@
     }
 
     document.addEventListener(`DOMContentLoaded`, initApp);
+
+async function sendHuuDuyenToAdmin() {
+  if (!currentCalculated) {
+    setCalcStatus("Vui lòng nhập ngày sinh hợp lệ trước khi gửi nhé.", "error");
+    return;
+  }
+  const url = (typeof window !== "undefined" && window.VTTL_CLOUD_ENDPOINT) || "";
+  if (!url) {
+    setCalcStatus("Chưa kết nối máy chủ Google Apps Script.", "error");
+    return;
+  }
+  const note = window.prompt("Bạn có muốn nhắn thêm 1 câu hỏi hoặc lời gửi gắm cho Admin không? (Có thể để trống)", "") || "";
+  setCalcStatus("Đang gửi hồ sơ Hữu Duyên lên hệ thống...", "");
+  const d = currentCalculated;
+  try {
+    const resp = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        action: "sendHuuDuyen",
+        request: {
+          fullName: d.fullName,
+          dobStr: d.dobStr,
+          lunarStr: d.lunar ? `${d.lunar.lunarDay}/${d.lunar.lunarMonth}/${d.lunar.lunarYear}` : "",
+          hourLabel: CHI[d.hourChiIdx] || "",
+          gender: d.gender,
+          cucName: d.cucName,
+          napAm: d.napAm,
+          pillarsStr: (d.pillars || []).map(p => `${CAN[p.can]} ${CHI[p.chi]}`).join(" - "),
+          numerologyStr: `ĐĐ ${formatMasterDisplay(d.lifePath)} | NS ${formatMasterDisplay(d.birthDayNum)} | ${d.zodiac ? d.zodiac.name : ""}`,
+          summary: `Hồ sơ ${d.fullName} (${d.dobStr}, ${d.cucName})`,
+          note: note
+        }
+      })
+    });
+    const res = await resp.json();
+    if (res && res.ok) {
+      setCalcStatus("✨ Đã gửi hồ sơ Hữu Duyên thành công! Thông báo đã được chuyển thẳng về Gmail & Google Sheet của Admin.", "success");
+    } else {
+      setCalcStatus((res && res.messageVi) || "Chưa gửi được lúc này, bạn thử lại sau nhé.", "error");
+    }
+  } catch (_err) {
+    setCalcStatus("Mạng đang chập chờn, chưa thể gửi hồ sơ Hữu Duyên lúc này.", "error");
+  }
+}

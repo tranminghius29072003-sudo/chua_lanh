@@ -152,7 +152,63 @@ function doPost(e) {
         req.contextNote || "", "pending", req.createdAtIso || new Date().toISOString(),
         "", ""
       ]);
+      try {
+        const qs = Array.isArray(req.questions) ? req.questions : [];
+        MailApp.sendEmail({
+          to: ADMIN_EMAIL,
+          subject: "🌙 [Hữu Duyên Mới] Yêu cầu luận giải từ " + (req.fullName || user.displayName),
+          body: [
+            "Bạn vừa nhận được một yêu cầu luận giải riêng tư mới trên Vũ Trụ Trả Lời:",
+            "",
+            "- Người gửi: " + (req.fullName || user.displayName) + " (" + user.identifier + ")",
+            "- Tuổi / Ngày sinh: " + (req.ageOrDob || "—"),
+            "- Giới tính: " + (req.gender || "—"),
+            "- Giờ sinh: " + (req.birthTime || "—"),
+            "- Nơi sinh: " + (req.birthPlace || "—"),
+            "- Bộ môn: " + (req.discipline || "—"),
+            "- Câu hỏi 1: " + (qs[0] || "—"),
+            "- Câu hỏi 2: " + (qs[1] || "—"),
+            "- Câu hỏi 3: " + (qs[2] || "—"),
+            "- Bối cảnh: " + (req.contextNote || "—"),
+            "",
+            "Hãy vào web -> 🌙 Luận Giải Riêng Tư -> 👑 Admin NotebookLM để Copy Prompt và trả lời riêng tư nhé!"
+          ].join("\n")
+        });
+      } catch (_mailErr) {}
       return jsonResponse({ ok: true, id: req.id });
+    }
+
+    if (action === "sendHuuDuyen") {
+      const req = payload.request || {};
+      const id = "hd-" + Date.now().toString(36);
+      const nowIso = new Date().toISOString();
+      const sh = ensurePrivateReadingsSheet();
+      sh.appendRow([
+        id, "guest-huuduyen", req.contact || "Khách Đài Huyền Học", req.fullName || "Khách",
+        req.fullName || "Khách", req.dobStr || "", req.gender || "", req.cucName || "",
+        req.hourLabel || "", "huu_duyen_huyen_hoc", JSON.stringify([req.summary || "Hữu duyên xem lá số từ Đài Huyền Học"]),
+        req.note || "", "pending", nowIso, "", ""
+      ]);
+      try {
+        MailApp.sendEmail({
+          to: ADMIN_EMAIL,
+          subject: "✨ [Đài Huyền Học] Hồ sơ Hữu Duyên mới: " + (req.fullName || "Khách"),
+          body: [
+            "Có người vừa gửi hồ sơ Hữu Duyên từ trang Đài Huyền Học Đông – Tây:",
+            "",
+            "- Họ tên: " + (req.fullName || "—"),
+            "- Dương lịch: " + (req.dobStr || "—") + " | Âm lịch: " + (req.lunarStr || "—"),
+            "- Giờ sinh: " + (req.hourLabel || "—") + " | Giới tính: " + (req.gender || "—"),
+            "- Ngũ Hành Cục: " + (req.cucName || "—") + " | Nạp âm: " + (req.napAm || "—"),
+            "- Tứ Trụ: " + (req.pillarsStr || "—"),
+            "- Thần Số Học & Mặt Trời: " + (req.numerologyStr || "—"),
+            "- Lời nhắn / Câu hỏi: " + (req.note || "Hữu duyên nhờ xem tổng quan"),
+            "",
+            "Hồ sơ đã được lưu vào tab PrivateReadings trên Google Sheet của bạn!"
+          ].join("\n")
+        });
+      } catch (_mailErr) {}
+      return jsonResponse({ ok: true, id: id, messageVi: "✨ Đã gửi hồ sơ Hữu Duyên tới Admin thành công!" });
     }
 
     if (action === "listMyPrivateReadings") {
