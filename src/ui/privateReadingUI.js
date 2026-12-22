@@ -35,11 +35,8 @@
     overlay.innerHTML = [
       "<div class='pr-modal' role='dialog' aria-modal='true' aria-label='Góc Luận Giải Riêng Tư'>",
       "  <div class='pr-header'>",
-      "    <h2 class='pr-header-title'>✦ Góc Luận Giải Riêng Tư &amp; Chữa Lành</h2>",
-      "    <div style='display:flex;align-items:center;gap:8px;'>",
-      "      <a href='./huyen-hoc/index.html' class='pr-btn pr-btn-secondary' style='padding:7px 12px;font-size:0.8rem;text-decoration:none;'>🧭 Đài Huyền Học</a>",
-      "      <button type='button' class='pr-close-btn' aria-label='Đóng'>✕</button>",
-      "    </div>",
+      "    <h2 class='pr-header-title'>✦ Góc Luận Giải Riêng Tư (1-1)</h2>",
+      "    <button type='button' class='pr-close-btn' aria-label='Đóng'>✕</button>",
       "  </div>",
       "  <div class='pr-tabs' id='pr-tabs-bar'></div>",
       "  <div class='pr-body' id='pr-modal-body'></div>",
@@ -65,6 +62,7 @@
     }
 
     fab.addEventListener("click", openModal);
+    window.VTTL_OPEN_PRIVATE_READING = openModal;
     closeBtn.addEventListener("click", closeModal);
     overlay.addEventListener("click", function (e) {
       if (e.target === overlay) closeModal();

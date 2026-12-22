@@ -1,0 +1,75 @@
+/* V11.0 Clean & Focused Healing Sanctuary Layout + Guided Steps */
+.vttl-guide-banner {
+  max-width: 1120px;
+  margin: 16px auto 4px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(19, 29, 51, 0.88), rgba(12, 18, 34, 0.92));
+  border: 1px solid rgba(223, 170, 91, 0.26);
+  color: #e6ebf8;
+  font-family: "Be Vietnam Pro", "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+.vttl-guide-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.vttl-guide-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #f5dcb0;
+}
+
+.vttl-guide-toggle {
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.05);
+  color: #cbd5e8;
+  font-size: 0.74rem;
+  cursor: pointer;
+}
+
+.vttl-guide-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 10px;
+}
+
+.vttl-guide-step {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: #cbd5e8;
+}
+
+.vttl-guide-step strong {
+  display: block;
+  color: #f5dcb0;
+  margin-bottom: 2px;
+  font-size: 0.84rem;
+}
+
+/* Wider, calmer breathing room for main Chữa Lành container */
+#app-root .app-shell,
+#app-root main,
+#app-root .container {
+  max-width: 1120px !important;
+}
+
+@media (max-width: 640px) {
+  .vttl-guide-banner {
+    margin: 10px 10px 4px;
+    padding: 12px 14px;
+  }
+}

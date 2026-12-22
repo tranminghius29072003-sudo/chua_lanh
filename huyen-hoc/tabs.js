@@ -9,10 +9,11 @@
     "sec-calc": false,
     "sec-sample": false,
     "sec-ency": false,
-    "sec-tables": false
+    "sec-tables": false,
+    "sec-private": false
   };
 
-  const TAB_IDS = ["sec-calc", "sec-sample", "sec-ency", "sec-tables"];
+  const TAB_IDS = ["sec-calc", "sec-sample", "sec-ency", "sec-tables", "sec-private"];
 
   function initTabs() {
     const navLinks = Array.from(document.querySelectorAll(".jump-nav a[href^='#sec-']"));

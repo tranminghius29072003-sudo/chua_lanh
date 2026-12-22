@@ -796,39 +796,9 @@
 
             dom("button", {
               type: "button",
-              id: "btn-sound-toggle",
-              className: "nav-pill-btn",
-              "aria-pressed": String(sound.isEnabled()),
-              onClick: function () {
-                const next = !sound.isEnabled();
-                sound.setEnabled(next);
-                render();
-                announce(next ? "Đã bật âm thanh nền dịu nhẹ." : "Đã tắt âm thanh.", false);
-              }
-            }, [
-              dom("span", { "aria-hidden": "true", text: sound.isEnabled() ? "♪" : "✕" }),
-              dom("span", { text: sound.isEnabled() ? "Âm thanh: Bật" : "Âm thanh: Tắt" })
-            ]),
-
-            dom("button", {
-              type: "button",
-              id: "btn-fx-toggle",
-              className: "nav-pill-btn",
-              "aria-pressed": String(cosmicFx.isEnabled()),
-              onClick: function () {
-                const next = !cosmicFx.isEnabled();
-                cosmicFx.setEnabled(next);
-                if (next) cosmicFx.triggerBurst();
-                render();
-                announce(next ? "Đã bật hiệu ứng sao băng & bụi sao tương tác." : "Đã tắt hiệu ứng sao nền.", false);
-              }
-            }, cosmicFx.isEnabled() ? "✨ Sao băng: Bật" : "✨ Sao băng: Tắt"),
-
-            dom("button", {
-              type: "button",
               id: "btn-sound-mixer",
               className: "nav-pill-btn",
-              "aria-label": "Tùy chỉnh không gian âm thanh thư giãn",
+              "aria-label": "Mở nhạc thư giãn và YouTube",
               onClick: function () {
                 if (typeof window.VTTL_OPEN_AMBIENT === "function") {
                   window.VTTL_OPEN_AMBIENT();
@@ -837,7 +807,7 @@
                 state.modal = "soundMixer";
                 render();
               }
-            }, "🎧 Âm cảnh (5 âm)"),
+            }, "🎧 Nhạc & YouTube"),
 
             dom("button", {
               type: "button",
