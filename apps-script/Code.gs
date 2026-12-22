@@ -102,7 +102,7 @@ function setupWorkspaceResources() {
     ["Thư mục gốc Google Drive", "Google Drive", '=HYPERLINK("' + links.rootFolderUrl + '","📁 Mở Thư Mục Gốc")', ROOT_FOLDER_NAME],
     ["Thư mục bản lưu nhật ký", "Drive Subfolder", '=HYPERLINK("' + links.archiveFolderUrl + '","📂 Mở Thư Mục Bản Lưu")', ARCHIVE_FOLDER_NAME + " (Snapshot HTML, PDF, trải bài)"],
     ["Web App Chữa Lành (Free)", "GitHub Pages", '=HYPERLINK("' + links.webAppUrl + '","🌿 Mở Không Gian Chữa Lành")', "22 lá Tarot, Phòng thiền, Lọ sao, Đèn trời, Hộp thư Riêng tư"],
-    ["Đài Huyền Học VIP (5 gói CK)", "GitHub Pages", '=HYPERLINK("' + links.huyenHocUrl + '","🔒 Mở Đài Huyền Học VIP")', "Tử Vi 12 cung, Bát Tự, Thần Số, Bách Khoa (QR HDBank)"],
+    ["Đài Huyền Học Đông – Tây (Free)", "GitHub Pages", '=HYPERLINK("' + links.huyenHocUrl + '","🧭 Mở Đài Huyền Học Miễn Phí")', "Tử Vi 12 cung, Bát Tự, Thần Số, Bách Khoa 24 mục, 4 Bảng tra cứu (100% Miễn phí)"],
     ["Blog Hằng Ngày", "GitHub Pages", '=HYPERLINK("' + links.blogUrl + '","📰 Mở Blog Hằng Ngày")', "Tự tạo từ Prompt & JSON NotebookLM"],
     ["Forum Cộng Đồng", "GitHub Pages", '=HYPERLINK("' + links.forumUrl + '","💬 Mở Forum Chữa Lành")', "Trao đổi, chia sẻ & thả tim năng lượng"],
     ["Cơ sở dữ liệu hệ thống", "Google Sheets", '=HYPERLINK("' + links.sheetUrl + '","📊 Mở Bảng Dữ Liệu")', "Users, Readings, PrivateReadings, VipPayments, BlogPosts, ForumThreads"]
