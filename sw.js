@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_NAME = "vu-tru-tra-loi-static-v13-0";
+const CACHE_NAME = "vu-tru-tra-loi-static-v14-0";
 const STATIC_ASSETS = [
   "./",
   "./index.html",

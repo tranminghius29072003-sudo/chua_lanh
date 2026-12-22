@@ -184,6 +184,62 @@ main section {
   color: #0a101d !important;
 }
 
+/* 9. V14 Today Hours Grid & I-Ching Hexagram Lines */
+.v14-hours-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (max-width: 760px) {
+  .v14-hours-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.v14-hour-chip {
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: rgba(10, 16, 29, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.82rem;
+}
+
+.v14-hour-chip.is-hd {
+  background: rgba(228, 185, 108, 0.11);
+  border-color: rgba(228, 185, 108, 0.42);
+}
+
+.v14-hex-wrap {
+  display: grid;
+  gap: 7px;
+  max-width: 170px;
+  margin: 10px 0;
+}
+
+.v14-hex-row {
+  display: flex;
+  gap: 14px;
+  height: 9px;
+}
+
+.v14-yang,
+.v14-yin {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #e4b96c, #f6e0b5);
+}
+
+.v14-yang { width: 100%; }
+.v14-yin { flex: 1; }
+
+.v14-hex-row.is-mov .v14-yang,
+.v14-hex-row.is-mov .v14-yin {
+  background: linear-gradient(90deg, #7cc4e8, #52d19c);
+  box-shadow: 0 0 8px rgba(82, 209, 156, 0.45);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .section-block,
   main section,

@@ -982,54 +982,157 @@
       "Huynh Đệ": `Anh chị em, bạn tri kỷ gần gũi và sự tương trợ trong những chặng đường quan trọng.`
     };
 
+    const THAI_TUE_RING_12 = [`Thái Tuế`, `Thiếu Dương`, `Tang Môn`, `Thiếu Âm`, `Quan Phù`, `Tử Phù`, `Tuế Phá`, `Long Đức`, `Bạch Hổ`, `Phúc Đức`, `Điếu Khách`, `Trực Phù`];
+    const LOC_TON_RING_12 = [`Bác Sĩ`, `Lực Sĩ`, `Thanh Long`, `Tiểu Hao`, `Tướng Quân`, `Tấu Thư`, `Phi Liêm`, `Hỷ Thần`, `Bệnh Phù`, `Đại Hao`, `Phục Binh`, `Quan Phủ`];
+    const TRUONG_SINH_12 = [`Tràng Sinh`, `Mộc Dục`, `Quan Đới`, `Lâm Quan`, `Đế Vượng`, `Suy`, `Bệnh`, `Tử`, `Mộ`, `Tuyệt`, `Thai`, `Dưỡng`];
+    const TRUONG_SINH_START_BY_CUC = { 2: 8, 3: 11, 4: 5, 5: 8, 6: 2 }; // Thủy/Thổ->Thân(8), Mộc->Hợi(11), Kim->Tỵ(5), Hỏa->Dần(2)
+
     function buildActivePalaces() {
       if (!lastComputed) return SAMPLE_PALACES;
       const p = lastComputed;
-      const starsByChi = Array.from({ length: 12 }, () => []);
-      const put = (idx, star) => starsByChi[((idx % 12) + 12) % 12].push(star);
+      const yearCan = p.canNamIdx;
+      const yearChi = p.chiNamIdx;
+      const hourChiIdx = p.hourIdx;
+      const lunar = p.lunar;
+      const isThuan = (p.amDuong === `Dương Nam` || p.amDuong === `Âm Nữ`);
 
-      // An 14 Chính Tinh chuẩn theo vị trí Tử Vi & Thiên Phủ của đương số
+      const starsByChi = Array.from({ length: 12 }, () => []);
+      const catByChi = Array.from({ length: 12 }, () => []);
+      const hungByChi = Array.from({ length: 12 }, () => []);
+      const otherByChi = Array.from({ length: 12 }, () => []);
+      const tsByChi = Array.from({ length: 12 }, () => ``);
+      const tuanByChi = Array.from({ length: 12 }, () => false);
+      const trietByChi = Array.from({ length: 12 }, () => false);
+
+      const mod12 = n => ((n % 12) + 12) % 12;
+      const putMain = (idx, s) => starsByChi[mod12(idx)].push(s);
+      const putCat = (idx, s) => catByChi[mod12(idx)].push(s);
+      const putHung = (idx, s) => hungByChi[mod12(idx)].push(s);
+      const putOther = (idx, s) => otherByChi[mod12(idx)].push(s);
+
+      // 1. 14 Chính Tinh
       const tv = p.tuViChiIdx;
       const tp = p.thienPhuChiIdx;
-      put(tv, `Tử Vi`);
-      put(tv - 1, `Thiên Cơ`);
-      put(tv - 3, `Thái Dương`);
-      put(tv - 4, `Vũ Khúc`);
-      put(tv - 5, `Thiên Đồng`);
-      put(tv - 8, `Liêm Trinh`);
+      putMain(tv, `Tử Vi`); putMain(tv - 1, `Thiên Cơ`); putMain(tv - 3, `Thái Dương`);
+      putMain(tv - 4, `Vũ Khúc`); putMain(tv - 5, `Thiên Đồng`); putMain(tv - 8, `Liêm Trinh`);
+      putMain(tp, `Thiên Phủ`); putMain(tp + 1, `Thái Âm`); putMain(tp + 2, `Tham Lang`);
+      putMain(tp + 3, `Cự Môn`); putMain(tp + 4, `Thiên Tướng`); putMain(tp + 5, `Thiên Lương`);
+      putMain(tp + 6, `Thất Sát`); putMain(tp + 10, `Phá Quân`);
 
-      put(tp, `Thiên Phủ`);
-      put(tp + 1, `Thái Âm`);
-      put(tp + 2, `Tham Lang`);
-      put(tp + 3, `Cự Môn`);
-      put(tp + 4, `Thiên Tướng`);
-      put(tp + 5, `Thiên Lương`);
-      put(tp + 6, `Thất Sát`);
-      put(tp + 10, `Phá Quân`);
+      // 2. Vòng Thái Tuế (12 sao)
+      THAI_TUE_RING_12.forEach((star, i) => {
+        const idx = mod12(yearChi + i);
+        if ([`Bạch Hổ`, `Tang Môn`, `Quan Phù`, `Điếu Khách`].includes(star)) putHung(idx, star);
+        else putOther(idx, star);
+      });
 
-      const isThuan = (p.amDuong === `Dương Nam` || p.amDuong === `Âm Nữ`);
-      const danCan = ((p.canNamIdx % 5) * 2 + 2) % 10;
+      // 3. Lộc Tồn, Kình Dương, Đà La & Vòng Bác Sĩ (12 sao)
+      const LOC_TON_MAP = [2, 3, 5, 6, 5, 6, 8, 9, 11, 0];
+      const locTonChi = LOC_TON_MAP[yearCan];
+      putCat(locTonChi, `Lộc Tồn`);
+      putHung(locTonChi + 1, `Kình Dương`);
+      putHung(locTonChi - 1, `Đà La`);
+      LOC_TON_RING_12.forEach((star, i) => {
+        const idx = isThuan ? mod12(locTonChi + i) : mod12(locTonChi - i);
+        if ([`Thanh Long`, `Hỷ Thần`].includes(star)) putCat(idx, star);
+        else if ([`Tiểu Hao`, `Đại Hao`, `Bệnh Phù`, `Phục Binh`].includes(star)) putHung(idx, star);
+        else putOther(idx, star);
+      });
+
+      // 4. Vòng Tràng Sinh (12 cung)
+      const tsStart = TRUONG_SINH_START_BY_CUC[p.cuc.num] ?? 8;
+      TRUONG_SINH_12.forEach((stage, i) => {
+        const idx = isThuan ? mod12(tsStart + i) : mod12(tsStart - i);
+        tsByChi[idx] = stage;
+      });
+
+      // 5. Lục Cát: Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt
+      const taPhuChi = mod12(4 + lunar.lunarMonth - 1);
+      const huuBatChi = mod12(10 - (lunar.lunarMonth - 1));
+      const vanXuongChi = mod12(10 - hourChiIdx);
+      const vanKhucChi = mod12(4 + hourChiIdx);
+      putCat(taPhuChi, `Tả Phù`); putCat(huuBatChi, `Hữu Bật`);
+      putCat(vanXuongChi, `Văn Xương`); putCat(vanKhucChi, `Văn Khúc`);
+      const KHOI_MAP = [1, 0, 11, 11, 1, 0, 6, 6, 3, 3];
+      const VIET_MAP = [7, 8, 9, 9, 7, 8, 2, 2, 5, 5];
+      putCat(KHOI_MAP[yearCan], `Thiên Khôi`);
+      putCat(VIET_MAP[yearCan], `Thiên Việt`);
+
+      // 6. Lục Sát còn lại: Địa Không, Địa Kiếp, Hỏa Tinh, Linh Tinh
+      putHung(11 + hourChiIdx, `Địa Kiếp`);
+      putHung(11 - hourChiIdx, `Địa Không`);
+      let hoaBase = 2, linhBase = 10;
+      if ([2, 6, 10].includes(yearChi)) { hoaBase = 1; linhBase = 3; }
+      else if ([8, 0, 4].includes(yearChi)) { hoaBase = 2; linhBase = 10; }
+      else if ([5, 9, 1].includes(yearChi)) { hoaBase = 3; linhBase = 10; }
+      else { hoaBase = 9; linhBase = 10; }
+      putHung(isThuan ? hoaBase + hourChiIdx : hoaBase - hourChiIdx, `Hỏa Tinh`);
+      putHung(isThuan ? linhBase - hourChiIdx : linhBase + hourChiIdx, `Linh Tinh`);
+
+      // 7. Thiên Mã, Đào Hoa, Hồng Loan, Thiên Hỷ, Kiếp Sát, Hoa Cái, Thiên Đức, Nguyệt Đức, Thiên Hình, Thiên Riêu, Tam Thai, Bát Tọa, Ân Quang, Thiên Quý
+      const MA_MAP = { 2:8, 6:8, 10:8, 8:2, 0:2, 4:2, 5:11, 9:11, 1:11, 11:5, 3:5, 7:5 };
+      const DAO_MAP = { 2:3, 6:3, 10:3, 8:9, 0:9, 4:9, 5:6, 9:6, 1:6, 11:0, 3:0, 7:0 };
+      const KIEP_MAP = { 5:2, 9:2, 1:2, 11:8, 3:8, 7:8, 2:11, 6:11, 10:11, 8:5, 0:5, 4:5 };
+      const HC_MAP = { 5:1, 9:1, 1:1, 11:7, 3:7, 7:7, 2:10, 6:10, 10:10, 8:4, 0:4, 4:4 };
+      putCat(MA_MAP[yearChi], `Thiên Mã`);
+      putOther(DAO_MAP[yearChi], `Đào Hoa`);
+      const hongLoanChi = mod12(3 - yearChi);
+      putCat(hongLoanChi, `Hồng Loan`);
+      putCat(hongLoanChi + 6, `Thiên Hỷ`);
+      putHung(KIEP_MAP[yearChi], `Kiếp Sát`);
+      putOther(HC_MAP[yearChi], `Hoa Cái`);
+      putCat(9 + yearChi, `Thiên Đức`);
+      putCat(5 + yearChi, `Nguyệt Đức`);
+      putHung(yearChi + 1, `Thiên Không`);
+      putHung(9 + lunar.lunarMonth - 1, `Thiên Hình`);
+      putOther(1 + lunar.lunarMonth - 1, `Thiên Riêu`);
+      putCat(taPhuChi + lunar.lunarDay - 1, `Tam Thai`);
+      putCat(huuBatChi - (lunar.lunarDay - 1), `Bát Tọa`);
+      putCat(vanXuongChi + lunar.lunarDay - 2, `Ân Quang`);
+      putCat(vanKhucChi - lunar.lunarDay + 2, `Thiên Quý`);
+
+      // 8. Tuần Không & Triệt Lộ
+      const giapStart = mod12(yearChi - yearCan);
+      tuanByChi[mod12(giapStart + 10)] = true;
+      tuanByChi[mod12(giapStart + 11)] = true;
+      const TRIET_MAP = { 0:[8,9], 5:[8,9], 1:[6,7], 6:[6,7], 2:[4,5], 7:[4,5], 3:[2,3], 8:[2,3], 4:[0,1], 9:[0,1] };
+      (TRIET_MAP[yearCan] || []).forEach(c => { trietByChi[c] = true; });
+
+      const danCan = ((yearCan % 5) * 2 + 2) % 10;
       const out = {};
 
       for (let chiIdx = 0; chiIdx < 12; chiIdx++) {
-        const rel = ((chiIdx - p.menhChiIdx) % 12 + 12) % 12;
+        const rel = mod12(chiIdx - p.menhChiIdx);
         const baseName = PALACE_NAMES_12[rel];
         const isThan = chiIdx === p.thanChiIdx;
         const fullName = isThan ? `${baseName} (THÂN)` : baseName;
-        const canIdx = (danCan + ((chiIdx - 2 + 12) % 12)) % 10;
+        const canIdx = (danCan + mod12(chiIdx - 2)) % 10;
         const stars = starsByChi[chiIdx];
         const chinhTinh = stars.length ? stars.join(` · `) : `Vô Chính Diệu`;
 
-        // Gắn Tứ Hóa đúng sao tương ứng (tuHoa là mảng [Lộc, Quyền, Khoa, Kỵ])
         const hoaTags = [];
         if (Array.isArray(p.tuHoa)) {
-          if (stars.includes(p.tuHoa[0])) hoaTags.push(`Hóa Lộc (${p.tuHoa[0]})`);
-          if (stars.includes(p.tuHoa[1])) hoaTags.push(`Hóa Quyền (${p.tuHoa[1]})`);
-          if (stars.includes(p.tuHoa[2])) hoaTags.push(`Hóa Khoa (${p.tuHoa[2]})`);
-          if (stars.includes(p.tuHoa[3])) hoaTags.push(`Hóa Kỵ (${p.tuHoa[3]})`);
+          if (stars.includes(p.tuHoa[0])) hoaTags.push(`Hóa Lộc`);
+          if (stars.includes(p.tuHoa[1])) hoaTags.push(`Hóa Quyền`);
+          if (stars.includes(p.tuHoa[2])) hoaTags.push(`Hóa Khoa`);
+          if (stars.includes(p.tuHoa[3])) hoaTags.push(`Hóa Kỵ`);
         }
 
-        const dvStep = isThuan ? rel : ((12 - rel) % 12);
+        const catList = catByChi[chiIdx];
+        const hungList = hungByChi[chiIdx];
+        const otherList = otherByChi[chiIdx];
+        const ttList = [];
+        if (tuanByChi[chiIdx]) ttList.push(`Tuần`);
+        if (trietByChi[chiIdx]) ttList.push(`Triệt`);
+        const tuanTriet = ttList.length ? ttList.join(` · `) : `Không`;
+
+        const previewSubs = [
+          ...hoaTags.map(h => `<span style="color:#f6e0b5;font-weight:600;">${h}</span>`),
+          ...catList.slice(0, 3).map(s => `<span style="color:#6ee7b7;">${s}</span>`),
+          ...hungList.slice(0, 2).map(s => `<span style="color:#fda4af;">${s}</span>`)
+        ].join(` · `);
+
+        const dvStep = isThuan ? rel : mod12(12 - rel);
         const dvStart = p.cuc.num + dvStep * 10;
         const tamHop = [(chiIdx + 4) % 12, (chiIdx + 8) % 12];
         const xung = (chiIdx + 6) % 12;
@@ -1039,16 +1142,21 @@
           can: CAN[canIdx],
           name: fullName,
           chinhTinh: chinhTinh,
-          phuTinh: hoaTags.length ? hoaTags.join(`, `) : (isThan ? `Cung Cư Thân (Hậu vận)` : `Bình hòa`),
+          phuTinh: previewSubs || otherList.slice(0, 2).join(` · `) || `Bình hòa`,
+          catFull: catList.length ? catList.join(`, `) : `—`,
+          hungFull: hungList.length ? hungList.join(`, `) : `—`,
+          otherFull: otherList.length ? otherList.join(`, `) : `—`,
+          truongSinh: tsByChi[chiIdx],
           daiVan: `${dvStart}–${dvStart + 9}`,
-          tuanTriet: isThan ? `Cư Thân` : `Không`,
+          tuanTriet: tuanTriet,
           tamHop: tamHop,
           xung: xung,
           essay: [
-            `<strong>Cung ${fullName}</strong> tại địa bàn <strong>${CAN[canIdx]} ${CHI[chiIdx]}</strong> của đương số <strong>${escapeHtml(p.name)}</strong>: ${PALACE_MEANINGS[baseName] || ``}`,
+            `<strong>Cung ${fullName}</strong> tại địa bàn <strong>${CAN[canIdx]} ${CHI[chiIdx]}</strong> (Vòng Tràng Sinh: <strong>${tsByChi[chiIdx]}</strong>): ${PALACE_MEANINGS[baseName] || ``}`,
             stars.length
-              ? `Tọa thủ chính tinh <strong>${chinhTinh}</strong>${hoaTags.length ? `, đồng thời hội kích hoạt <strong>${hoaTags.join(` · `)}</strong> theo Can năm ${CAN[p.canNamIdx]}` : ``}. Đại vận qua cung này rơi vào giai đoạn <strong>${dvStart}–${dvStart + 9} tuổi</strong>.`
-              : `Cung này thuộc thế <strong>Vô Chính Diệu</strong> — cần mượn năng lượng chính tinh xung chiếu tại cung đối diện <strong>${CHI[xung]}</strong> và hai cung tam hợp để luận giải toàn diện.`
+              ? `Chính tinh tọa thủ: <strong>${chinhTinh}</strong>${hoaTags.length ? ` • Kích hoạt <strong>${hoaTags.join(` · `)}</strong>` : ``}. Đại vận qua cung này rơi vào giai đoạn <strong>${dvStart}–${dvStart + 9} tuổi</strong>.`
+              : `Cung thuộc thế <strong>Vô Chính Diệu</strong> — mượn lực chính tinh xung chiếu từ cung <strong>${CHI[xung]}</strong> và hai cung tam hợp để luận toàn diện.`,
+            `<strong>Cát tinh hội tụ:</strong> ${catList.length ? catList.join(`, `) : `Chưa có cát tinh lớn`}. <br><strong>Sát / Bại tinh cần lưu ý:</strong> ${hungList.length ? hungList.join(`, `) : `Bình hòa, ít sát tinh`}. <br><strong>Vòng Thái Tuế &amp; Trung tinh:</strong> ${otherList.length ? otherList.join(`, `) : `—`}.`
           ]
         };
       }
@@ -1085,8 +1193,8 @@
             <div class="palace-main-stars">${p.chinhTinh}</div>
             <div class="palace-sub-stars">${p.phuTinh}</div>
             <div class="palace-footer">
-              <span>ĐV ${p.daiVan}</span>
-              <span>${p.tuanTriet === `Không` ? `` : p.tuanTriet}</span>
+              <span>ĐV ${p.daiVan}${p.truongSinh ? ` · ${p.truongSinh}` : ``}</span>
+              <span style="color:#f6e0b5;">${p.tuanTriet === `Không` ? `` : p.tuanTriet}</span>
             </div>
           </button>
         `;
@@ -1136,7 +1244,10 @@
         </div>
         <div class="observation-well" style="display:grid; gap:6px; font-size:0.86rem;">
           <div><strong>Chính tinh:</strong> <span style="color:var(--primary);">${p.chinhTinh}</span></div>
-          <div><strong>Phụ tinh tiêu biểu:</strong> ${p.phuTinh}</div>
+          ${p.truongSinh ? `<div><strong>Vòng Tràng Sinh:</strong> <span style="color:var(--tertiary);">${p.truongSinh}</span></div>` : ``}
+          ${p.catFull ? `<div><strong>Cát tinh:</strong> <span style="color:#6ee7b7;">${p.catFull}</span></div>` : `<div><strong>Phụ tinh tiêu biểu:</strong> ${p.phuTinh}</div>`}
+          ${p.hungFull ? `<div><strong>Sát / Bại tinh:</strong> <span style="color:#fda4af;">${p.hungFull}</span></div>` : ``}
+          ${p.otherFull ? `<div><strong>Vòng Thái Tuế &amp; Trung tinh:</strong> ${p.otherFull}</div>` : ``}
           <div><strong>Tuần / Triệt:</strong> ${p.tuanTriet}</div>
           <div><strong>Tam hợp chiếu:</strong> <span style="color:var(--tertiary);">${tamHopNames}</span></div>
           <div><strong>Xung chiếu trực diện:</strong> <span style="color:var(--tertiary);">${xungName}</span></div>
