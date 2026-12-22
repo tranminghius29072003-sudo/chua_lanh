@@ -300,9 +300,11 @@
         return;
       }
 
+      const pendingCount = list.filter(function (x) { return x.status !== "answered"; }).length;
       modalBody.innerHTML = [
-        "<div class='pr-notice'>",
-        "  <strong>👑 Quy trình NotebookLM siêu tốc:</strong> (1) Bấm <strong>Copy Prompt</strong> -> (2) Dán vào NotebookLM -> (3) Copy JSON kết quả từ NotebookLM -> (4) Dán vào ô bên dưới &amp; bấm <strong>Lưu &amp; Gửi Riêng Tư</strong>.",
+        "<div class='pr-notice' style='display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;'>",
+        "  <span><strong>👑 Admin NotebookLM (" + pendingCount + " chờ / " + list.length + " tổng):</strong> (1) Copy Prompt → (2) Dán NotebookLM → (3) Dán JSON trả lời → Lưu &amp; Gửi Riêng Tư.</span>",
+        "  <button type='button' class='pr-btn pr-btn-secondary' id='pr-admin-refresh-btn' style='padding:6px 12px;font-size:0.78rem;'>🔄 Làm mới</button>",
         "</div>",
         list.map(function (req) {
           const isAnswered = req.status === "answered";
@@ -329,6 +331,11 @@
           ].join("");
         }).join("")
       ].join("");
+
+      const refreshBtn = modalBody.querySelector("#pr-admin-refresh-btn");
+      if (refreshBtn) {
+        refreshBtn.addEventListener("click", function () { renderAdminTab(user); });
+      }
 
       modalBody.querySelectorAll(".pr-copy-prompt-btn").forEach(function (btn) {
         btn.addEventListener("click", function () {
