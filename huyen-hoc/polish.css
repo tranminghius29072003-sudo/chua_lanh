@@ -240,10 +240,30 @@ main section {
   box-shadow: 0 0 8px rgba(82, 209, 156, 0.45);
 }
 
-/* 10. V15 Mobile-First Layout Overhaul */
+/* 10. V16 Zen Compact Hero & Mobile-First Layout */
+.v16-compact-hero {
+  padding: 22px 18px 16px !important;
+}
+
+.v16-compact-hero .title {
+  margin: 0 0 6px !important;
+  font-size: clamp(1.55rem, 1.25rem + 1.1vw, 2.15rem) !important;
+}
+
+.v16-compact-hero .hero-lede {
+  margin: 0 0 14px !important;
+  font-size: 0.92rem !important;
+  max-width: 62ch;
+}
+
+.section-header .coord-label {
+  display: none !important;
+}
+
 @media (max-width: 720px) {
-  .hero-header {
-    padding: 18px 12px 14px !important;
+  .hero-header,
+  .v16-compact-hero {
+    padding: 14px 12px 12px !important;
   }
 
   .hero-header .title {

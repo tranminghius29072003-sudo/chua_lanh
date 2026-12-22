@@ -9,51 +9,25 @@
   <link rel="manifest" href="./manifest.webmanifest?v=5.1">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c1020'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='32' fill='%23dec082'%3E%E2%9C%A6%E2%80%8E%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="./src/styles/main.css?v=7.0">
-  <link rel="stylesheet" href="./src/styles/sharedNav.css?v=15.0">
-  <link rel="stylesheet" href="./src/styles/cleanHealing.css?v=15.0">
-  <link rel="stylesheet" href="./src/styles/designSystemV12.css?v=15.0">
+  <link rel="stylesheet" href="./src/styles/sharedNav.css?v=16.0">
+  <link rel="stylesheet" href="./src/styles/cleanHealing.css?v=16.0">
+  <link rel="stylesheet" href="./src/styles/designSystemV12.css?v=16.0">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
 </head>
 <body>
   <nav class="vttl-pillar-bar" aria-label="Điều hướng hệ thống">
-    <a class="vttl-pillar-link active" href="./index.html">🌿 1. Chữa Lành</a>
-    <a class="vttl-pillar-link" href="./huyen-hoc/index.html">🧭 2. Huyền Học &amp; Luận Giải</a>
-    <a class="vttl-pillar-link" href="./blog/index.html">📰 3. Blog Hằng Ngày</a>
-    <a class="vttl-pillar-link" href="./forum/index.html">💬 4. Forum</a>
-    <span class="vttl-free-tag">✦ 100% Miễn Phí</span>
+    <a class="vttl-pillar-link active" href="./index.html">🌿 Chữa Lành</a>
+    <a class="vttl-pillar-link" href="./huyen-hoc/index.html">🔮 Huyền Học</a>
+    <a class="vttl-pillar-link" href="./blog/index.html">📰 Blog</a>
+    <a class="vttl-pillar-link" href="./forum/index.html">💬 Forum</a>
   </nav>
-  <section class="vttl-guide-banner v15-quickstart" aria-label="Bắt đầu nhanh trong 1 chạm">
-    <div class="vttl-guide-head">
-      <div>
-        <span class="vttl-guide-title">✨ Chào bạn — Bạn đang muốn làm gì hôm nay?</span>
-        <p class="v15-qs-sub">Góc nhỏ miễn phí giúp bạn <strong>Rút bài Tarot</strong>, <strong>Xem Tử Vi &amp; Thần Số Học</strong>, và <strong>Thư giãn tâm trí</strong> mỗi ngày.</p>
-      </div>
-      <button type="button" class="vttl-guide-toggle" onclick="var b=this.parentNode.nextElementSibling; b.style.display=b.style.display==='none'?'grid':'none';">Thu gọn / Mở</button>
-    </div>
-    <div class="v15-qs-grid">
-      <button type="button" class="v15-qs-card is-gold" onclick="(function(){var btns=document.querySelectorAll('#app-root button');for(var i=0;i<btns.length;i++){if((btns[i].textContent||'').indexOf('Trải bài')>=0){btns[i].click();break;}}var r=document.getElementById('app-root');if(r)r.scrollIntoView({behavior:'smooth',block:'start'});})()">
-        <span class="v15-qs-icon">🃏</span>
-        <strong>Rút 1 Lá Tarot</strong>
-        <span>30 giây xem thông điệp cho tâm trạng hôm nay</span>
-      </button>
-      <a class="v15-qs-card" href="./huyen-hoc/index.html#sec-calc">
-        <span class="v15-qs-icon">🔮</span>
-        <strong>Xem Tử Vi &amp; Thần Số</strong>
-        <span>Nhập ngày sinh → hiểu tính cách &amp; lá số 12 cung</span>
-      </a>
-      <a class="v15-qs-card" href="./huyen-hoc/index.html#sec-today">
-        <span class="v15-qs-icon">☯️</span>
-        <strong>Ngày Tốt &amp; Gieo Quẻ</strong>
-        <span>Xem giờ đẹp hôm nay &amp; lắc quẻ hỏi việc gấp</span>
-      </a>
-      <a class="v15-qs-card" href="./huyen-hoc/index.html#sec-private">
-        <span class="v15-qs-icon">💌</span>
-        <strong>Hỏi Riêng 1-1</strong>
-        <span>Đặt câu hỏi kín — chỉ mình bạn đọc được đáp án</span>
-      </a>
-    </div>
+  <section class="v16-quickbar" aria-label="Chọn nhanh tính năng">
+    <button type="button" class="v16-qbtn is-primary" onclick="(function(){var btns=document.querySelectorAll('#app-root button');for(var i=0;i<btns.length;i++){if((btns[i].textContent||'').indexOf('Trải bài')>=0){btns[i].click();break;}}var r=document.getElementById('app-root');if(r)r.scrollIntoView({behavior:'smooth',block:'start'});})()">🃏 Rút Bài Tarot</button>
+    <a class="v16-qbtn" href="./huyen-hoc/index.html#sec-calc">🔮 Xem Tử Vi</a>
+    <a class="v16-qbtn" href="./huyen-hoc/index.html#sec-today">☯️ Gieo Quẻ Hôm Nay</a>
+    <a class="v16-qbtn" href="./huyen-hoc/index.html#sec-private">💌 Hỏi Riêng 1-1</a>
   </section>
   <div id="app-root"></div>
 

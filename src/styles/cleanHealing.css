@@ -1,54 +1,88 @@
-/* V15.0 Clean & Focused Healing Sanctuary + 1-Tap Quick-Start Hub + Mobile Polish */
-.vttl-guide-banner {
-  max-width: 1120px;
+/* V16.0 Zen Minimalist Sanctuary Layout — Zero Duplicate Headers & Ultra-Clean Mobile */
+
+/* 1. Minimalist 4-Button Quickbar (No heavy box, pure breathing room) */
+.v16-quickbar {
+  max-width: 1080px;
   margin: 14px auto 6px;
-  padding: 16px 18px;
-  border-radius: 18px;
-  background: linear-gradient(135deg, rgba(19, 29, 51, 0.9), rgba(12, 18, 34, 0.94));
-  border: 1px solid rgba(223, 170, 91, 0.28);
-  color: #e6ebf8;
+  padding: 0 14px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
   font-family: "Be Vietnam Pro", "Plus Jakarta Sans", system-ui, sans-serif;
 }
 
-.vttl-guide-head {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 8px;
-  margin-bottom: 12px;
+.v16-qbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 42px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(17, 27, 46, 0.65);
+  color: #e6ebf8;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  font-family: inherit;
+  white-space: nowrap;
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.18s ease,
+    background-color 0.18s ease;
 }
 
-.vttl-guide-title {
-  display: block;
-  font-size: 0.88rem;
-  font-weight: 700;
-  letter-spacing: 0.03em;
+.v16-qbtn:hover {
+  transform: translateY(-1px);
+  border-color: rgba(228, 185, 108, 0.55);
+  background: rgba(228, 185, 108, 0.12);
   color: #f6e0b5;
 }
 
-.v15-qs-sub {
-  margin: 4px 0 0;
-  font-size: 0.84rem;
-  line-height: 1.5;
-  color: #b7c4dc;
+.v16-qbtn.is-primary {
+  background: linear-gradient(135deg, #f3d28f, #d4a959);
+  color: #101626;
+  border-color: transparent;
+  box-shadow: 0 4px 14px rgba(223, 170, 91, 0.25);
 }
 
-.v15-qs-sub strong {
-  color: #f2ece1;
+.v16-qbtn.is-primary:hover {
+  color: #101626;
+  filter: brightness(1.05);
 }
 
-.vttl-guide-toggle {
-  padding: 4px 11px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(255, 255, 255, 0.05);
-  color: #cbd5e8;
-  font-size: 0.74rem;
-  cursor: pointer;
-  white-space: nowrap;
+/* 2. Centered, Calm Main Container */
+#app-root {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
+#app-root .app-shell,
+#app-root main,
+#app-root .container {
+  width: 100% !important;
+  max-width: 1080px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  box-sizing: border-box;
+}
+
+/* 3. REMOVE DUPLICATE INNER HEADER (already handled by top bar + floating music button) */
+#app-root .site-header,
+#app-root header.topbar {
+  display: none !important;
+}
+
+/* Keep the single inner tab bar clean & centered */
+#app-root .view-nav,
+#app-root nav[role="tablist"] {
+  margin: 10px auto 14px !important;
+}
+
+/* Soften Hero clutter: hide decorative status chips if overcrowded on small screens */
 .vttl-guide-steps {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
@@ -72,148 +106,19 @@
   font-size: 0.84rem;
 }
 
-/* 4-Card 1-Tap Quick-Start Grid */
-.v15-qs-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
-}
-
-.v15-qs-card {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-  gap: 4px;
-  padding: 13px 14px;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.045);
-  border: 1px solid rgba(255, 255, 255, 0.11);
-  color: #e6ebf8;
-  text-decoration: none;
-  cursor: pointer;
-  font-family: inherit;
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.2s ease,
-    background-color 0.2s ease,
-    box-shadow 0.2s ease;
-}
-
-.v15-qs-card:hover {
-  transform: translateY(-2px);
-  border-color: rgba(228, 185, 108, 0.58);
-  background: rgba(228, 185, 108, 0.1);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32);
-}
-
-.v15-qs-card.is-gold {
-  background: linear-gradient(135deg, rgba(228, 185, 108, 0.2), rgba(228, 185, 108, 0.07));
-  border-color: rgba(228, 185, 108, 0.5);
-}
-
-.v15-qs-icon {
-  font-size: 1.35rem;
-  line-height: 1;
-  margin-bottom: 2px;
-}
-
-.v15-qs-card strong {
-  font-size: 0.9rem;
-  color: #f6e0b5;
-  line-height: 1.25;
-}
-
-.v15-qs-card span:last-child {
-  font-size: 0.78rem;
-  color: #b7c4dc;
-  line-height: 1.42;
-}
-
-/* Centered, wider, calmer breathing room for main Chữa Lành container */
-#app-root {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-#app-root .app-shell,
-#app-root .site-header,
-#app-root main,
-#app-root .container {
-  width: 100% !important;
-  max-width: 1120px !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
-  box-sizing: border-box;
-}
-
-#app-root .site-header {
-  border-radius: 16px;
-  margin-top: 8px !important;
-}
-
-/* Mobile-First Refinements (<= 720px) */
-@media (max-width: 820px) {
-  .v15-qs-grid {
+/* 4. Mobile-First Polish (<= 720px) */
+@media (max-width: 720px) {
+  .v16-quickbar {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-  }
-}
-
-@media (max-width: 640px) {
-  .vttl-guide-banner {
-    margin: 8px 10px 4px;
-    padding: 12px 12px;
-    border-radius: 14px;
+    gap: 7px;
+    margin: 10px auto 4px;
+    padding: 0 10px;
   }
 
-  .vttl-guide-title {
-    font-size: 0.84rem;
-  }
-
-  .v15-qs-sub {
-    font-size: 0.78rem;
-  }
-
-  .v15-qs-card {
-    padding: 11px 11px;
-    border-radius: 12px;
-  }
-
-  .v15-qs-card strong {
-    font-size: 0.83rem;
-  }
-
-  .v15-qs-card span:last-child {
-    font-size: 0.73rem;
-  }
-
-  /* Keep inner Chữa Lành topbar & view-nav super compact & swipeable on mobile */
-  #app-root .topbar {
-    flex-direction: column !important;
-    align-items: stretch !important;
-    gap: 8px !important;
-    padding: 10px 12px !important;
-  }
-
-  #app-root .topbar-actions {
-    display: flex !important;
-    flex-wrap: nowrap !important;
-    overflow-x: auto !important;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    gap: 6px !important;
-    padding-bottom: 2px;
-  }
-
-  #app-root .topbar-actions::-webkit-scrollbar {
-    display: none;
-  }
-
-  #app-root .topbar-actions > * {
-    flex: 0 0 auto !important;
-    white-space: nowrap !important;
+  .v16-qbtn {
+    font-size: 0.8rem;
+    padding: 8px 10px;
+    min-height: 40px;
   }
 
   #app-root .view-nav,
@@ -224,8 +129,9 @@
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
     justify-content: flex-start !important;
-    max-width: 100% !important;
-    padding: 5px !important;
+    max-width: calc(100% - 20px) !important;
+    margin: 8px auto 10px !important;
+    padding: 4px !important;
     gap: 4px !important;
   }
 
@@ -238,13 +144,20 @@
   #app-root nav[role="tablist"] button {
     flex: 0 0 auto !important;
     white-space: nowrap !important;
-    padding: 7px 12px !important;
-    font-size: 0.8rem !important;
+    padding: 7px 11px !important;
+    font-size: 0.78rem !important;
   }
 
   #app-root .app-shell {
     padding-left: 10px !important;
     padding-right: 10px !important;
-    padding-bottom: 76px !important;
+    padding-bottom: 72px !important;
+  }
+
+  /* Hide extra decorative badges in hero on small screens so title & CTA breathe */
+  #app-root .hero-meta,
+  #app-root .hero-chips,
+  #app-root .moon-badge {
+    display: none !important;
   }
 }
