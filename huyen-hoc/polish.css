@@ -240,6 +240,98 @@ main section {
   box-shadow: 0 0 8px rgba(82, 209, 156, 0.45);
 }
 
+/* 10. V15 Mobile-First Layout Overhaul */
+@media (max-width: 720px) {
+  .hero-header {
+    padding: 18px 12px 14px !important;
+  }
+
+  .hero-header .title {
+    font-size: 1.55rem !important;
+    line-height: 1.18 !important;
+  }
+
+  .hero-header .deck-brass {
+    display: none !important;
+  }
+
+  .hero-header .hero-lede {
+    font-size: 0.88rem !important;
+    margin: 8px 0 12px !important;
+  }
+
+  .page-grid {
+    padding: 10px 10px 76px !important;
+    gap: 16px !important;
+  }
+
+  .panel,
+  .panel-low,
+  .essay-card,
+  .palace-detail-pane {
+    padding: 14px 12px !important;
+    border-radius: 14px !important;
+  }
+
+  .section-title {
+    font-size: 1.3rem !important;
+  }
+
+  .section-sub {
+    font-size: 0.86rem !important;
+  }
+
+  .metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+
+  .metric-card {
+    padding: 10px 11px !important;
+  }
+
+  .metric-val {
+    font-size: 1.12rem !important;
+  }
+
+  .essay-grid,
+  .split-2,
+  .tuvi-workspace {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  .btn-row {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+  }
+
+  .btn-row .btn-primary {
+    flex: 1 1 100% !important;
+  }
+
+  .btn-row .btn:not(.btn-primary) {
+    flex: 1 1 calc(50% - 4px) !important;
+  }
+
+  .tuvi-board {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+  }
+
+  .tuvi-center {
+    grid-column: 1 / -1 !important;
+    grid-row: auto !important;
+    order: -1;
+  }
+
+  .palace-cell {
+    min-height: 108px !important;
+    padding: 8px !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .section-block,
   main section,

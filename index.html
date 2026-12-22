@@ -9,9 +9,9 @@
   <link rel="manifest" href="./manifest.webmanifest?v=5.1">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c1020'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='32' fill='%23dec082'%3E%E2%9C%A6%E2%80%8E%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="./src/styles/main.css?v=7.0">
-  <link rel="stylesheet" href="./src/styles/sharedNav.css?v=7.0">
-  <link rel="stylesheet" href="./src/styles/cleanHealing.css?v=13.0">
-  <link rel="stylesheet" href="./src/styles/designSystemV12.css?v=12.0">
+  <link rel="stylesheet" href="./src/styles/sharedNav.css?v=15.0">
+  <link rel="stylesheet" href="./src/styles/cleanHealing.css?v=15.0">
+  <link rel="stylesheet" href="./src/styles/designSystemV12.css?v=15.0">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
@@ -24,15 +24,35 @@
     <a class="vttl-pillar-link" href="./forum/index.html">💬 4. Forum</a>
     <span class="vttl-free-tag">✦ 100% Miễn Phí</span>
   </nav>
-  <section class="vttl-guide-banner" aria-label="Hướng dẫn trải nghiệm Chữa Lành">
+  <section class="vttl-guide-banner v15-quickstart" aria-label="Bắt đầu nhanh trong 1 chạm">
     <div class="vttl-guide-head">
-      <span class="vttl-guide-title">🌿 Hướng Dẫn Trải Nghiệm Chữa Lành (3 Bước Nhẹ Nhàng)</span>
+      <div>
+        <span class="vttl-guide-title">✨ Chào bạn — Bạn đang muốn làm gì hôm nay?</span>
+        <p class="v15-qs-sub">Góc nhỏ miễn phí giúp bạn <strong>Rút bài Tarot</strong>, <strong>Xem Tử Vi &amp; Thần Số Học</strong>, và <strong>Thư giãn tâm trí</strong> mỗi ngày.</p>
+      </div>
       <button type="button" class="vttl-guide-toggle" onclick="var b=this.parentNode.nextElementSibling; b.style.display=b.style.display==='none'?'grid':'none';">Thu gọn / Mở</button>
     </div>
-    <div class="vttl-guide-steps">
-      <div class="vttl-guide-step"><strong>Bước 1 · Mở Nhạc Thư Giãn</strong>Bấm <em>🎧 Nhạc &amp; YouTube</em> ở góc dưới trái để bật nhạc YouTube yêu thích (lofi, piano, mưa rơi) hoặc âm nền nhẹ.</div>
-      <div class="vttl-guide-step"><strong>Bước 2 · Chọn 1 Hoạt Động</strong>Dùng thanh tab bên dưới: <em>Trải bài Tarot</em> để soi chiếu, <em>Gợi ý</em> theo cảm xúc, hoặc <em>Không gian</em> để thả đèn trời / thiền.</div>
-      <div class="vttl-guide-step"><strong>Bước 3 · Lưu Hành Trình</strong>Đăng nhập ở góc trên để lưu nhật ký trải bài. Muốn xem Tử Vi / gửi câu hỏi luận giải riêng → sang mục <em>🧭 2. Huyền Học</em>.</div>
+    <div class="v15-qs-grid">
+      <button type="button" class="v15-qs-card is-gold" onclick="(function(){var btns=document.querySelectorAll('#app-root button');for(var i=0;i<btns.length;i++){if((btns[i].textContent||'').indexOf('Trải bài')>=0){btns[i].click();break;}}var r=document.getElementById('app-root');if(r)r.scrollIntoView({behavior:'smooth',block:'start'});})()">
+        <span class="v15-qs-icon">🃏</span>
+        <strong>Rút 1 Lá Tarot</strong>
+        <span>30 giây xem thông điệp cho tâm trạng hôm nay</span>
+      </button>
+      <a class="v15-qs-card" href="./huyen-hoc/index.html#sec-calc">
+        <span class="v15-qs-icon">🔮</span>
+        <strong>Xem Tử Vi &amp; Thần Số</strong>
+        <span>Nhập ngày sinh → hiểu tính cách &amp; lá số 12 cung</span>
+      </a>
+      <a class="v15-qs-card" href="./huyen-hoc/index.html#sec-today">
+        <span class="v15-qs-icon">☯️</span>
+        <strong>Ngày Tốt &amp; Gieo Quẻ</strong>
+        <span>Xem giờ đẹp hôm nay &amp; lắc quẻ hỏi việc gấp</span>
+      </a>
+      <a class="v15-qs-card" href="./huyen-hoc/index.html#sec-private">
+        <span class="v15-qs-icon">💌</span>
+        <strong>Hỏi Riêng 1-1</strong>
+        <span>Đặt câu hỏi kín — chỉ mình bạn đọc được đáp án</span>
+      </a>
     </div>
   </section>
   <div id="app-root"></div>

@@ -112,9 +112,15 @@
 
     const trucEl = document.getElementById("v14-today-truc");
     if (trucEl) {
+      const easyTip = (truc.rating === "Đại Cát" || truc.rating === "Cát")
+        ? "Hôm nay năng lượng khá thuận lợi — rất hợp để xử lý việc quan trọng trong các khung giờ Hoàng Đạo có viền vàng bên dưới."
+        : (truc.rating === "Hung"
+          ? "Hôm nay nên đi chậm lại, ưu tiên dọn dẹp, nghỉ ngơi và hạn chế ký kết hay quyết định nóng vội."
+          : "Hôm nay năng lượng ở mức bình hòa — cứ tiến hành các việc thường ngày nhẹ nhàng, tránh mạo hiểm lớn.");
       trucEl.innerHTML =
         '<div style="display:grid;gap:8px;">' +
-        '<span class="coord-label">LUẬN GIẢI TRỰC ' + truc.name.toUpperCase() + ' (' + truc.rating + ')</span>' +
+        '<span class="coord-label">💡 NÓI DỄ HIỂU HÔM NAY · TRỰC ' + truc.name.toUpperCase() + ' (' + truc.rating + ')</span>' +
+        '<p style="margin:0;color:#f6e0b5;font-weight:500;">' + easyTip + '</p>' +
         '<p style="margin:0;"><strong style="color:#6ee7b7;">✓ Việc nên làm:</strong> ' + truc.good + '.</p>' +
         '<p style="margin:0;"><strong style="color:#fda4af;">✕ Việc nên tránh:</strong> ' + truc.bad + '.</p>' +
         '</div>';
@@ -229,8 +235,15 @@
 
     const detail = document.getElementById("v14-han-detail");
     if (detail) {
+      const warnCount = (saoInfo.type === "Hung Tinh" ? 1 : 0) + (isTT ? 1 : 0) + (kimLau ? 1 : 0) + (isHoBad ? 1 : 0);
+      const plainSummary = warnCount === 0
+        ? "Tin vui: Năm " + yTarget + " của bạn khá êm đẹp và thông thoáng! Rất thuận để học hỏi, mở rộng công việc hoặc thực hiện dự định lớn."
+        : (warnCount <= 2
+          ? "Năm " + yTarget + " ở mức cân bằng — có vài điểm nhỏ cần để ý (" + (isTT ? "Tam Tai, " : "") + "Sao " + sao + "), chỉ cần làm việc chắc chắn, giữ sức khỏe và không đầu tư nóng vội là mọi thứ đều ổn."
+          : "Năm " + yTarget + " là năm nên đi chậm và giữ an toàn (chú ý Sao " + sao + ", Hạn " + han + "). Tránh vay mượn rủi ro hoặc làm việc quá sức, ưu tiên tích lũy nội lực nhé!");
       detail.innerHTML =
         '<div class="essay-grid">' +
+        '  <article class="essay-card" style="grid-column:1/-1; border-color:rgba(228,185,108,0.48); background:linear-gradient(135deg, rgba(228,185,108,0.12), rgba(17,27,46,0.92));"><h3>💡 Tóm Tắt Dễ Hiểu Năm ' + yTarget + '</h3><p style="margin:0;color:#f6e0b5;">' + plainSummary + '</p></article>' +
         '  <article class="essay-card"><h3>1. Luận Giải Sao ' + sao + ' (' + saoInfo.type + ')</h3><p>' + saoInfo.note + '</p></article>' +
         '  <article class="essay-card"><h3>2. Ứng Xử Với Hạn ' + han + ' &amp; Cải Vận</h3><p>' + (BAT_HAN_DESC[han] || "") + '</p><p><strong>Gợi ý thực tế:</strong> Biết sao hạn không phải để lo sợ, mà để chủ động quản trị sức khỏe, tài chính và giữ tâm thế tỉnh thức suốt năm ' + yTarget + '.</p></article>' +
         '</div>';

@@ -473,6 +473,19 @@
       const isMaster = p.lifePath.primary === 11 || p.lifePath.primary === 22 || p.lifePath.primary === 33;
 
       essaysEl.innerHTML = `
+        <article class="essay-card v15-plain-box" style="grid-column:1/-1; border-color:rgba(228,185,108,0.48); background:linear-gradient(135deg, rgba(228,185,108,0.12), rgba(17,27,46,0.92));">
+          <h3>💡 Tóm Tắt Dễ Hiểu Cho ${escapeHtml(p.name)}</h3>
+          <p style="margin-bottom:8px;">
+            <strong>• Bản chất của bạn:</strong> Mệnh <strong>${p.napAm}</strong> · Cung <strong>${p.zodiac.name}</strong> · Đường đời Thần số học số <strong>${p.lifePath.primary}</strong>. Hoàn cảnh và nội lực của bạn ở thế <strong>${relationCucMenh.title}</strong> — ${relationCucMenh.desc}
+          </p>
+          <p style="margin-bottom:8px;">
+            <strong>• Điểm cần lưu ý năm nay:</strong> Bạn đang bước vào <strong>Năm Cá Nhân số ${p.py2026}</strong> (sao <strong>${p.sao2026}</strong>, hạn <strong>${p.han2026}</strong>). Trọng tâm trưởng thành của bạn gắn với <strong>${menhThanViTri(p.menhChiIdx, p.thanChiIdx)}</strong>.
+          </p>
+          <p style="margin:0; color:#f6e0b5;">
+            👉 <em>Gợi ý:</em> Nếu mới xem lần đầu, bạn chỉ cần đọc khung này là nắm được ý chính — muốn xem sâu Tình duyên/Tiền tài hãy bấm sang <strong>Tab 02 (Bản Đồ 12 Cung)</strong> hoặc <strong>Tab 04 (Xem Sao Hạn)</strong> nhé!
+          </p>
+        </article>
+
         <article class="essay-card">
           <h3>1. Giải mã Thiên Văn Lịch Pháp &amp; Tứ Trụ (${p.namCanChi})</h3>
           <p>

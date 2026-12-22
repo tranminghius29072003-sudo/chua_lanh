@@ -172,7 +172,51 @@ p {
   transform: translateY(-2px);
 }
 
-/* 9. Respect Reduced Motion Preferences */
+/* 9. V15 Mobile-First Layout & Horizontal Swipeable Tab Bars */
+@media (max-width: 720px) {
+  .jump-nav {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+    justify-content: flex-start !important;
+    padding: 6px 8px !important;
+    gap: 6px !important;
+    border-radius: 14px;
+  }
+
+  .jump-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .jump-link {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    scroll-snap-align: start;
+    padding: 8px 12px !important;
+    font-size: 0.8rem !important;
+  }
+
+  #v12-back-top {
+    right: 12px;
+    bottom: 14px;
+    width: 36px;
+    height: 36px;
+    font-size: 0.9rem;
+  }
+
+  /* Make floating Music & YouTube pill compact on mobile so it never covers content */
+  #vttl-ambient-toggle,
+  .vttl-ambient-fab {
+    left: 10px !important;
+    bottom: 12px !important;
+    padding: 7px 12px !important;
+    font-size: 0.78rem !important;
+  }
+}
+
+/* 10. Respect Reduced Motion Preferences */
 @media (prefers-reduced-motion: reduce) {
   body::before { animation: none !important; }
   .v12-reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
