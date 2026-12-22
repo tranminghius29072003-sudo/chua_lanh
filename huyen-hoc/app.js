@@ -1020,12 +1020,14 @@
         const stars = starsByChi[chiIdx];
         const chinhTinh = stars.length ? stars.join(` · `) : `Vô Chính Diệu`;
 
-        // Gắn Tứ Hóa đúng sao tương ứng
+        // Gắn Tứ Hóa đúng sao tương ứng (tuHoa là mảng [Lộc, Quyền, Khoa, Kỵ])
         const hoaTags = [];
-        if (stars.includes(p.tuHoa.loc)) hoaTags.push(`Hóa Lộc (${p.tuHoa.loc})`);
-        if (stars.includes(p.tuHoa.quyen)) hoaTags.push(`Hóa Quyền (${p.tuHoa.quyen})`);
-        if (stars.includes(p.tuHoa.khoa)) hoaTags.push(`Hóa Khoa (${p.tuHoa.khoa})`);
-        if (stars.includes(p.tuHoa.ky)) hoaTags.push(`Hóa Kỵ (${p.tuHoa.ky})`);
+        if (Array.isArray(p.tuHoa)) {
+          if (stars.includes(p.tuHoa[0])) hoaTags.push(`Hóa Lộc (${p.tuHoa[0]})`);
+          if (stars.includes(p.tuHoa[1])) hoaTags.push(`Hóa Quyền (${p.tuHoa[1]})`);
+          if (stars.includes(p.tuHoa[2])) hoaTags.push(`Hóa Khoa (${p.tuHoa[2]})`);
+          if (stars.includes(p.tuHoa[3])) hoaTags.push(`Hóa Kỵ (${p.tuHoa[3]})`);
+        }
 
         const dvStep = isThuan ? rel : ((12 - rel) % 12);
         const dvStart = p.cuc.num + dvStep * 10;
@@ -1100,7 +1102,7 @@
             <div>Âm lịch: <strong>${lc ? lc.lunarStr : `—`}</strong> · <strong>${lc ? lc.amDuong : `—`}</strong></div>
             <div>Bản Mệnh: <strong>${lc ? lc.napAm : `—`}</strong> · Cục: <strong>${lc ? lc.cuc.name : `—`}</strong></div>
             <div>Chủ Mệnh: <strong>${lc ? lc.chuMenh : `—`}</strong> · Chủ Thân: <strong>${lc ? lc.chuThan : `—`}</strong></div>
-            <div>Tứ Hóa: <strong>${lc ? `${lc.tuHoa.loc} (Lộc) · ${lc.tuHoa.quyen} (Quyền) · ${lc.tuHoa.khoa} (Khoa) · ${lc.tuHoa.ky} (Kỵ)` : `—`}</strong></div>
+            <div>Tứ Hóa: <strong>${(lc && Array.isArray(lc.tuHoa)) ? `${lc.tuHoa[0]} (Lộc) · ${lc.tuHoa[1]} (Quyền) · ${lc.tuHoa[2]} (Khoa) · ${lc.tuHoa[3]} (Kỵ)` : `—`}</strong></div>
             <div>Mệnh tại <strong>${lc ? CHI[lc.menhChiIdx] : `—`}</strong> · Thân tại <strong>${lc ? CHI[lc.thanChiIdx] : `—`}</strong></div>
           </div>
         </div>
