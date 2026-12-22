@@ -10,9 +10,9 @@
   ];
 
   const YT_PRESETS = [
-    { label: "🎹 Piano & Mưa Rơi", id: "jfKfPfyJRdk" },
-    { label: "🌿 Nhạc Thiền Chữa Lành", id: "lTRiuFIWV54" },
-    { label: "🌧️ Lofi Đêm Tĩnh Lặng", id: "4xDzrJKXOOY" }
+    { label: "🌙 Lofi 1 A.M Tĩnh Lặng", id: "lTRiuFIWV54" },
+    { label: "🎹 Nhạc Thiền & Piano Thư Giãn", id: "1ZYbU82GVz4" },
+    { label: "🌧️ Tiếng Mưa & Sóng Dịu", id: "mPZkdNFkNps" }
   ];
 
   const PREF_KEY = "vttl_ambient_pref_v11";
