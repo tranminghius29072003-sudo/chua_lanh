@@ -700,6 +700,36 @@ function doPost(e) {
       const t = payload.thread || {};
       const shT = ensureSheet("ForumThreads", ["id", "category", "author", "title", "content", "createdAtIso", "likes"]);
       shT.appendRow([t.id || ("th-" + Date.now()), t.category || "Chữa lành", t.author || "Ẩn danh", t.title || "", t.content || "", t.createdAtIso || new Date().toISOString(), 1]);
+      try {
+        MailApp.sendEmail({
+          to: ADMIN_EMAIL,
+          subject: "💬 [Forum Mới] " + (t.title || "Bài chia sẻ mới") + " — " + (t.author || "Ẩn danh"),
+          body: [
+            "Có bài viết mới trên Forum Chữa Lành & Huyền Học:",
+            "- Chuyên mục: " + (t.category || "Chữa lành"),
+            "- Người đăng: " + (t.author || "Ẩn danh"),
+            "- Tiêu đề: " + (t.title || ""),
+            "- Nội dung: " + (t.content || ""),
+            "",
+            "Xem & quản lý tại: " + NEW_WEB_APP_URL + "forum/"
+          ].join("\n")
+        });
+      } catch (_e) {}
+      return jsonResponse({ ok: true });
+    }
+
+    if (action === "adminDeleteForumThread") {
+      const user = verifyAuth(payload.identifier, payload.pinHash);
+      if (!user || user.role !== "admin") return jsonResponse({ ok: false, messageVi: "Chỉ Admin mới có quyền xóa bài." });
+      const tid = String(payload.threadId || "");
+      const shT = ensureSheet("ForumThreads", ["id", "category", "author", "title", "content", "createdAtIso", "likes"]);
+      const vals = shT.getDataRange().getValues();
+      for (let i = vals.length - 1; i >= 1; i--) {
+        if (String(vals[i][0]) === tid) {
+          shT.deleteRow(i + 1);
+          break;
+        }
+      }
       return jsonResponse({ ok: true });
     }
 

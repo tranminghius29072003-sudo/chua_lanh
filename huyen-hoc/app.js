@@ -636,6 +636,10 @@
       appState.lastInput = { name: nameVal, date: dateVal, gender: genderVal, hour: hourVal };
       lastComputed = computeFullProfile(nameVal, dateVal, genderVal, hourVal);
       renderCalculationResult(lastComputed);
+      if (typeof renderTuViBoard === `function`) {
+        selectedPalaceChi = lastComputed.menhChiIdx;
+        renderTuViBoard();
+      }
       showStatus(`Đã lập xong lá số cho ${lastComputed.name} (${lastComputed.lunarStr} · ${lastComputed.cuc.name}).`, false);
       persistAppState();
     }
@@ -959,17 +963,114 @@
 
     let selectedPalaceChi = 4; // Mặc định chọn Cung Mệnh (Thìn)
 
+    const PALACE_NAMES_12 = [
+      `Mệnh`, `Phụ Mẫu`, `Phúc Đức`, `Điền Trạch`, `Quan Lộc`, `Nô Bộc`,
+      `Thiên Di`, `Tật Ách`, `Tài Bạch`, `Tử Tức`, `Phu Thê`, `Huynh Đệ`
+    ];
+    const PALACE_MEANINGS = {
+      "Mệnh": `Trụ cột tính cách bẩm sinh, cốt cách nội tâm và xu hướng lựa chọn cuộc đời.`,
+      "Phụ Mẫu": `Mối tương quan với cha mẹ, trưởng bối, cấp trên và nền nếp giáo dục gia đình.`,
+      "Phúc Đức": `Căn cơ tinh thần, phúc phần dòng họ, khả năng tự chữa lành và quý nhân âm thầm nâng đỡ.`,
+      "Điền Trạch": `Không gian sống, nhà cửa, bất động sản và cảm giác an cư vững chãi.`,
+      "Quan Lộc": `Định hướng sự nghiệp, năng lực chuyên môn, phong cách làm việc và vị thế xã hội.`,
+      "Nô Bộc": `Bạn bè, đồng nghiệp, cộng sự và mạng lưới tương tác ngang hàng.`,
+      "Thiên Di": `Năng lượng khi bước ra xã hội, xuất hành, giao tiếp bên ngoài và cơ hội phương xa.`,
+      "Tật Ách": `Thể chất, trạng thái tinh thần, thói quen dưỡng sinh và khả năng hóa giải áp lực.`,
+      "Tài Bạch": `Tư duy quản trị tài chính, nguồn thu nhập và cách tích lũy giá trị bền vững.`,
+      "Tử Tức": `Con cái, hậu duệ, học trò hoặc các dự án sáng tạo tinh thần bạn nuôi dưỡng.`,
+      "Phu Thê": `Tình cảm, hôn nhân, sự đồng điệu trong mối quan hệ gắn kết và đối tác dài hạn.`,
+      "Huynh Đệ": `Anh chị em, bạn tri kỷ gần gũi và sự tương trợ trong những chặng đường quan trọng.`
+    };
+
+    function buildActivePalaces() {
+      if (!lastComputed) return SAMPLE_PALACES;
+      const p = lastComputed;
+      const starsByChi = Array.from({ length: 12 }, () => []);
+      const put = (idx, star) => starsByChi[((idx % 12) + 12) % 12].push(star);
+
+      // An 14 Chính Tinh chuẩn theo vị trí Tử Vi & Thiên Phủ của đương số
+      const tv = p.tuViChiIdx;
+      const tp = p.thienPhuChiIdx;
+      put(tv, `Tử Vi`);
+      put(tv - 1, `Thiên Cơ`);
+      put(tv - 3, `Thái Dương`);
+      put(tv - 4, `Vũ Khúc`);
+      put(tv - 5, `Thiên Đồng`);
+      put(tv - 8, `Liêm Trinh`);
+
+      put(tp, `Thiên Phủ`);
+      put(tp + 1, `Thái Âm`);
+      put(tp + 2, `Tham Lang`);
+      put(tp + 3, `Cự Môn`);
+      put(tp + 4, `Thiên Tướng`);
+      put(tp + 5, `Thiên Lương`);
+      put(tp + 6, `Thất Sát`);
+      put(tp + 10, `Phá Quân`);
+
+      const isThuan = (p.amDuong === `Dương Nam` || p.amDuong === `Âm Nữ`);
+      const danCan = ((p.canNamIdx % 5) * 2 + 2) % 10;
+      const out = {};
+
+      for (let chiIdx = 0; chiIdx < 12; chiIdx++) {
+        const rel = ((chiIdx - p.menhChiIdx) % 12 + 12) % 12;
+        const baseName = PALACE_NAMES_12[rel];
+        const isThan = chiIdx === p.thanChiIdx;
+        const fullName = isThan ? `${baseName} (THÂN)` : baseName;
+        const canIdx = (danCan + ((chiIdx - 2 + 12) % 12)) % 10;
+        const stars = starsByChi[chiIdx];
+        const chinhTinh = stars.length ? stars.join(` · `) : `Vô Chính Diệu`;
+
+        // Gắn Tứ Hóa đúng sao tương ứng
+        const hoaTags = [];
+        if (stars.includes(p.tuHoa.loc)) hoaTags.push(`Hóa Lộc (${p.tuHoa.loc})`);
+        if (stars.includes(p.tuHoa.quyen)) hoaTags.push(`Hóa Quyền (${p.tuHoa.quyen})`);
+        if (stars.includes(p.tuHoa.khoa)) hoaTags.push(`Hóa Khoa (${p.tuHoa.khoa})`);
+        if (stars.includes(p.tuHoa.ky)) hoaTags.push(`Hóa Kỵ (${p.tuHoa.ky})`);
+
+        const dvStep = isThuan ? rel : ((12 - rel) % 12);
+        const dvStart = p.cuc.num + dvStep * 10;
+        const tamHop = [(chiIdx + 4) % 12, (chiIdx + 8) % 12];
+        const xung = (chiIdx + 6) % 12;
+
+        out[chiIdx] = {
+          chi: CHI[chiIdx],
+          can: CAN[canIdx],
+          name: fullName,
+          chinhTinh: chinhTinh,
+          phuTinh: hoaTags.length ? hoaTags.join(`, `) : (isThan ? `Cung Cư Thân (Hậu vận)` : `Bình hòa`),
+          daiVan: `${dvStart}–${dvStart + 9}`,
+          tuanTriet: isThan ? `Cư Thân` : `Không`,
+          tamHop: tamHop,
+          xung: xung,
+          essay: [
+            `<strong>Cung ${fullName}</strong> tại địa bàn <strong>${CAN[canIdx]} ${CHI[chiIdx]}</strong> của đương số <strong>${escapeHtml(p.name)}</strong>: ${PALACE_MEANINGS[baseName] || ``}`,
+            stars.length
+              ? `Tọa thủ chính tinh <strong>${chinhTinh}</strong>${hoaTags.length ? `, đồng thời hội kích hoạt <strong>${hoaTags.join(` · `)}</strong> theo Can năm ${CAN[p.canNamIdx]}` : ``}. Đại vận qua cung này rơi vào giai đoạn <strong>${dvStart}–${dvStart + 9} tuổi</strong>.`
+              : `Cung này thuộc thế <strong>Vô Chính Diệu</strong> — cần mượn năng lượng chính tinh xung chiếu tại cung đối diện <strong>${CHI[xung]}</strong> và hai cung tam hợp để luận giải toàn diện.`
+          ]
+        };
+      }
+      return out;
+    }
+
     function renderTuViBoard() {
       const board = document.getElementById(`tuvi-board`);
       if (!board) return;
 
-      const selectedData = SAMPLE_PALACES[selectedPalaceChi];
+      const activePalaces = buildActivePalaces();
+      const selectedData = activePalaces[selectedPalaceChi] || activePalaces[0];
       const highlightSet = new Set(selectedData ? [...selectedData.tamHop, selectedData.xung] : []);
+
+      // Cập nhật tiêu đề phân khu 02 theo đúng tên đương số
+      const h2 = document.getElementById(`h-sample`);
+      if (h2 && lastComputed) {
+        h2.textContent = `Bàn Tử Vi 12 Cung: ${lastComputed.name} (${lastComputed.solarDate} · Giờ ${lastComputed.hourName})`;
+      }
 
       let html = ``;
       for (let i = 0; i < PALACE_POS.length; i++) {
         const pos = PALACE_POS[i];
-        const p = SAMPLE_PALACES[pos.chiIdx];
+        const p = activePalaces[pos.chiIdx];
         const isSel = pos.chiIdx === selectedPalaceChi;
         const isRel = highlightSet.has(pos.chiIdx);
         const cls = `palace-cell${isSel ? ` active` : ``}${!isSel && isRel ? ` related-tamhop` : ``}`;
@@ -989,17 +1090,18 @@
         `;
       }
 
+      const lc = lastComputed;
       html += `
         <div class="tuvi-center">
-          <span class="coord-label">Thiên Bàn · Hồ Sơ Nghiên Cứu</span>
-          <h3>Hồ Sơ Mẫu (Ẩn Danh)</h3>
+          <span class="coord-label">Thiên Bàn · Lá Số Của Bạn</span>
+          <h3>${lc ? escapeHtml(lc.name) : `Hồ Sơ Mẫu`}</h3>
           <div class="tuvi-center-meta">
-            <div>Dương lịch: <strong>••/••/••••</strong> · Giờ <strong>Bính Thìn</strong></div>
-            <div>Âm lịch: <strong>01/07/Quý Mùi</strong> · <strong>Âm Nam</strong></div>
-            <div>Bản Mệnh: <strong>Dương Liễu Mộc</strong> · Cục: <strong>Thổ Ngũ Cục</strong></div>
-            <div>Chủ Mệnh: <strong>Liêm Trinh</strong> · Chủ Thân: <strong>Văn Xương</strong></div>
-            <div>Tứ Hóa (Quý): <strong>Phá Lộc · Cự Quyền · Âm Khoa · Tham Kỵ</strong></div>
-            <div>Đại vận: <strong>15–24 tại Tỵ (Phụ Mẫu) → 25–34 tại Ngọ (Tử Vi)</strong></div>
+            <div>Dương lịch: <strong>${lc ? lc.solarDate : `—`}</strong> · Giờ <strong>${lc ? lc.gioCanChi : `—`}</strong></div>
+            <div>Âm lịch: <strong>${lc ? lc.lunarStr : `—`}</strong> · <strong>${lc ? lc.amDuong : `—`}</strong></div>
+            <div>Bản Mệnh: <strong>${lc ? lc.napAm : `—`}</strong> · Cục: <strong>${lc ? lc.cuc.name : `—`}</strong></div>
+            <div>Chủ Mệnh: <strong>${lc ? lc.chuMenh : `—`}</strong> · Chủ Thân: <strong>${lc ? lc.chuThan : `—`}</strong></div>
+            <div>Tứ Hóa: <strong>${lc ? `${lc.tuHoa.loc} (Lộc) · ${lc.tuHoa.quyen} (Quyền) · ${lc.tuHoa.khoa} (Khoa) · ${lc.tuHoa.ky} (Kỵ)` : `—`}</strong></div>
+            <div>Mệnh tại <strong>${lc ? CHI[lc.menhChiIdx] : `—`}</strong> · Thân tại <strong>${lc ? CHI[lc.thanChiIdx] : `—`}</strong></div>
           </div>
         </div>
       `;
@@ -1016,10 +1118,11 @@
     function renderPalaceDetail() {
       const pane = document.getElementById(`palace-detail`);
       if (!pane) return;
-      const p = SAMPLE_PALACES[selectedPalaceChi];
+      const activePalaces = buildActivePalaces();
+      const p = activePalaces[selectedPalaceChi];
       if (!p) return;
-      const tamHopNames = p.tamHop.map(idx => `${SAMPLE_PALACES[idx].name} (${CHI[idx]})`).join(` – `);
-      const xungName = `${SAMPLE_PALACES[p.xung].name} (${CHI[p.xung]})`;
+      const tamHopNames = p.tamHop.map(idx => `${activePalaces[idx].name} (${CHI[idx]})`).join(` – `);
+      const xungName = `${activePalaces[p.xung].name} (${CHI[p.xung]})`;
 
       pane.innerHTML = `
         <div style="display:flex; justify-content:space-between; align-items:start; gap:var(--space-sm); flex-wrap:wrap;">

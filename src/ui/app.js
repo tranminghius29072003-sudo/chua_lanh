@@ -778,39 +778,6 @@
 
             dom("button", {
               type: "button",
-              id: "btn-open-compendium",
-              className: "nav-pill-btn",
-              "aria-pressed": String(state.screen === "compendium"),
-              onClick: function () {
-                if (state.isBusy) return;
-                clearAllTimers();
-                document.body.classList.remove("ritual-dimmed");
-                state.screen = "compendium";
-                render();
-                window.scrollTo(0, 0);
-              }
-            }, [
-              dom("span", { "aria-hidden": "true", text: "📖" }),
-              dom("span", { text: "22 Lá Bài" })
-            ]),
-
-            dom("button", {
-              type: "button",
-              id: "btn-sound-mixer",
-              className: "nav-pill-btn",
-              "aria-label": "Mở nhạc thư giãn và YouTube",
-              onClick: function () {
-                if (typeof window.VTTL_OPEN_AMBIENT === "function") {
-                  window.VTTL_OPEN_AMBIENT();
-                  return;
-                }
-                state.modal = "soundMixer";
-                render();
-              }
-            }, "🎧 Nhạc & YouTube"),
-
-            dom("button", {
-              type: "button",
               id: "btn-open-library",
               className: "nav-pill-btn",
               onClick: function () {
@@ -820,22 +787,6 @@
             }, [
               dom("span", { text: "Góc riêng của mình" }),
               summary.enabled ? dom("span", { className: "badge-count", text: String(summary.readingCount) }) : null
-            ]),
-
-            dom("button", {
-              type: "button",
-              id: "btn-open-auth",
-              className: "account-pill-btn",
-              onClick: function () {
-                state.modal = "auth";
-                render();
-              }
-            }, summary.user ? [
-              dom("span", { className: "sync-dot" + (cloud.isCloudBridgeConfigured() ? " online" : ""), "aria-hidden": "true" }),
-              dom("span", { text: (summary.user.role === "admin" ? "👑 " : "") + summary.user.displayName })
-            ] : [
-              dom("span", { "aria-hidden": "true", text: "☁" }),
-              dom("span", { text: "Đăng nhập" })
             ])
           ])
         ])

@@ -61,6 +61,15 @@
   let activeCat = "Tất cả";
   const openReplies = new Set(["th-seed-1"]);
   const likedIds = new Set(JSON.parse(localStorage.getItem("vttl_forum_likes_v7") || "[]"));
+  const pinnedIds = new Set(JSON.parse(localStorage.getItem("vttl_forum_pins_v13") || "[]"));
+
+  function getAuthUser() {
+    try { return JSON.parse(localStorage.getItem("vttl_auth_user_v3") || "null"); } catch (_e) { return null; }
+  }
+  function isAdmin() {
+    const u = getAuthUser();
+    return Boolean(u && u.role === "admin");
+  }
 
   function mergeThreads(incoming) {
     const map = new Map();
@@ -71,6 +80,9 @@
       }
     });
     threads = Array.from(map.values()).sort(function (a, b) {
+      const pa = pinnedIds.has(a.id) ? 1 : 0;
+      const pb = pinnedIds.has(b.id) ? 1 : 0;
+      if (pa !== pb) return pb - pa;
       return String(b.createdAtIso || "").localeCompare(String(a.createdAtIso || ""));
     });
   }
@@ -124,16 +136,18 @@
       listEl.innerHTML = '<div class="fm-card" style="text-align:center;color:#9ba8bf;">Chưa có chủ đề nào trong mục này. Hãy là người mở lời đầu tiên nhé!</div>';
       return;
     }
+    const adminFlag = isAdmin();
     listEl.innerHTML = filtered.map(function (t, i) {
       const isLiked = likedIds.has(t.id);
+      const isPinned = pinnedIds.has(t.id);
       const showRep = openReplies.has(t.id);
       const repliesHtml = (t.replies || []).map(function (r) {
         return '<div class="fm-reply"><div class="fm-reply-head">' + escapeHtml(r.author || "Ẩn danh") + ' · ' + (r.createdAtIso ? new Date(r.createdAtIso).toLocaleString("vi-VN") : "") + '</div><div>' + escapeHtml(r.text) + '</div></div>';
       }).join("");
       return [
-        '<article class="fm-card" style="animation-delay:' + (i * 0.03) + 's">',
+        '<article class="fm-card" style="animation-delay:' + (i * 0.03) + 's;' + (isPinned ? 'border-color:rgba(228,185,108,0.65);' : '') + '">',
         '  <div class="fm-card-head">',
-        '    <span class="fm-badge">' + escapeHtml(t.category || "Chữa lành") + '</span>',
+        '    <div style="display:flex;gap:6px;align-items:center;">' + (isPinned ? '<span class="fm-badge" style="background:rgba(228,185,108,0.2);color:#f6e0b5;border-color:rgba(228,185,108,0.5);">📌 Đã ghim</span>' : '') + '<span class="fm-badge">' + escapeHtml(t.category || "Chữa lành") + '</span></div>',
         '    <span class="fm-meta">' + escapeHtml(t.author || "Ẩn danh") + ' · ' + (t.createdAtIso ? new Date(t.createdAtIso).toLocaleString("vi-VN") : "") + '</span>',
         '  </div>',
         '  <h3 class="fm-card-title">' + escapeHtml(t.title) + '</h3>',
@@ -141,6 +155,8 @@
         '  <div class="fm-actions">',
         '    <button type="button" class="fm-action-btn fm-like-btn' + (isLiked ? " liked" : "") + '" data-id="' + escapeHtml(t.id) + '">🤍 <span>' + (t.likes || 0) + '</span> Gửi năng lượng</button>',
         '    <button type="button" class="fm-action-btn fm-toggle-rep" data-id="' + escapeHtml(t.id) + '">💬 ' + (t.replies ? t.replies.length : 0) + ' Bình luận</button>',
+        adminFlag ? ('    <button type="button" class="fm-action-btn fm-pin-btn" data-id="' + escapeHtml(t.id) + '">' + (isPinned ? "Bỏ ghim" : "📌 Ghim") + '</button>') : '',
+        adminFlag ? ('    <button type="button" class="fm-action-btn fm-del-btn" data-id="' + escapeHtml(t.id) + '" style="color:#ffb3b3;border-color:rgba(242,116,116,0.4);">🗑️ Xóa</button>') : '',
         '  </div>',
         showRep ? (
           '<div class="fm-replies">' + repliesHtml +
@@ -178,6 +194,35 @@
         if (openReplies.has(id)) openReplies.delete(id);
         else openReplies.add(id);
         renderList();
+      });
+    });
+
+    listEl.querySelectorAll(".fm-pin-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const id = btn.getAttribute("data-id");
+        if (pinnedIds.has(id)) pinnedIds.delete(id); else pinnedIds.add(id);
+        localStorage.setItem("vttl_forum_pins_v13", JSON.stringify(Array.from(pinnedIds)));
+        mergeThreads(threads);
+        renderList();
+      });
+    });
+
+    listEl.querySelectorAll(".fm-del-btn").forEach(function (btn) {
+      btn.addEventListener("click", async function () {
+        const id = btn.getAttribute("data-id");
+        if (!window.confirm("Bạn chắc chắn muốn xóa bài viết này khỏi Forum?")) return;
+        threads = threads.filter(function (x) { return x.id !== id; });
+        saveLocal(threads.filter(function (t) { return !String(t.id).startsWith("th-seed-"); }));
+        renderList();
+        const u = getAuthUser();
+        const url = getEndpoint();
+        if (url && u && u.role === "admin") {
+          fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ action: "adminDeleteForumThread", identifier: u.identifierKey, pinHash: u.pinHash, threadId: id })
+          }).catch(function () {});
+        }
       });
     });
 
