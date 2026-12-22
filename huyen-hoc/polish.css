@@ -158,6 +158,32 @@ main section {
   padding-bottom: 12px !important;
 }
 
+/* 8. Focused Single-Feature Tabbed Views (1 tab = 1 chức năng) */
+.hh-tab-hidden {
+  display: none !important;
+}
+
+.hh-tab-active {
+  display: grid !important;
+  border-top: none !important;
+  margin-top: 0 !important;
+  padding-top: 12px !important;
+  animation: hhPolishEnter 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.jump-nav a.is-active-tab {
+  background: linear-gradient(135deg, #f3d28f, #d4a959) !important;
+  color: #0a101d !important;
+  border-color: transparent !important;
+  font-weight: 700 !important;
+  box-shadow: 0 6px 20px rgba(223, 170, 91, 0.28);
+}
+
+.jump-nav a.is-active-tab span,
+.jump-nav a.is-active-tab strong {
+  color: #0a101d !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .section-block,
   main section,
