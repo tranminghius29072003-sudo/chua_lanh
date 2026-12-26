@@ -427,12 +427,16 @@
       answeredAtIso: nowIso
     });
 
+    const notified = cloudRes && cloudRes.notifiedEmail ? String(cloudRes.notifiedEmail) : "";
     return {
       ok: true,
       cloudSynced: Boolean(cloudRes && cloudRes.ok),
+      notifiedEmail: notified,
       data: parsed.data,
       messageVi: (cloudRes && cloudRes.ok)
-        ? "✨ Đã lưu & gửi bài luận giải riêng tư lên Google Sheet thành công!"
+        ? (notified
+          ? "✨ Đã lưu bài luận giải & gửi Email thông báo kết quả tới " + notified + "!"
+          : "✨ Đã lưu bài luận giải riêng tư lên Google Sheet thành công! (Người dùng không để lại Email nên chưa gửi mail tự động.)")
         : "✨ Đã lưu bài luận giải (chế độ cục bộ). Người dùng sẽ thấy ngay trong Hộp Thư Riêng Tư!"
     };
   }

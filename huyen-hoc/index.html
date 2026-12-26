@@ -647,12 +647,13 @@
       </div>
       <div class="panel" style="display:grid;gap:14px;">
         <div class="vttl-guide-steps">
-          <div class="vttl-guide-step"><strong>1. Đăng nhập tài khoản</strong>Bấm <em>🔑 Đăng nhập</em> ở thanh trên cùng (chỉ mất 10 giây) để bảo vệ quyền riêng tư tuyệt đối.</div>
-          <div class="vttl-guide-step"><strong>2. Điền thông tin &amp; 3 câu hỏi</strong>Chọn bộ môn muốn xem (Tử Vi, Chiêm Tinh, Kinh Dịch, Tarot, Thần Số...) và gửi 3 câu hỏi cụ thể.</div>
-          <div class="vttl-guide-step"><strong>3. Nhận bài luận trong Hộp Thư</strong>Khi Admin luận giải xong, bài đọc định dạng đẹp sẽ xuất hiện ngay trong mục <em>🔒 Hộp Thư Của Tôi</em>.</div>
+          <div class="vttl-guide-step"><strong>1. Đăng nhập tài khoản</strong>Bấm <em>🔑 Đăng nhập</em> ở thanh trên cùng (10 giây) để bảo vệ quyền riêng tư tuyệt đối.</div>
+          <div class="vttl-guide-step"><strong>2. Điền ĐẦY ĐỦ tất cả các trường</strong>Nhập rõ Họ tên, <strong>Email nhận kết quả</strong>, Ngày – Giờ – Nơi sinh và 3 câu hỏi cụ thể. <em>(Nếu thiếu thông tin, kết quả chỉ mang tính tương đối.)</em></div>
+          <div class="vttl-guide-step"><strong>3. Nhận Email &amp; Đọc tại Hộp Thư</strong>Khi Admin luận giải xong, hệ thống sẽ <strong>gửi email báo về hộp thư của bạn</strong> — chỉ cần đăng nhập lại web để đọc trọn vẹn!</div>
         </div>
-        <div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
           <button type="button" class="btn btn-primary" onclick="if(window.VTTL_OPEN_PRIVATE_READING) window.VTTL_OPEN_PRIVATE_READING();">🌙 Mở Không Gian Luận Giải Riêng Tư &amp; Hộp Thư</button>
+          <button type="button" class="btn" onclick="if(window.VTTL_OPEN_SUPPORT) window.VTTL_OPEN_SUPPORT();">☕ Ủng Hộ Tác Giả (HDBank)</button>
         </div>
       </div>
     </section>
@@ -660,8 +661,9 @@
 
     <script src="../src/cloudConfig.js?v=7.8"></script>
   <script src="../src/ui/sharedAuth.js?v=7.5"></script>
-  <script src="../src/services/privateReadingService.js?v=11.0"></script>
-  <script src="../src/ui/privateReadingUI.js?v=12.0"></script>
+  <script src="../src/ui/supportAuthor.js?v=17.0"></script>
+  <script src="../src/services/privateReadingService.js?v=17.0"></script>
+  <script src="../src/ui/privateReadingUI.js?v=17.0"></script>
   <script src="./app.js?v=15.0"></script>
   <script src="./v14Features.js?v=15.0"></script>
   <script src="./tabs.js?v=14.0"></script>

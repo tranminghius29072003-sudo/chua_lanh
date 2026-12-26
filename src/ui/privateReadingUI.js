@@ -134,13 +134,17 @@
         return "<option value='" + t + "'>" + t + "</option>";
       }).join("");
 
+      const prefillEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(user.identifierKey || ""))
+        ? String(user.identifierKey || "")
+        : "";
+
       modalBody.innerHTML = [
         "<div class='pr-notice'>",
-        "  🔒 Đang đăng nhập với tài khoản: <strong>" + (user.displayName || user.identifierKey) + "</strong>. Mọi thông tin ngày giờ sinh và bài luận giải của bạn đều được bảo mật riêng tư.",
+        "  🔒 Đang đăng nhập với tài khoản: <strong>" + (user.displayName || user.identifierKey) + "</strong>. Mọi thông tin và bài luận giải đều được bảo mật riêng tư — chỉ duy nhất bạn xem được.",
         "</div>",
         "<form id='pr-create-form'>",
-        "  <div class='pr-notice' style='background:rgba(82,209,156,0.1);border-color:rgba(82,209,156,0.32);color:#c9f7df;'>",
-        "    🌱 <strong>Hoàn toàn miễn phí (Hữu Duyên):</strong> Gửi 3 câu hỏi cụ thể bên dưới — Admin sẽ luận giải và gửi riêng tư về Hộp Thư trong tài khoản của bạn.",
+        "  <div class='pr-notice' style='background:rgba(228,185,108,0.12);border-color:rgba(228,185,108,0.45);color:#f6e0b5;'>",
+        "    ⚠️ <strong>Lưu ý quan trọng để luận giải chính xác:</strong> Vui lòng điền <strong>đầy đủ tất cả các trường</strong> bên dưới (Họ tên, Email nhận thông báo, Ngày – Giờ – Nơi sinh, Bộ môn và đủ 3 câu hỏi cụ thể). <strong>Nếu điền thiếu thông tin (đặc biệt là giờ sinh hoặc câu hỏi), kết quả luận giải sẽ chỉ mang tính tương đối.</strong>",
         "  </div>",
         "  <div class='pr-grid'>",
         "    <div class='pr-field'>",
@@ -148,28 +152,32 @@
         "      <input class='pr-input' name='fullName' required placeholder='VD: Nguyễn Minh Anh' value='" + (user.displayName || "").replace(/'/g, "&#39;") + "'>",
         "    </div>",
         "    <div class='pr-field'>",
-        "      <label>Tuổi hoặc Ngày/Tháng/Năm sinh *</label>",
+        "      <label>Email nhận thông báo khi có kết quả *</label>",
+        "      <input class='pr-input' type='email' name='notifyEmail' required placeholder='VD: ban@gmail.com' value='" + prefillEmail.replace(/'/g, "&#39;") + "'>",
+        "    </div>",
+        "    <div class='pr-field'>",
+        "      <label>Ngày/Tháng/Năm sinh (Dương lịch) *</label>",
         "      <input class='pr-input' name='ageOrDob' required placeholder='VD: 15/06/2000 (Dương lịch)'>",
         "    </div>",
         "    <div class='pr-field'>",
-        "      <label>Giới tính</label>",
-        "      <select class='pr-select' name='gender'>",
+        "      <label>Giới tính *</label>",
+        "      <select class='pr-select' name='gender' required>",
         "        <option value='Nữ'>Nữ</option>",
         "        <option value='Nam'>Nam</option>",
         "        <option value='Khác'>Khác / Không tiện chia sẻ</option>",
         "      </select>",
         "    </div>",
         "    <div class='pr-field'>",
-        "      <label>Nơi sinh (Tỉnh / Thành phố)</label>",
-        "      <input class='pr-input' name='birthPlace' placeholder='VD: TP. Hồ Chí Minh'>",
+        "      <label>Nơi sinh (Tỉnh / Thành phố) *</label>",
+        "      <input class='pr-input' name='birthPlace' required placeholder='VD: TP. Hồ Chí Minh'>",
         "    </div>",
         "    <div class='pr-field'>",
-        "      <label>Giờ sinh</label>",
-        "      <select class='pr-select' name='birthTime'>" + birthTimeOpts + "</select>",
+        "      <label>Giờ sinh *</label>",
+        "      <select class='pr-select' name='birthTime' required>" + birthTimeOpts + "</select>",
         "    </div>",
-        "    <div class='pr-field'>",
+        "    <div class='pr-field' style='grid-column:1/-1;'>",
         "      <label>Bộ môn muốn xem *</label>",
-        "      <select class='pr-select' name='discipline'>" + disciplineOpts + "</select>",
+        "      <select class='pr-select' name='discipline' required>" + disciplineOpts + "</select>",
         "    </div>",
         "  </div>",
         "  <div class='pr-field'>",
@@ -177,18 +185,21 @@
         "    <input class='pr-input' name='q1' required placeholder='VD: Giai đoạn 6 tháng tới công việc / học tập của mình có chuyển biến gì?'>",
         "  </div>",
         "  <div class='pr-field'>",
-        "    <label>Câu hỏi cụ thể 2</label>",
-        "    <input class='pr-input' name='q2' placeholder='VD: Về tình cảm & các mối quan hệ, mình cần lưu ý điều gì?'>",
+        "    <label>Câu hỏi cụ thể 2 *</label>",
+        "    <input class='pr-input' name='q2' required placeholder='VD: Về tình cảm & các mối quan hệ, mình cần lưu ý điều gì?'>",
         "  </div>",
         "  <div class='pr-field'>",
-        "    <label>Câu hỏi cụ thể 3</label>",
-        "    <input class='pr-input' name='q3' placeholder='VD: Điều gì giúp mình cân bằng và chữa lành năng lượng tốt nhất lúc này?'>",
+        "    <label>Câu hỏi cụ thể 3 *</label>",
+        "    <input class='pr-input' name='q3' required placeholder='VD: Điều gì giúp mình cân bằng và chữa lành năng lượng tốt nhất lúc này?'>",
         "  </div>",
         "  <div class='pr-field'>",
-        "    <label>Bối cảnh ngắn gọn (tuỳ chọn)</label>",
+        "    <label>Bối cảnh ngắn gọn (giúp bài luận sát thực tế hơn)</label>",
         "    <textarea class='pr-textarea' name='contextNote' rows='2' placeholder='Chia sẻ thêm một chút điều đang khiến bạn bận tâm...'></textarea>",
         "  </div>",
-        "  <button type='submit' class='pr-btn pr-btn-primary'>✦ Gửi Yêu Cầu Luận Giải Riêng Tư</button>",
+        "  <div style='display:flex;flex-wrap:wrap;gap:10px;align-items:center;'>",
+        "    <button type='submit' class='pr-btn pr-btn-primary'>✦ Gửi Yêu Cầu Luận Giải Riêng Tư</button>",
+        "    <button type='button' class='pr-btn pr-btn-secondary' onclick='if(window.VTTL_OPEN_SUPPORT) window.VTTL_OPEN_SUPPORT();'>☕ Ủng Hộ Tác Giả (Tùy Tâm)</button>",
+        "  </div>",
         "  <div id='pr-create-status'></div>",
         "</form>"
       ].join("");
@@ -198,6 +209,8 @@
       form.addEventListener("submit", async function (e) {
         e.preventDefault();
         const fd = new FormData(form);
+        const notifyEmail = String(fd.get("notifyEmail") || "").trim();
+        const rawNote = String(fd.get("contextNote") || "").trim();
         const res = await svc.createRequest(user, {
           fullName: fd.get("fullName"),
           ageOrDob: fd.get("ageOrDob"),
@@ -209,9 +222,9 @@
           q1: fd.get("q1"),
           q2: fd.get("q2"),
           q3: fd.get("q3"),
-          contextNote: "[HỮU DUYÊN FREE] " + String(fd.get("contextNote") || "").trim()
+          contextNote: "[HỮU DUYÊN FREE] " + (notifyEmail ? ("[Email nhận KQ: " + notifyEmail + "] ") : "") + rawNote
         });
-        statusEl.innerHTML = "<div class='pr-toast'>" + res.messageVi + "</div>";
+        statusEl.innerHTML = "<div class='pr-toast'>" + res.messageVi + (res.ok && notifyEmail ? " Khi có kết quả, hệ thống sẽ gửi email báo về <strong>" + notifyEmail + "</strong> nhé!" : "") + "</div>";
         if (res.ok) {
           form.reset();
         }

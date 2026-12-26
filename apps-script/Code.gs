@@ -510,7 +510,45 @@ function doPost(e) {
           sh.getRange(i + 1, 13).setValue("answered");
           sh.getRange(i + 1, 15).setValue(JSON.stringify(payload.responseJson || {}));
           sh.getRange(i + 1, 16).setValue(payload.answeredAtIso || new Date().toISOString());
-          return jsonResponse({ ok: true });
+
+          // Tự động gửi email thông báo kết quả lại cho người yêu cầu
+          const rowIdentifier = String(values[i][2] || "").trim();
+          const rowFullName = String(values[i][4] || values[i][3] || "bạn").trim();
+          const rowDiscipline = String(values[i][9] || "Huyền Học").trim();
+          const rowContext = String(values[i][11] || "");
+          const emailMatch = rowContext.match(/\[Email nhận KQ:\s*([^\s\]]+@[^\s\]]+\.[^\s\]]+)\]/i);
+          const candidateEmail = (emailMatch && emailMatch[1]) ? emailMatch[1].trim() : rowIdentifier;
+          const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(candidateEmail);
+          let notifiedEmail = "";
+
+          if (isEmail) {
+            try {
+              MailApp.sendEmail({
+                to: candidateEmail,
+                subject: "✨ [Vũ Trụ Trả Lời] Bài luận giải riêng tư của bạn đã có kết quả!",
+                body: [
+                  "Chào " + rowFullName + ",",
+                  "",
+                  "Bài luận giải riêng tư (" + rowDiscipline + ") bạn gửi trên Vũ Trụ Trả Lời đã được hoàn thành và lưu hoàn toàn bảo mật trong tài khoản của bạn.",
+                  "",
+                  "👉 Cách xem kết quả:",
+                  "1. Truy cập: " + NEW_WEB_APP_URL + "huyen-hoc/#sec-private",
+                  "2. Đăng nhập bằng tài khoản bạn đã dùng gửi yêu cầu (" + rowIdentifier + ").",
+                  "3. Bấm '🌙 Mở Không Gian Luận Giải Riêng Tư' -> chọn tab '🔒 Hộp Thư Của Tôi' để đọc trọn vẹn bài luận giải nhé!",
+                  "",
+                  "🌿 Lưu ý nhỏ: Web hoạt động 100% miễn phí. Nếu bài luận mang lại cho bạn sự an tâm và sáng rõ, bạn có thể mời tác giả một ly trà/cà phê để có thêm kinh phí duy trì & cập nhật tính năng mới:",
+                  "- Ngân hàng: HDBank",
+                  "- Số tài khoản: 04070407001381",
+                  "- Chủ tài khoản: Trần Minh Hiếu",
+                  "",
+                  "Chúc bạn thật nhiều bình an và năng lượng lành ✨"
+                ].join("\n")
+              });
+              notifiedEmail = candidateEmail;
+            } catch (_mailErr) {}
+          }
+
+          return jsonResponse({ ok: true, notifiedEmail: notifiedEmail });
         }
       }
       return jsonResponse({ ok: false, messageVi: "Không tìm thấy yêu cầu tương ứng." });
