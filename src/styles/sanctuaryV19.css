@@ -1,0 +1,185 @@
+/* ==========================================================================
+   V19.0 SANCTUARY MOTION & HIGH-CRAFT VISUAL SYSTEM
+   Powered by: GSAP 3 + ScrollTrigger + Lenis + React-Bits + Impeccable + Taste-Skill
+   ========================================================================== */
+
+/* 1. Lenis Core Smooth Scroll Rules */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* 2. Refined Browser Surfaces (Selection, Caret, Scrollbar, Focus Ring) */
+::selection {
+  background: rgba(223, 170, 91, 0.32);
+  color: #fffaf0;
+}
+
+:focus-visible {
+  outline: 2px solid #dfaa5b;
+  outline-offset: 3px;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #070c16;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(223, 170, 91, 0.28);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(223, 170, 91, 0.52);
+}
+
+/* 3. Atmospheric Editorial Grain & Soft Nocturne Depth */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* 4. React-Bits Inspired Cursor Spotlight Cards (GPU-only, zero layout shift) */
+.v19-spotlight {
+  position: relative;
+  overflow: hidden;
+  --mx: 50%;
+  --my: 50%;
+  box-shadow: inset 0 1px 0 rgba(244, 238, 225, 0.06), 0 12px 32px rgba(0, 0, 0, 0.28);
+  transition: border-color 0.26s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.v19-spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.32s ease;
+  background: radial-gradient(
+    420px circle at var(--mx) var(--my),
+    rgba(223, 170, 91, 0.13),
+    rgba(124, 196, 232, 0.04) 42%,
+    transparent 70%
+  );
+  z-index: 0;
+}
+
+.v19-spotlight > * {
+  position: relative;
+  z-index: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .v19-spotlight:hover::before {
+    opacity: 1;
+  }
+
+  .v19-spotlight:hover {
+    border-color: rgba(223, 170, 91, 0.42) !important;
+    box-shadow: inset 0 1px 0 rgba(245, 220, 176, 0.14), 0 18px 42px rgba(0, 0, 0, 0.4);
+  }
+}
+
+/* 5. Elevated Specular Shimmer on Primary Brass CTAs */
+.btn-primary,
+#btn-start-ritual,
+.bl-btn-gold {
+  position: relative;
+  overflow: hidden;
+  will-change: transform;
+  background: linear-gradient(135deg, #f3d28f 0%, #dfaa5b 58%, #c99242 100%) !important;
+  color: #0a101d !important;
+  border: 1px solid rgba(255, 241, 212, 0.35) !important;
+  box-shadow: 0 8px 24px rgba(223, 170, 91, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
+  transition: box-shadow 0.24s ease, filter 0.24s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.btn-primary::after,
+#btn-start-ritual::after,
+.bl-btn-gold::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: -120%;
+  width: 65%;
+  height: 140%;
+  background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+  transform: skewX(-18deg);
+  transition: left 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover::after,
+  #btn-start-ritual:hover::after,
+  .bl-btn-gold:hover::after {
+    left: 145%;
+  }
+
+  .btn-primary:hover,
+  #btn-start-ritual:hover,
+  .bl-btn-gold:hover {
+    filter: brightness(1.05);
+    box-shadow: 0 12px 30px rgba(223, 170, 91, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.5) !important;
+  }
+}
+
+/* 6. Refined Editorial Hero Elevation */
+#app-root .hero-split-stage {
+  background: linear-gradient(165deg, rgba(21, 33, 56, 0.94) 0%, rgba(12, 20, 36, 0.96) 100%) !important;
+  border: 1px solid rgba(244, 238, 225, 0.11) !important;
+  box-shadow: inset 0 1px 0 rgba(244, 238, 225, 0.08), 0 24px 56px rgba(0, 0, 0, 0.42) !important;
+}
+
+#app-root .bento-feature-tile {
+  background: linear-gradient(180deg, rgba(18, 29, 49, 0.9), rgba(12, 20, 35, 0.94)) !important;
+  border: 1px solid rgba(244, 238, 225, 0.09) !important;
+}
+
+/* 7. Tab Transition Polish */
+.hh-tab-active {
+  will-change: transform, opacity;
+}
+
+/* 8. Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .v19-spotlight::before,
+  .btn-primary::after,
+  #btn-start-ritual::after,
+  .bl-btn-gold::after {
+    display: none !important;
+  }
+  .v19-spotlight,
+  .btn-primary,
+  #btn-start-ritual,
+  .bl-btn-gold {
+    transition: none !important;
+    transform: none !important;
+  }
+}
