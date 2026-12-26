@@ -1,6 +1,6 @@
-/* V18.0 Impeccable Sanctuary Surface — Unified Nocturne Palette, Zero Duplicate Bars */
+/* V18.1 Impeccable Mobile & Desktop Sanctuary — Zero Overlap, Zero Clutter, Unified Nocturne */
 
-/* 1. Unify Nocturne Dark-Navy + Warm-Brass Palette (Eliminate pink/purple clash) */
+/* 1. Unify Nocturne Dark-Navy + Warm-Brass Palette */
 html,
 html[data-theme],
 body {
@@ -35,18 +35,25 @@ body {
   box-sizing: border-box;
 }
 
-/* 3. REMOVE DUPLICATE INNER HEADER BAR ("VŨ TRỤ TRẢ LỜI | Dịu Ngọt | Góc riêng") */
+/* 3. REMOVE DUPLICATE INNER HEADER BAR */
 #app-root header.top-nav,
 #app-root .site-header,
 #app-root header.topbar {
   display: none !important;
 }
 
-/* 4. Transform Sanctuary Dock into Quiet Editorial Underline Sub-Tabs */
+/* 4. FIX MOBILE OVERLAP: Force Sanctuary Dock to stay STATIC at top (NEVER fixed at bottom!) */
 #app-root .sanctuary-dock-wrap {
+  position: static !important;
+  top: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  right: auto !important;
+  transform: none !important;
+  z-index: 10 !important;
   width: 100% !important;
   max-width: 1080px !important;
-  margin: 0 auto 18px !important;
+  margin: 0 auto 16px !important;
   padding: 0 16px !important;
   background: transparent !important;
   border: none !important;
@@ -97,7 +104,6 @@ body {
   transition: color 0.18s ease !important;
 }
 
-/* Remove colorful emoji noise inside navigation tabs */
 #app-root .dock-tab-icon {
   display: none !important;
 }
@@ -126,20 +132,27 @@ body {
   background: #dfaa5b;
 }
 
-/* 5. Calm Hero & Surface Restraint inside Chữa Lành */
-#app-root .hero-card,
-#app-root .intro-hero,
-#app-root .sanctuary-card {
+/* 5. Declutter Hero Stage per Impeccable Craft Floor (No pill noise, no nested cards) */
+#app-root .moon-candle-bar,
+#app-root .persona-pill-bar {
+  display: none !important;
+}
+
+#app-root .hero-split-stage {
   background: #0e1626 !important;
   border: 1px solid rgba(242, 236, 225, 0.09) !important;
   box-shadow: 0 18px 44px rgba(0, 0, 0, 0.34) !important;
 }
 
-#app-root .hero-badges,
-#app-root .hero-meta,
-#app-root .hero-chips,
-#app-root .moon-badge {
-  display: none !important;
+/* Flatten nested welcome box into calm inline editorial metadata */
+#app-root .return-welcome-box {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 6px 0 16px !important;
+  font-size: 0.85rem !important;
+  line-height: 1.5 !important;
 }
 
 /* Shared clean guide steps (used in Tab 07 Hỏi Riêng) */
@@ -166,11 +179,15 @@ body {
   font-size: 0.86rem;
 }
 
-/* 6. Mobile Polish (<= 720px) */
+/* 6. Crisp Mobile Layout (<= 720px) */
 @media (max-width: 720px) {
+  #app-root .app-shell {
+    padding: 0 12px 96px !important;
+  }
+
   #app-root .sanctuary-dock-wrap {
-    padding: 0 10px !important;
-    margin-bottom: 12px !important;
+    padding: 0 2px !important;
+    margin: 4px auto 12px !important;
   }
 
   #app-root .dock-tab-btn {
@@ -183,9 +200,54 @@ body {
     right: 11px;
   }
 
-  #app-root .app-shell {
-    padding-left: 10px !important;
-    padding-right: 10px !important;
-    padding-bottom: 72px !important;
+  #app-root .hero-split-stage {
+    padding: 20px 16px !important;
+    border-radius: 16px !important;
+    gap: 16px !important;
+  }
+
+  #app-root #intro-hero-heading {
+    font-size: 1.75rem !important;
+    line-height: 1.15 !important;
+    margin-bottom: 8px !important;
+  }
+
+  #app-root .hero-support-line {
+    font-size: 0.96rem !important;
+    line-height: 1.5 !important;
+  }
+
+  #app-root .hero-split-stage .btn-row {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    margin-top: 14px !important;
+  }
+
+  #app-root #btn-start-ritual {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    justify-content: center !important;
+    padding: 13px 16px !important;
+    font-size: 0.92rem !important;
+  }
+
+  #app-root #btn-quick-daily-pull {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    justify-content: center !important;
+    padding: 11px 14px !important;
+    font-size: 0.88rem !important;
+  }
+
+  #app-root #btn-open-recommendations-hero,
+  #app-root #btn-open-sanctuary-hero {
+    width: 100% !important;
+    justify-content: center !important;
+    padding: 10px 8px !important;
+    font-size: 0.8rem !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
   }
 }
