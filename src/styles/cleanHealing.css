@@ -1,58 +1,23 @@
-/* V16.0 Zen Minimalist Sanctuary Layout — Zero Duplicate Headers & Ultra-Clean Mobile */
+/* V18.0 Impeccable Sanctuary Surface — Unified Nocturne Palette, Zero Duplicate Bars */
 
-/* 1. Minimalist 4-Button Quickbar (No heavy box, pure breathing room) */
-.v16-quickbar {
-  max-width: 1080px;
-  margin: 14px auto 6px;
-  padding: 0 14px;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
-  font-family: "Be Vietnam Pro", "Plus Jakarta Sans", system-ui, sans-serif;
+/* 1. Unify Nocturne Dark-Navy + Warm-Brass Palette (Eliminate pink/purple clash) */
+html,
+html[data-theme],
+body {
+  background-color: #0a101d !important;
+  color: #f2ece1 !important;
+  --bg: #0a101d;
+  --bg-deep: #070c16;
+  --surface: #111b2e;
+  --surface-soft: #0e1626;
+  --accent: #dfaa5b;
+  --accent-soft: #f5dcb0;
+  --text: #f2ece1;
+  --text-muted: #9ba8bf;
+  --border: rgba(242, 236, 225, 0.1);
 }
 
-.v16-qbtn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-height: 42px;
-  padding: 9px 12px;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(17, 27, 46, 0.65);
-  color: #e6ebf8;
-  font-size: 0.84rem;
-  font-weight: 600;
-  text-decoration: none;
-  cursor: pointer;
-  font-family: inherit;
-  white-space: nowrap;
-  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.18s ease,
-    background-color 0.18s ease;
-}
-
-.v16-qbtn:hover {
-  transform: translateY(-1px);
-  border-color: rgba(228, 185, 108, 0.55);
-  background: rgba(228, 185, 108, 0.12);
-  color: #f6e0b5;
-}
-
-.v16-qbtn.is-primary {
-  background: linear-gradient(135deg, #f3d28f, #d4a959);
-  color: #101626;
-  border-color: transparent;
-  box-shadow: 0 4px 14px rgba(223, 170, 91, 0.25);
-}
-
-.v16-qbtn.is-primary:hover {
-  color: #101626;
-  filter: brightness(1.05);
-}
-
-/* 2. Centered, Calm Main Container */
+/* 2. Centered, Calm Editorial Measure */
 #app-root {
   width: 100%;
   display: flex;
@@ -70,94 +35,157 @@
   box-sizing: border-box;
 }
 
-/* 3. REMOVE DUPLICATE INNER HEADER (already handled by top bar + floating music button) */
+/* 3. REMOVE DUPLICATE INNER HEADER BAR ("VŨ TRỤ TRẢ LỜI | Dịu Ngọt | Góc riêng") */
+#app-root header.top-nav,
 #app-root .site-header,
 #app-root header.topbar {
   display: none !important;
 }
 
-/* Keep the single inner tab bar clean & centered */
-#app-root .view-nav,
-#app-root nav[role="tablist"] {
-  margin: 10px auto 14px !important;
+/* 4. Transform Sanctuary Dock into Quiet Editorial Underline Sub-Tabs */
+#app-root .sanctuary-dock-wrap {
+  width: 100% !important;
+  max-width: 1080px !important;
+  margin: 0 auto 18px !important;
+  padding: 0 16px !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
 }
 
-/* Soften Hero clutter: hide decorative status chips if overcrowded on small screens */
+#app-root .sanctuary-dock {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 6px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 4px 0 0 !important;
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(242, 236, 225, 0.08) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+#app-root .sanctuary-dock::-webkit-scrollbar {
+  display: none;
+}
+
+#app-root .dock-tab-btn {
+  flex: 0 0 auto !important;
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0 !important;
+  padding: 10px 14px !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #9ba8bf !important;
+  font-size: 0.875rem !important;
+  font-weight: 500 !important;
+  white-space: nowrap !important;
+  cursor: pointer;
+  transition: color 0.18s ease !important;
+}
+
+/* Remove colorful emoji noise inside navigation tabs */
+#app-root .dock-tab-icon {
+  display: none !important;
+}
+
+#app-root .dock-tab-btn:hover {
+  color: #f2ece1 !important;
+  background: transparent !important;
+  transform: none !important;
+}
+
+#app-root .dock-tab-btn[aria-current="page"] {
+  color: #f5dcb0 !important;
+  font-weight: 600 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+#app-root .dock-tab-btn[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background: #dfaa5b;
+}
+
+/* 5. Calm Hero & Surface Restraint inside Chữa Lành */
+#app-root .hero-card,
+#app-root .intro-hero,
+#app-root .sanctuary-card {
+  background: #0e1626 !important;
+  border: 1px solid rgba(242, 236, 225, 0.09) !important;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.34) !important;
+}
+
+#app-root .hero-badges,
+#app-root .hero-meta,
+#app-root .hero-chips,
+#app-root .moon-badge {
+  display: none !important;
+}
+
+/* Shared clean guide steps (used in Tab 07 Hỏi Riêng) */
 .vttl-guide-steps {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
-  gap: 10px;
+  gap: 12px;
 }
 
 .vttl-guide-step {
-  padding: 10px 12px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.035);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  font-size: 0.82rem;
-  line-height: 1.5;
-  color: #cbd5e8;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(242, 236, 225, 0.03);
+  border: 1px solid rgba(242, 236, 225, 0.08);
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: #b7c4dc;
 }
 
 .vttl-guide-step strong {
   display: block;
   color: #f5dcb0;
-  margin-bottom: 2px;
-  font-size: 0.84rem;
+  margin-bottom: 3px;
+  font-size: 0.86rem;
 }
 
-/* 4. Mobile-First Polish (<= 720px) */
+/* 6. Mobile Polish (<= 720px) */
 @media (max-width: 720px) {
-  .v16-quickbar {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 7px;
-    margin: 10px auto 4px;
-    padding: 0 10px;
+  #app-root .sanctuary-dock-wrap {
+    padding: 0 10px !important;
+    margin-bottom: 12px !important;
   }
 
-  .v16-qbtn {
-    font-size: 0.8rem;
-    padding: 8px 10px;
-    min-height: 40px;
+  #app-root .dock-tab-btn {
+    padding: 9px 11px !important;
+    font-size: 0.82rem !important;
   }
 
-  #app-root .view-nav,
-  #app-root nav[role="tablist"] {
-    display: flex !important;
-    flex-wrap: nowrap !important;
-    overflow-x: auto !important;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    justify-content: flex-start !important;
-    max-width: calc(100% - 20px) !important;
-    margin: 8px auto 10px !important;
-    padding: 4px !important;
-    gap: 4px !important;
-  }
-
-  #app-root .view-nav::-webkit-scrollbar,
-  #app-root nav[role="tablist"]::-webkit-scrollbar {
-    display: none;
-  }
-
-  #app-root .view-nav button,
-  #app-root nav[role="tablist"] button {
-    flex: 0 0 auto !important;
-    white-space: nowrap !important;
-    padding: 7px 11px !important;
-    font-size: 0.78rem !important;
+  #app-root .dock-tab-btn[aria-current="page"]::after {
+    left: 11px;
+    right: 11px;
   }
 
   #app-root .app-shell {
     padding-left: 10px !important;
     padding-right: 10px !important;
     padding-bottom: 72px !important;
-  }
-
-  /* Hide extra decorative badges in hero on small screens so title & CTA breathe */
-  #app-root .hero-meta,
-  #app-root .hero-chips,
-  #app-root .moon-badge {
-    display: none !important;
   }
 }

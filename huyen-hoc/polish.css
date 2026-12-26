@@ -172,16 +172,16 @@ main section {
 }
 
 .jump-nav a.is-active-tab {
-  background: linear-gradient(135deg, #f3d28f, #d4a959) !important;
-  color: #0a101d !important;
+  background: transparent !important;
+  color: #f5dcb0 !important;
   border-color: transparent !important;
-  font-weight: 700 !important;
-  box-shadow: 0 6px 20px rgba(223, 170, 91, 0.28);
+  font-weight: 600 !important;
+  box-shadow: none !important;
 }
 
 .jump-nav a.is-active-tab span,
 .jump-nav a.is-active-tab strong {
-  color: #0a101d !important;
+  color: #f5dcb0 !important;
 }
 
 /* 9. V14 Today Hours Grid & I-Ching Hexagram Lines */

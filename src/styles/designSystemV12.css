@@ -113,30 +113,65 @@ p {
   transform: translateY(0);
 }
 
-/* 7. Segmented Jump-Nav Polish on Huyền Học */
+/* 7. V18 Impeccable Editorial Underline Jump-Nav on Huyền Học */
 .jump-nav {
   display: flex !important;
-  flex-wrap: wrap !important;
-  gap: 8px !important;
-  padding: 6px;
-  border-radius: 16px;
-  background: rgba(14, 22, 38, 0.72);
-  border: 1px solid rgba(228, 185, 108, 0.2);
-  backdrop-filter: blur(10px);
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 4px !important;
+  padding: 0 !important;
+  margin-top: 10px !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(242, 236, 225, 0.09) !important;
+  backdrop-filter: none !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.jump-nav::-webkit-scrollbar {
+  display: none;
 }
 
 .jump-link {
-  border-radius: 12px !important;
-  transition: transform 0.2s var(--v12-ease),
-    background-color 0.22s ease,
-    border-color 0.22s ease,
-    color 0.22s ease,
-    box-shadow 0.22s ease !important;
+  flex: 0 0 auto !important;
+  position: relative !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #9ba8bf !important;
+  padding: 10px 14px !important;
+  font-size: 0.875rem !important;
+  font-weight: 500 !important;
+  white-space: nowrap !important;
+  transition: color 0.18s ease !important;
 }
 
 .jump-link:hover {
-  transform: translateY(-1px);
-  border-color: rgba(228, 185, 108, 0.5) !important;
+  transform: none !important;
+  color: #f2ece1 !important;
+  background: transparent !important;
+}
+
+.jump-link.is-active-tab {
+  background: transparent !important;
+  color: #f5dcb0 !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+}
+
+.jump-link.is-active-tab::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background: #dfaa5b;
 }
 
 /* 8. Back-to-Top Floating Micro-Button */
