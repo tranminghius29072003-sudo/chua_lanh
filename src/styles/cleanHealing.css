@@ -1,20 +1,37 @@
 /* V18.1 Impeccable Mobile & Desktop Sanctuary — Zero Overlap, Zero Clutter, Unified Nocturne */
 
-/* 1. Unify Nocturne Dark-Navy + Warm-Brass Palette */
+/* 1. Lock Unified High-Contrast Nocturne Palette (Prevents dawn/rose dark-on-dark clash) */
+:root,
 html,
 html[data-theme],
+html[data-theme="dawn"],
+html[data-theme="rose"],
+html[data-theme="obsidian"],
+html[data-theme="night"],
 body {
   background-color: #0a101d !important;
-  color: #f2ece1 !important;
-  --bg: #0a101d;
-  --bg-deep: #070c16;
-  --surface: #111b2e;
-  --surface-soft: #0e1626;
-  --accent: #dfaa5b;
-  --accent-soft: #f5dcb0;
-  --text: #f2ece1;
-  --text-muted: #9ba8bf;
-  --border: rgba(242, 236, 225, 0.1);
+  background-image: radial-gradient(circle at 50% -10%, #17243c 0%, #0e1626 48%, #0a101d 100%) !important;
+  color: #f4eee1 !important;
+  --color-midnight: #0a101d !important;
+  --color-indigo: #111b2e !important;
+  --color-violet: #1b2a47 !important;
+  --color-lavender: #c9d4e8 !important;
+  --color-gold: #dfaa5b !important;
+  --color-gold-soft: rgba(223, 170, 91, 0.22) !important;
+  --color-gold-strong: #f5dcb0 !important;
+  --color-cream: #f4eee1 !important;
+  --color-mist: #a9b6cd !important;
+  --btn-primary-text: #0a101d !important;
+  --surface-page: radial-gradient(circle at 50% -10%, #17243c 0%, #0e1626 48%, #0a101d 100%) !important;
+  --surface-nav: rgba(10, 16, 29, 0.92) !important;
+  --surface-card: rgba(17, 27, 46, 0.92) !important;
+  --surface-card-elevated: rgba(23, 36, 60, 0.96) !important;
+  --surface-journal: rgba(14, 22, 38, 0.95) !important;
+  --surface-input: rgba(10, 16, 29, 0.85) !important;
+  --surface-chip: rgba(23, 36, 60, 0.82) !important;
+  --surface-chip-active: rgba(223, 170, 91, 0.2) !important;
+  --border-subtle: rgba(242, 236, 225, 0.12) !important;
+  --border-accent: rgba(223, 170, 91, 0.45) !important;
 }
 
 /* 2. Centered, Calm Editorial Measure */
@@ -132,16 +149,34 @@ body {
   background: #dfaa5b;
 }
 
-/* 5. Declutter Hero Stage per Impeccable Craft Floor (No pill noise, no nested cards) */
+/* 5. Declutter Hero Stage & Remove Duplicate Entries (22 Lá, Gợi ý, Hành trình already in top tabs!) */
 #app-root .moon-candle-bar,
-#app-root .persona-pill-bar {
+#app-root .persona-pill-bar,
+#app-root #hub-btn-compendium,
+#app-root #btn-open-recommendations-hero,
+#app-root #btn-open-sanctuary-hero {
   display: none !important;
 }
 
 #app-root .hero-split-stage {
-  background: #0e1626 !important;
-  border: 1px solid rgba(242, 236, 225, 0.09) !important;
+  background: #111b2e !important;
+  border: 1px solid rgba(242, 236, 225, 0.1) !important;
   box-shadow: 0 18px 44px rgba(0, 0, 0, 0.34) !important;
+}
+
+#app-root #intro-hero-heading {
+  color: #f5ece0 !important;
+  -webkit-text-fill-color: #f5ece0 !important;
+}
+
+#app-root .hero-support-line {
+  color: #e2d9c8 !important;
+}
+
+#app-root #btn-quick-daily-pull {
+  color: #f4eee1 !important;
+  border-color: rgba(242, 236, 225, 0.24) !important;
+  background: rgba(242, 236, 225, 0.06) !important;
 }
 
 /* Flatten nested welcome box into calm inline editorial metadata */
@@ -182,7 +217,7 @@ body {
 /* 6. Crisp Mobile Layout (<= 720px) */
 @media (max-width: 720px) {
   #app-root .app-shell {
-    padding: 0 12px 96px !important;
+    padding: 0 12px 116px !important;
   }
 
   #app-root .sanctuary-dock-wrap {

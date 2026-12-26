@@ -349,8 +349,9 @@
     }
 
     function applyThemeToDom() {
-      document.documentElement.setAttribute("data-theme", state.theme);
-      cosmicFx.setTheme(state.theme);
+      state.theme = "night";
+      document.documentElement.setAttribute("data-theme", "night");
+      cosmicFx.setTheme("night");
     }
 
     function selectThemeEdition(themeId) {
