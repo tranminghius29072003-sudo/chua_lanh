@@ -342,9 +342,15 @@
       return id;
     }
 
+    let activeBreathInterval = null;
+
     function clearAllTimers() {
       while (activeTimers.length > 0) {
         clearTimeout(activeTimers.pop());
+      }
+      if (activeBreathInterval) {
+        clearInterval(activeBreathInterval);
+        activeBreathInterval = null;
       }
     }
 
@@ -3787,18 +3793,36 @@
           )
         ]),
 
-        dom("div", { className: "field-block" }, [
-          dom("label", { htmlFor: "checkin-mind-textarea", className: "field-label", text: "Hôm nay bạn đang mang theo điều gì?" }),
+        dom("div", { className: "field-block v20-question-box" }, [
+          dom("label", { htmlFor: "checkin-mind-textarea", className: "field-label v20-q-label", text: "✨ Đặt câu hỏi của bạn cho Vũ Trụ (càng cụ thể, lời giải càng sát!)" }),
           dom("span", {
             className: "field-sub",
-            text: "Không yêu cầu tên, email, ngày sinh hay bất kỳ thông tin định danh cá nhân nào."
+            text: "Gõ điều bạn đang phân vân, hoặc chạm nhanh 1 câu hỏi gợi ý bên dưới:"
           }),
+          dom("div", { className: "v20-sample-q-row" }, [
+            "Tình cảm / mối quan hệ này đang đi về đâu?",
+            "Công việc / học tập sắp tới có khởi sắc không?",
+            "Mình nên tiếp tục cố gắng hay buông nhẹ lúc này?",
+            "Điều quan trọng nhất mình cần chú ý tuần này là gì?"
+          ].map(function (sampleQ) {
+            return dom("button", {
+              type: "button",
+              className: "v20-sample-q-chip",
+              onClick: function () {
+                state.mindInput = sampleQ;
+                const ta = document.getElementById("checkin-mind-textarea");
+                if (ta) ta.value = sampleQ;
+                const cnt = normalizer.countUnicodeChars(sampleQ);
+                counterEl.textContent = cnt + " / " + normalizer.RECOMMENDED_LIMIT + " ký tự khuyến nghị";
+              }
+            }, "+ " + sampleQ);
+          })),
           dom("textarea", {
             id: "checkin-mind-textarea",
-            className: "calm-textarea",
-            rows: "4",
+            className: "calm-textarea v20-q-textarea",
+            rows: "3",
             maxlength: String(normalizer.MAX_HARD_CAP),
-            placeholder: "Bạn có thể viết về công việc, học tập, tình cảm, gia đình, một quyết định đang khiến bạn phân vân, hoặc đơn giản là cảm xúc hôm nay…",
+            placeholder: "Ví dụ: Mình đang phân vân có nên đổi việc trong 3 tháng tới không? Hoặc: Người ấy thực sự nghĩ gì về mình?",
             onInput: function (ev) {
               state.mindInput = ev.target.value;
               const cnt = normalizer.countUnicodeChars(state.mindInput);
@@ -3807,7 +3831,7 @@
             }
           }, state.mindInput),
           dom("div", { className: "field-meta-row" }, [
-            dom("p", { className: "muted-note", text: "Những gì bạn viết không được gửi đến AI hoặc máy chủ." }),
+            dom("p", { className: "muted-note", text: "Hoàn toàn riêng tư trên trình duyệt của bạn — không gửi đi đâu cả." }),
             counterEl
           ])
         ]),
@@ -3920,55 +3944,69 @@
 
     function renderBreathingScreen() {
       const reduced = prefersReducedMotion();
-      const orbEl = dom("div", { className: "breathing-orb", "aria-hidden": "true" });
+      const countdownEl = dom("span", { className: "v20-breath-countdown", text: "22s" });
+      const orbEl = dom("div", { className: "breathing-orb", "aria-hidden": "true" }, [countdownEl]);
       const cueEl = dom("p", {
         className: "breathing-cue-text",
         "aria-live": "polite",
-        text: "Trước khi rút bài, bạn có thể dành một nhịp ngắn để chậm lại."
+        text: "Bấm Bắt đầu để đếm ngược 22 giây hít thở sâu (hoặc bấm Bỏ qua để rút bài ngay)."
       });
       const startBtn = dom("button", {
         type: "button",
         id: "btn-start-breath",
-        className: "btn btn-secondary",
+        className: "btn btn-primary",
         onClick: function () {
           startBtn.disabled = true;
+          clearAllTimers();
           if (reduced) {
+            countdownEl.textContent = "3s";
             cueEl.textContent = "Hít vào nhẹ nhàng... Dừng một chút nếu thấy thoải mái... Thở ra chậm hơn.";
             addTimer(function () {
               state.screen = "selection";
               render();
-            }, 3500);
+            }, 3000);
             return;
           }
-          cueEl.textContent = "Hít vào nhẹ nhàng...";
+          let secLeft = 22;
+          countdownEl.textContent = secLeft + "s";
+          cueEl.textContent = "Hít vào thật sâu... (" + secLeft + "s)";
           orbEl.className = "breathing-orb inhale";
 
-          addTimer(function () {
-            cueEl.textContent = "Dừng một chút nếu thấy thoải mái...";
-            orbEl.className = "breathing-orb hold";
-          }, 4000);
+          activeBreathInterval = setInterval(function () {
+            secLeft -= 1;
+            if (secLeft <= 0) {
+              clearInterval(activeBreathInterval);
+              activeBreathInterval = null;
+              countdownEl.textContent = "0s";
+              cueEl.textContent = "Sẵn sàng rút bài...";
+              return;
+            }
+            countdownEl.textContent = secLeft + "s";
+            if (secLeft >= 18) {
+              cueEl.textContent = "Hít vào thật sâu... (" + secLeft + "s)";
+              orbEl.className = "breathing-orb inhale";
+            } else if (secLeft >= 15) {
+              cueEl.textContent = "Giữ hơi nhẹ nhàng... (" + secLeft + "s)";
+              orbEl.className = "breathing-orb hold";
+            } else if (secLeft >= 10) {
+              cueEl.textContent = "Thở ra thật chậm... (" + secLeft + "s)";
+              orbEl.className = "breathing-orb exhale";
+            } else if (secLeft >= 5) {
+              cueEl.textContent = "Thêm một nhịp hít vào thật êm... (" + secLeft + "s)";
+              orbEl.className = "breathing-orb inhale";
+            } else {
+              cueEl.textContent = "Thở ra nhẹ nhõm & mở lòng đón thông điệp... (" + secLeft + "s)";
+              orbEl.className = "breathing-orb exhale";
+            }
+          }, 1000);
 
           addTimer(function () {
-            cueEl.textContent = "Thở ra chậm hơn...";
-            orbEl.className = "breathing-orb exhale";
-          }, 7000);
-
-          addTimer(function () {
-            cueEl.textContent = "Thêm một nhịp hít vào thật êm...";
-            orbEl.className = "breathing-orb inhale";
-          }, 12500);
-
-          addTimer(function () {
-            cueEl.textContent = "Và thở ra nhẹ nhõm...";
-            orbEl.className = "breathing-orb exhale";
-          }, 17000);
-
-          addTimer(function () {
+            clearAllTimers();
             state.screen = "selection";
             render();
-          }, 22000);
+          }, 22300);
         }
-      }, "Bắt đầu (khoảng 22 giây)");
+      }, "⏱️ Bắt đầu đếm ngược 22 giây");
 
       return dom("section", { className: "ritual-panel breathing-stage", "aria-labelledby": "breathing-heading" }, [
         dom("div", { style: "width:100%;" }, [renderRitualStepper(2)]),
@@ -4009,13 +4047,26 @@
       const selectedCount = state.manualSelectedIds.length;
       const backSym = currentCardBackSymbol();
 
+      const chosenChip = contracts.CHECKIN_EMOTION_CHIPS.find(function (c) { return c.id === state.emotionChipId; });
+      const chosenSpread = contracts.SPREAD_LAYOUTS.find(function (s) { return s.id === state.spreadId; });
+      const recapQuestion = (state.mindInput || "").trim() || "Thông điệp tổng quan dành cho bạn lúc này";
+
       return dom("section", { className: "ritual-panel", "aria-labelledby": "selection-heading" }, [
         renderRitualStepper(3),
-        dom("p", { className: "eyebrow", text: "Bước 3 · Chọn ba lá bài Ẩn Chính" }),
-        dom("h2", { id: "selection-heading", className: "section-heading", text: "Chạm chọn ba biểu tượng phản tư của bạn" }),
+        dom("div", { className: "v20-recap-banner" }, [
+          dom("div", { className: "v20-recap-line", text: "🎯 Câu hỏi của bạn: “" + recapQuestion + "”" }),
+          dom("div", {
+            className: "v20-recap-meta",
+            text:
+              "Sơ đồ: " + (chosenSpread ? chosenSpread.labelVi : "3 lá") +
+              (chosenChip ? " · Cảm xúc: " + chosenChip.labelVi : "") +
+              " · Năng lượng: " + state.energyScore + "/5"
+          })
+        ]),
+        dom("h2", { id: "selection-heading", className: "section-heading", text: "Chạm trực tiếp vào 3 lá bài sáng bên dưới để rút (" + selectedCount + "/3)" }),
         dom("p", {
           className: "muted-note",
-          text: "Mọi chế độ xòe quạt 3D, lưới bài hay rút ngẫu nhiên đều sử dụng chung bộ quy tắc phản tư biểu tượng cục bộ công bằng."
+          text: "Nghĩ về câu hỏi của bạn rồi chạm lần lượt 3 lá bài bất kỳ — hoặc bấm nút Rút Ngẫu Nhiên nếu muốn vũ trụ chọn giúp."
         }),
 
         dom("div", { className: "deck-mode-tabs", role: "group", "aria-label": "Chế độ chọn bài" }, [
@@ -4489,6 +4540,39 @@
         res.highStakes && res.highStakes.isHighStakes
           ? dom("div", { className: "high-stakes-alert", role: "note" }, res.highStakes.noticeVi)
           : null,
+
+        dom("section", { className: "journal-section v20-plain-summary-card", "aria-labelledby": "sec-plain-summary" }, (function () {
+          const chosenChip = contracts.CHECKIN_EMOTION_CHIPS.find(function (c) { return c.id === state.emotionChipId; });
+          const userQ = (state.mindInput || "").trim();
+          const topicVi = contracts.TOPIC_LABELS_VI[res.intent.topic] || "Tổng quan";
+          const emoVi = chosenChip ? chosenChip.labelVi : (contracts.EMOTION_LABELS_VI[res.intent.emotion] || "Bình tâm");
+
+          return [
+            dom("h2", { id: "sec-plain-summary", className: "v20-plain-title", text: "💬 Giải Nghĩa Thẳng & Dễ Hiểu Cho Bạn" }),
+            dom("div", { className: "v20-recap-banner", style: "margin-bottom:14px;" }, [
+              dom("div", { className: "v20-recap-line", text: "🎯 Câu hỏi bạn đã đặt: “" + (userQ || "Thông điệp tổng quan cho hiện tại") + "”" }),
+              dom("div", { className: "v20-recap-meta", text: "Bạn đã chọn: " + emoVi + " · Năng lượng " + state.energyScore + "/5 · Chủ đề: " + topicVi })
+            ]),
+            dom("div", { className: "v20-plain-cards-list" },
+              res.cards.map(function (cOut, i) {
+                const rawCard = deck.find(function (d) { return d.id === cOut.id; });
+                const lightPoint = rawCard && rawCard.core && rawCard.core.light && rawCard.core.light[0]
+                  ? rawCard.core.light[0]
+                  : "";
+                return dom("div", { className: "v20-plain-card-row" }, [
+                  dom("strong", { className: "v20-plain-card-head", text: "Lá " + (i + 1) + " (" + cOut.positionLabelVi + ") — " + cOut.nameVi }),
+                  lightPoint ? dom("p", { className: "v20-plain-line", text: "• Ý chính dễ hiểu: " + lightPoint }) : null,
+                  dom("p", { className: "v20-plain-line", text: "• Áp vào chuyện của bạn: " + cOut.reflection }),
+                  dom("p", { className: "v20-plain-action", text: "👉 Gợi ý cụ thể: " + cOut.action })
+                ]);
+              })
+            ),
+            dom("div", { className: "v20-plain-takeaway" }, [
+              dom("strong", { text: "✨ Chốt lại ngắn gọn: " }),
+              dom("span", { text: res.combinedReflection })
+            ])
+          ];
+        })()),
 
         dom("section", { className: "journal-section", "aria-labelledby": "sec-opening" }, [
           dom("p", { className: "eyebrow", text: "A · Lời mở đầu" }),

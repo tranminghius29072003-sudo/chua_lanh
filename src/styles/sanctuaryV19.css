@@ -167,7 +167,365 @@ body::after {
   will-change: transform, opacity;
 }
 
-/* 8. Respect Reduced Motion */
+/* 8. V20.0 Breakthrough Tarot UX: Bright Question Box, Live 22s Countdown, Luminous Cards, Plain Reading & Unified Typography */
+.v20-question-box {
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: rgba(223, 170, 91, 0.08);
+  border: 1.5px solid rgba(223, 170, 91, 0.48);
+  margin: 14px 0 18px !important;
+}
+
+.v20-q-label {
+  color: #f5dcb0 !important;
+  font-size: 0.98rem !important;
+  font-weight: 700 !important;
+}
+
+.v20-sample-q-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 10px 0 12px;
+}
+
+.v20-sample-q-chip {
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(223, 170, 91, 0.36);
+  background: rgba(17, 27, 46, 0.78);
+  color: #f2ece1;
+  font-size: 0.78rem;
+  font-family: "Be Vietnam Pro", sans-serif;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.16s ease;
+}
+
+.v20-sample-q-chip:hover {
+  background: rgba(223, 170, 91, 0.22);
+  border-color: #dfaa5b;
+  transform: translateY(-1px);
+}
+
+.v20-q-textarea {
+  background: rgba(10, 16, 29, 0.88) !important;
+  border: 1.5px solid rgba(223, 170, 91, 0.42) !important;
+  color: #f4eee1 !important;
+  font-size: 0.96rem !important;
+}
+
+/* Live 22s Countdown inside Breathing Orb */
+.breathing-orb {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.v20-breath-countdown {
+  font-family: "Be Vietnam Pro", system-ui, sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #fff6e3;
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+}
+
+/* Context Recap Banner (Steps 3 & 4) */
+.v20-recap-banner {
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: rgba(223, 170, 91, 0.1);
+  border: 1px solid rgba(223, 170, 91, 0.36);
+  margin-bottom: 14px;
+}
+
+.v20-recap-line {
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: #f5dcb0;
+  line-height: 1.48;
+}
+
+.v20-recap-meta {
+  margin-top: 4px;
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-size: 0.8rem;
+  color: #b7c4dc;
+}
+
+/* Brighten Face-Down Tarot Cards so users unmistakably see they are clickable */
+#app-root .fan-card-btn,
+#app-root .deck-card-back,
+#app-root .manual-card-btn,
+#app-root .card-face-back {
+  background: radial-gradient(circle at 50% 35%, #2b3f6b 0%, #1a2747 68%, #121c34 100%) !important;
+  border: 1.5px solid rgba(223, 170, 91, 0.68) !important;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), inset 0 0 18px rgba(223, 170, 91, 0.18) !important;
+  color: #f5dcb0 !important;
+  opacity: 1 !important;
+  cursor: pointer !important;
+}
+
+#app-root .fan-card-btn:hover,
+#app-root .manual-card-btn:hover {
+  border-color: #f5dcb0 !important;
+  box-shadow: 0 14px 32px rgba(223, 170, 91, 0.34), inset 0 0 22px rgba(223, 170, 91, 0.28) !important;
+}
+
+/* Breakthrough Plain-Vietnamese Reading Card */
+.v20-plain-summary-card {
+  padding: 20px !important;
+  border-radius: 16px !important;
+  background: linear-gradient(155deg, rgba(223, 170, 91, 0.12), rgba(17, 27, 46, 0.94)) !important;
+  border: 1.5px solid rgba(223, 170, 91, 0.45) !important;
+  margin-bottom: 22px !important;
+}
+
+.v20-plain-title {
+  margin: 0 0 12px !important;
+  font-family: "Be Vietnam Pro", sans-serif !important;
+  font-size: 1.15rem !important;
+  font-weight: 700 !important;
+  color: #f5dcb0 !important;
+}
+
+.v20-plain-cards-list {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.v20-plain-card-row {
+  padding: 13px 15px;
+  border-radius: 12px;
+  background: rgba(10, 16, 29, 0.65);
+  border: 1px solid rgba(244, 238, 225, 0.1);
+}
+
+.v20-plain-card-head {
+  display: block;
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-size: 0.95rem;
+  color: #f5dcb0;
+  margin-bottom: 6px;
+}
+
+.v20-plain-line {
+  margin: 0 0 6px;
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.62;
+  color: #eef2f9;
+}
+
+.v20-plain-action {
+  margin: 4px 0 0;
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #7ee2b8;
+  line-height: 1.55;
+}
+
+.v20-plain-takeaway {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(223, 170, 91, 0.12);
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.62;
+  color: #f4eee1;
+}
+
+/* Strict Font Discipline inside Tarot Readings (Eliminate chaotic font switching!) */
+#reading-journal-capture,
+#reading-journal-capture p,
+#reading-journal-capture li,
+#reading-journal-capture blockquote,
+#reading-journal-capture .card-journal-entry,
+#reading-journal-capture .card-journal-entry h4,
+#reading-journal-capture .transition-bridge,
+#reading-journal-capture .affirmation-text,
+#reading-journal-capture .universe-quote-text {
+  font-family: "Be Vietnam Pro", "Plus Jakarta Sans", system-ui, sans-serif !important;
+  font-style: normal !important;
+}
+
+#reading-journal-capture .card-journal-entry {
+  padding: 16px 18px !important;
+  border-radius: 14px !important;
+  background: rgba(17, 27, 46, 0.72) !important;
+  border: 1px solid rgba(244, 238, 225, 0.1) !important;
+  margin-bottom: 14px !important;
+}
+
+/* ==========================================================================
+   9. V20.0 UNIVERSAL HIGH-CONTRAST LIGHT MODE (html.v20-light)
+   Warm Daylight Editorial Paper (#f7f3eb) + Deep Ink Charcoal (#1a2234)
+   ========================================================================== */
+html.v20-light,
+html.v20-light[data-theme],
+html.v20-light body {
+  color-scheme: light !important;
+  background-color: #f7f3eb !important;
+  background-image: radial-gradient(circle at 50% -10%, #fffdf8 0%, #f7f3eb 55%, #efe9dc 100%) !important;
+  color: #1a2234 !important;
+  --background: #f7f3eb !important;
+  --surface-container-low: #ffffff !important;
+  --surface-container: #ffffff !important;
+  --surface-container-high: #f2ece0 !important;
+  --on-surface: #1a2234 !important;
+  --on-surface-variant: #4c5870 !important;
+  --outline: rgba(26, 34, 52, 0.22) !important;
+  --outline-variant: rgba(26, 34, 52, 0.12) !important;
+  --primary: #9c6b1c !important;
+  --on-primary: #ffffff !important;
+  --primary-container: #f8efd9 !important;
+  --on-primary-container: #5c3c08 !important;
+  --color-midnight: #f7f3eb !important;
+  --color-indigo: #ffffff !important;
+  --color-cream: #1a2234 !important;
+  --color-mist: #4c5870 !important;
+  --color-gold: #9c6b1c !important;
+  --color-gold-strong: #7a5210 !important;
+  --surface-page: #f7f3eb !important;
+  --surface-card: #ffffff !important;
+  --surface-card-elevated: #ffffff !important;
+  --surface-journal: #ffffff !important;
+  --surface-input: #ffffff !important;
+  --surface-chip: #f2ece0 !important;
+  --border-subtle: rgba(26, 34, 52, 0.12) !important;
+  --border-accent: rgba(156, 107, 28, 0.42) !important;
+}
+
+html.v20-light .vttl-pillar-bar {
+  background: rgba(255, 253, 248, 0.94) !important;
+  border-bottom-color: rgba(26, 34, 52, 0.1) !important;
+}
+
+html.v20-light .vttl-brand,
+html.v20-light .vttl-pillar-link.active {
+  color: #1a2234 !important;
+}
+
+html.v20-light .vttl-pillar-link {
+  color: #5b6780 !important;
+}
+
+html.v20-light .vttl-pillar-link:hover {
+  color: #1a2234 !important;
+}
+
+html.v20-light .vttl-pillar-bar .vttl-support-pill,
+html.v20-light .vttl-pillar-bar .vttl-auth-btn {
+  background: rgba(26, 34, 52, 0.05) !important;
+  border-color: rgba(26, 34, 52, 0.16) !important;
+  color: #1a2234 !important;
+}
+
+html.v20-light #app-root .sanctuary-dock,
+html.v20-light .jump-nav {
+  border-bottom-color: rgba(26, 34, 52, 0.12) !important;
+}
+
+html.v20-light #app-root .dock-tab-btn,
+html.v20-light .jump-link {
+  color: #5b6780 !important;
+}
+
+html.v20-light #app-root .dock-tab-btn[aria-current="page"],
+html.v20-light .jump-link.is-active-tab,
+html.v20-light .jump-nav a.is-active-tab {
+  color: #8c5c12 !important;
+}
+
+html.v20-light #app-root .hero-split-stage,
+html.v20-light #app-root .bento-feature-tile,
+html.v20-light #app-root .ritual-panel,
+html.v20-light .panel,
+html.v20-light .panel-low,
+html.v20-light .essay-card,
+html.v20-light .metric-card,
+html.v20-light .palace-detail-pane,
+html.v20-light .bl-card,
+html.v20-light .fm-card,
+html.v20-light .fm-composer,
+html.v20-light .ency-card {
+  background: #ffffff !important;
+  border-color: rgba(26, 34, 52, 0.12) !important;
+  box-shadow: 0 10px 28px rgba(26, 34, 52, 0.07) !important;
+  color: #1a2234 !important;
+}
+
+html.v20-light #app-root #intro-hero-heading,
+html.v20-light h1,
+html.v20-light h2,
+html.v20-light h3,
+html.v20-light .title,
+html.v20-light .section-title,
+html.v20-light .metric-val {
+  color: #1a2234 !important;
+  -webkit-text-fill-color: #1a2234 !important;
+}
+
+html.v20-light #app-root .hero-support-line,
+html.v20-light .journal-p,
+html.v20-light .v20-plain-line,
+html.v20-light .v20-plain-takeaway {
+  color: #2c374e !important;
+}
+
+html.v20-light .muted-note,
+html.v20-light .v20-recap-meta,
+html.v20-light .hero-lede,
+html.v20-light .section-sub {
+  color: #54617a !important;
+}
+
+html.v20-light #app-root #btn-quick-daily-pull,
+html.v20-light .btn:not(.btn-primary),
+html.v20-light .v20-sample-q-chip {
+  background: #f4efe4 !important;
+  border-color: rgba(26, 34, 52, 0.18) !important;
+  color: #1a2234 !important;
+}
+
+html.v20-light .v20-question-box,
+html.v20-light .v20-plain-summary-card,
+html.v20-light .v20-recap-banner {
+  background: #fdf8ec !important;
+  border-color: rgba(156, 107, 28, 0.42) !important;
+}
+
+html.v20-light .v20-q-label,
+html.v20-light .v20-recap-line,
+html.v20-light .v20-plain-title,
+html.v20-light .v20-plain-card-head {
+  color: #7d510c !important;
+}
+
+html.v20-light .v20-q-textarea,
+html.v20-light .input,
+html.v20-light .select,
+html.v20-light .calm-textarea,
+html.v20-light .calm-input {
+  background: #ffffff !important;
+  color: #1a2234 !important;
+  border-color: rgba(26, 34, 52, 0.22) !important;
+}
+
+html.v20-light .v20-plain-card-row,
+html.v20-light #reading-journal-capture .card-journal-entry {
+  background: #faf6ee !important;
+  border-color: rgba(26, 34, 52, 0.1) !important;
+}
+
+html.v20-light .v20-plain-action {
+  color: #0e7a4f !important;
+}
+
+/* 10. Respect Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   .v19-spotlight::before,
   .btn-primary::after,
