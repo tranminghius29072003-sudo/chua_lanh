@@ -129,6 +129,29 @@
         </p>
       </div>
 
+      <div class="panel-low" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
+          <label for="inp-luunien-year" style="font-size:0.86rem;font-weight:600;color:var(--primary);">📅 Năm xem Lưu Niên (Sao L.*):</label>
+          <select id="inp-luunien-year" class="select" style="width:auto;min-height:38px;padding:6px 28px 6px 12px;" onchange="setLuuNienYear(this.value)">
+            <option value="2024">2024 · Giáp Thìn</option>
+            <option value="2025">2025 · Ất Tỵ</option>
+            <option value="2026" selected>2026 · Bính Ngọ</option>
+            <option value="2027">2027 · Đinh Mùi</option>
+            <option value="2028">2028 · Mậu Thân</option>
+            <option value="2029">2029 · Kỷ Dậu</option>
+            <option value="2030">2030 · Canh Tuất</option>
+            <option value="2031">2031 · Tân Hợi</option>
+            <option value="2032">2032 · Nhâm Tý</option>
+            <option value="2033">2033 · Quý Sửu</option>
+          </select>
+          <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.84rem;color:var(--on-surface-variant);cursor:pointer;">
+            <input type="checkbox" id="chk-show-luunien" checked onchange="toggleLuuNienDisplay(this.checked)">
+            Hiện 18 Sao Lưu (L.*)
+          </label>
+        </div>
+        <span style="font-size:0.78rem;color:#38bdf8;">✦ Màu xanh thiên thanh = Sao Lưu Niên (L.*) biến động theo năm chọn</span>
+      </div>
+
       <div class="tuvi-workspace">
         <div>
           <div id="tuvi-board" class="tuvi-board" role="grid" aria-label="Bàn Tử Vi 12 cung tương tác của Hồ Sơ Mẫu"></div>
@@ -668,8 +691,8 @@
   <script src="../src/ui/supportAuthor.js?v=17.0"></script>
   <script src="../src/ui/themeToggleV20.js?v=20.0"></script>
   <script src="../src/services/privateReadingService.js?v=17.0"></script>
-  <script src="../src/ui/privateReadingUI.js?v=17.0"></script>
-  <script src="./app.js?v=20.1"></script>
+  <script src="../src/ui/privateReadingUI.js?v=21.0"></script>
+  <script src="./app.js?v=21.0"></script>
   <script src="./v14Features.js?v=15.0"></script>
   <script src="./tabs.js?v=14.0"></script>
   <script src="../src/services/healingAmbientPlayer.js?v=12.1"></script>

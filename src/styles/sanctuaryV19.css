@@ -584,25 +584,33 @@ body {
     justify-content: center !important;
   }
 
-  /* V20.2 Mobile 3-Column Parallel Face-Down Tarot Card Grid (Zero overlapping hitbox bugs!) */
+  /* V21.0 Mobile 3-Column Parallel Face-Down Tarot Card Grid (Fixed 660px min-width bug!) */
   #app-root .tarot-fan-stage {
     padding: 8px 0 !important;
     min-height: auto !important;
     height: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
     overflow: visible !important;
+    box-sizing: border-box !important;
   }
 
   #app-root .tarot-fan-arc,
   #app-root .manual-deck-grid {
     display: grid !important;
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 10px !important;
+    gap: 8px !important;
     width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
     min-height: auto !important;
     height: auto !important;
     padding: 4px 0 !important;
+    margin: 0 !important;
     transform: none !important;
     position: static !important;
+    box-sizing: border-box !important;
   }
 
   #app-root .fan-card-btn,
@@ -612,19 +620,23 @@ body {
     top: auto !important;
     bottom: auto !important;
     margin: 0 !important;
+    margin-left: 0 !important;
+    padding: 6px 4px !important;
     width: 100% !important;
     min-width: 0 !important;
     max-width: 100% !important;
     height: auto !important;
-    aspect-ratio: 2 / 3 !important;
+    aspect-ratio: 2 / 2.9 !important;
     transform: none !important;
     z-index: 1 !important;
-    border-radius: 12px !important;
+    border-radius: 10px !important;
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
     justify-content: center !important;
     touch-action: manipulation !important;
+    pointer-events: auto !important;
+    box-sizing: border-box !important;
   }
 
   #app-root .fan-card-btn[aria-pressed="true"],

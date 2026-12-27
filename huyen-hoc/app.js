@@ -975,6 +975,81 @@
     };
 
     let selectedPalaceChi = 4; // Mặc định chọn Cung Mệnh (Thìn)
+    let luuNienYear = new Date().getFullYear();
+    if (luuNienYear < 2020 || luuNienYear > 2035) luuNienYear = 2026;
+    let showLuuNien = true;
+
+    const LN_SHORT_NAMES_12 = [
+      `LN.MỆNH`, `LN.PHỤ`, `LN.PHÚC`, `LN.ĐIỀN`, `LN.QUAN`, `LN.NÔ`,
+      `LN.DI`, `LN.TẬT`, `LN.TÀI`, `LN.TỬ`, `LN.PHỐI`, `LN.HUYNH`
+    ];
+
+    function setLuuNienYear(y) {
+      const n = Number(y);
+      if (n >= 1900 && n <= 2100) {
+        luuNienYear = n;
+        renderTuViBoard();
+      }
+    }
+
+    function toggleLuuNienDisplay(flag) {
+      showLuuNien = Boolean(flag);
+      renderTuViBoard();
+    }
+
+    function computeLuuNienByChi(viewYear, starsByChi, catByChi) {
+      const mod12 = n => ((n % 12) + 12) % 12;
+      const lnCan = ((viewYear - 4) % 10 + 10) % 10;
+      const lnChi = ((viewYear - 4) % 12 + 12) % 12;
+      const lnByChi = Array.from({ length: 12 }, () => []);
+
+      // 1. 9 Sao Lưu cốt lõi (chuẩn cổ học Tử Vi Việt Nam)
+      lnByChi[lnChi].push(`L.Thái Tuế`);
+      lnByChi[mod12(lnChi + 2)].push(`L.Tang Môn`);
+      lnByChi[mod12(lnChi + 8)].push(`L.Bạch Hổ`);
+      lnByChi[mod12(6 - lnChi)].push(`L.Thiên Khốc`);
+      lnByChi[mod12(6 + lnChi)].push(`L.Thiên Hư`);
+
+      const LOC_TON_BY_CAN = [2, 3, 5, 6, 5, 6, 8, 9, 11, 0];
+      const lnLoc = LOC_TON_BY_CAN[lnCan];
+      lnByChi[lnLoc].push(`L.Lộc Tồn`);
+      lnByChi[mod12(lnLoc + 1)].push(`L.Kình Dương`);
+      lnByChi[mod12(lnLoc - 1)].push(`L.Đà La`);
+
+      const MA_BY_CHI = { 8:2, 0:2, 4:2, 2:8, 6:8, 10:8, 5:11, 9:11, 1:11, 11:5, 3:5, 7:5 };
+      lnByChi[MA_BY_CHI[lnChi]].push(`L.Thiên Mã`);
+
+      // 2. Sao Lưu mở rộng (Khôi Việt, Đào Hồng Hỷ, Kiếp Sát)
+      const KHOI_BY_CAN = [1, 0, 11, 11, 1, 0, 1, 6, 3, 3];
+      const VIET_BY_CAN = [7, 8, 9, 9, 7, 8, 7, 2, 5, 5];
+      lnByChi[KHOI_BY_CAN[lnCan]].push(`L.Thiên Khôi`);
+      lnByChi[VIET_BY_CAN[lnCan]].push(`L.Thiên Việt`);
+
+      const DAO_BY_CHI = { 8:9, 0:9, 4:9, 2:3, 6:3, 10:3, 5:6, 9:6, 1:6, 11:0, 3:0, 7:0 };
+      lnByChi[DAO_BY_CHI[lnChi]].push(`L.Đào Hoa`);
+      const lnHong = mod12(3 - lnChi);
+      lnByChi[lnHong].push(`L.Hồng Loan`);
+      lnByChi[mod12(lnHong + 6)].push(`L.Thiên Hỷ`);
+
+      const KIEP_SAT_BY_CHI = { 8:5, 0:5, 4:5, 2:11, 6:11, 10:11, 5:2, 9:2, 1:2, 11:8, 3:8, 7:8 };
+      lnByChi[KIEP_SAT_BY_CHI[lnChi]].push(`L.Kiếp Sát`);
+
+      // 3. Lưu Tứ Hóa theo Thiên Can năm xem
+      const lnTuHoa = TU_HOA_TABLE[lnCan];
+      if (Array.isArray(lnTuHoa)) {
+        const labels = [`L.Hóa Lộc`, `L.Hóa Quyền`, `L.Hóa Khoa`, `L.Hóa Kỵ`];
+        for (let c = 0; c < 12; c++) {
+          const allHere = [...(starsByChi[c] || []), ...(catByChi[c] || [])];
+          for (let k = 0; k < 4; k++) {
+            if (allHere.includes(lnTuHoa[k])) {
+              lnByChi[c].push(labels[k]);
+            }
+          }
+        }
+      }
+
+      return { lnCan, lnChi, lnByChi, lnTuHoa };
+    }
 
     const PALACE_NAMES_12 = [
       `Mệnh`, `Phụ Mẫu`, `Phúc Đức`, `Điền Trạch`, `Quan Lộc`, `Nô Bộc`,
@@ -1112,6 +1187,7 @@
       (TRIET_MAP[yearCan] || []).forEach(c => { trietByChi[c] = true; });
 
       const danCan = ((yearCan % 5) * 2 + 2) % 10;
+      const lnData = computeLuuNienByChi(luuNienYear, starsByChi, catByChi);
       const out = {};
 
       for (let chiIdx = 0; chiIdx < 12; chiIdx++) {
@@ -1134,6 +1210,8 @@
         const catList = catByChi[chiIdx];
         const hungList = hungByChi[chiIdx];
         const otherList = otherByChi[chiIdx];
+        const lnStars = lnData.lnByChi[chiIdx] || [];
+        const lnPalaceLabel = LN_SHORT_NAMES_12[mod12(chiIdx - lnData.lnChi)];
         const ttList = [];
         if (tuanByChi[chiIdx]) ttList.push(`Tuần`);
         if (trietByChi[chiIdx]) ttList.push(`Triệt`);
@@ -1141,6 +1219,7 @@
 
         const previewSubs = [
           ...hoaTags.map(h => `<span style="color:#f6e0b5;font-weight:600;">${h}</span>`),
+          ...(showLuuNien ? lnStars.map(s => `<span style="color:#38bdf8;font-weight:600;">${s}</span>`) : []),
           ...catList.slice(0, 3).map(s => `<span style="color:#6ee7b7;">${s}</span>`),
           ...hungList.slice(0, 2).map(s => `<span style="color:#fda4af;">${s}</span>`)
         ].join(` · `);
@@ -1159,16 +1238,20 @@
           catFull: catList.length ? catList.join(`, `) : `—`,
           hungFull: hungList.length ? hungList.join(`, `) : `—`,
           otherFull: otherList.length ? otherList.join(`, `) : `—`,
+          lnStarsFull: lnStars.length ? lnStars.join(`, `) : `—`,
+          lnPalaceLabel: lnPalaceLabel,
+          lnYearText: `${luuNienYear} (${CAN[lnData.lnCan]} ${CHI[lnData.lnChi]})`,
           truongSinh: tsByChi[chiIdx],
           daiVan: `${dvStart}–${dvStart + 9}`,
           tuanTriet: tuanTriet,
           tamHop: tamHop,
           xung: xung,
           essay: [
-            `<strong>Cung ${fullName}</strong> tại địa bàn <strong>${CAN[canIdx]} ${CHI[chiIdx]}</strong> (Vòng Tràng Sinh: <strong>${tsByChi[chiIdx]}</strong>): ${PALACE_MEANINGS[baseName] || ``}`,
+            `<strong>Cung ${fullName}</strong> tại địa bàn <strong>${CAN[canIdx]} ${CHI[chiIdx]}</strong> (Vòng Tràng Sinh: <strong>${tsByChi[chiIdx]}</strong> · Cung Lưu Niên ${luuNienYear}: <strong>${lnPalaceLabel}</strong>): ${PALACE_MEANINGS[baseName] || ``}`,
             stars.length
               ? `Chính tinh tọa thủ: <strong>${chinhTinh}</strong>${hoaTags.length ? ` • Kích hoạt <strong>${hoaTags.join(` · `)}</strong>` : ``}. Đại vận qua cung này rơi vào giai đoạn <strong>${dvStart}–${dvStart + 9} tuổi</strong>.`
               : `Cung thuộc thế <strong>Vô Chính Diệu</strong> — mượn lực chính tinh xung chiếu từ cung <strong>${CHI[xung]}</strong> và hai cung tam hợp để luận toàn diện.`,
+            `<strong>Sao Lưu Niên ${luuNienYear} (${CAN[lnData.lnCan]} ${CHI[lnData.lnChi]}):</strong> <span style="color:#38bdf8;">${lnStars.length ? lnStars.join(`, `) : `Không có sao Lưu trọng yếu tại cung này`}</span>.`,
             `<strong>Cát tinh hội tụ:</strong> ${catList.length ? catList.join(`, `) : `Chưa có cát tinh lớn`}. <br><strong>Sát / Bại tinh cần lưu ý:</strong> ${hungList.length ? hungList.join(`, `) : `Bình hòa, ít sát tinh`}. <br><strong>Vòng Thái Tuế &amp; Trung tinh:</strong> ${otherList.length ? otherList.join(`, `) : `—`}.`
           ]
         };
@@ -1207,7 +1290,7 @@
             <div class="palace-sub-stars">${p.phuTinh}</div>
             <div class="palace-footer">
               <span>ĐV ${p.daiVan}${p.truongSinh ? ` · ${p.truongSinh}` : ``}</span>
-              <span style="color:#f6e0b5;">${p.tuanTriet === `Không` ? `` : p.tuanTriet}</span>
+              <span style="color:#38bdf8;">${showLuuNien && p.lnPalaceLabel ? p.lnPalaceLabel : ``}${p.tuanTriet === `Không` ? `` : ` · <strong style="color:#f6e0b5;">${p.tuanTriet}</strong>`}</span>
             </div>
           </button>
         `;
@@ -1261,6 +1344,7 @@
         </div>
         <div class="observation-well" style="display:grid; gap:6px; font-size:0.86rem;">
           <div><strong>Chính tinh:</strong> <span style="color:var(--primary);">${p.chinhTinh}</span></div>
+          ${p.lnStarsFull ? `<div><strong>Sao Lưu Niên ${p.lnYearText || luuNienYear} (${p.lnPalaceLabel || ``}):</strong> <span style="color:#38bdf8;font-weight:600;">${p.lnStarsFull}</span></div>` : ``}
           ${p.truongSinh ? `<div><strong>Vòng Tràng Sinh:</strong> <span style="color:var(--tertiary);">${p.truongSinh}</span></div>` : ``}
           ${p.catFull ? `<div><strong>Cát tinh:</strong> <span style="color:#6ee7b7;">${p.catFull}</span></div>` : `<div><strong>Phụ tinh tiêu biểu:</strong> ${p.phuTinh}</div>`}
           ${p.hungFull ? `<div><strong>Sát / Bại tinh:</strong> <span style="color:#fda4af;">${p.hungFull}</span></div>` : ``}
