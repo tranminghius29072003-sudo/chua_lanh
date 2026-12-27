@@ -1236,6 +1236,10 @@
     function selectPalace(chiIdx) {
       selectedPalaceChi = chiIdx;
       renderTuViBoard();
+      if (window.innerWidth <= 720) {
+        const detailPane = document.getElementById(`palace-detail`);
+        if (detailPane) detailPane.scrollIntoView({ behavior: `smooth`, block: `nearest` });
+      }
     }
 
     function renderPalaceDetail() {

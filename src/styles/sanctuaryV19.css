@@ -525,7 +525,67 @@ html.v20-light .v20-plain-action {
   color: #0e7a4f !important;
 }
 
-/* 10. Respect Reduced Motion */
+/* 10. V20.1 Global Mobile Polish (All 4 Pages: Zero Overflow, Zero FAB Collisions) */
+html,
+body {
+  overflow-x: clip;
+  max-width: 100vw;
+}
+
+@media (max-width: 720px) {
+  /* Hide floating Private Reading FAB on mobile since "Hỏi Riêng 1-1" is already in the tab bar */
+  .pr-fab {
+    display: none !important;
+  }
+
+  /* Keep Music & YouTube pill compact and non-blocking on mobile */
+  #vttl-ambient-toggle,
+  .vttl-ambient-fab {
+    left: 10px !important;
+    bottom: 10px !important;
+    padding: 6px 11px !important;
+    font-size: 0.74rem !important;
+    opacity: 0.92;
+  }
+
+  /* Ensure Blog & Forum containers have clean padding and bottom clearance on mobile */
+  .bl-container,
+  .fm-container,
+  main.page-grid {
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+    padding-bottom: 92px !important;
+  }
+
+  .bl-grid,
+  .fm-list {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  .bl-hero,
+  .fm-hero {
+    padding: 18px 12px 14px !important;
+  }
+
+  .bl-title,
+  .fm-title {
+    font-size: 1.5rem !important;
+    line-height: 1.2 !important;
+  }
+
+  .bl-hero-actions {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  .bl-hero-actions .bl-btn {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+}
+
+/* 11. Respect Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   .v19-spotlight::before,
   .btn-primary::after,
